@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wind tunnel</title>
+<meta name="claude:search" content="A live 2D wind tunnel. Air flows past a race car, a soccer ball or a shape you draw, and sliders change wind speed and wing angles while drag and downforce update.">
+<link rel="stylesheet" href="../shared.css"><style>
+body{display:flex;flex-direction:column;min-height:100%;height:auto}
+#head{padding:18px max(4vw,16px) 12px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}h1{font-size:clamp(28px,4vw,40px)}
+#t{width:100%;aspect-ratio:3/1;touch-action:none;background:#0b1b3d}
+#ctl{padding:18px max(4vw,16px) 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:14px 32px;align-items:center}
+#ctl label{display:block}#ctl label span{float:right;font-variant-numeric:tabular-nums}
+#num{display:flex;gap:28px}#num b{display:block;font:800 34px/1.1 Hahmlet,serif;font-variant-numeric:tabular-nums}#num div{min-width:88px}
+#note{padding:0 max(4vw,16px) 28px;color:#afc3e6;max-width:80ch}
+@media(max-width:700px){#t{aspect-ratio:2/1;object-fit:cover;object-position:30% 50%}#ctl{grid-template-columns:1fr;gap:4px}}
+</style></head><body class="night">
+<div id="head"><h1>Wind tunnel</h1><div class="row" id="shape"><button id="car">Race car</button><button id="ball">Soccer ball</button><button id="draw">Draw your own</button></div><div class="row" id="view"><button id="v0">Speed</button><button id="v1">Swirl</button><button id="v2">Pressure</button></div></div>
+<canvas id="t" width="1200" height="400" aria-label="Air flowing past the selected shape, left to right"></canvas>
+<div id="ctl"><label>Wind <span id="ow"></span><input id="wind" type="range" min="40" max="130" value="100"></label><label>Front wing <span id="of"></span><input id="fw" type="range" min="0" max="35" value="14"></label><label>Rear wing <span id="or"></span><input id="rw" type="range" min="0" max="45" value="18"></label><div id="num"><div><b id="dr">–</b>drag</div><div><b id="df">–</b>downforce</div></div></div>
+<p id="note">The air is really being simulated (a 2D lattice-Boltzmann solver). Drag and downforce are index numbers for comparing setups, not newtons. The car is a slice down its centre line, so air passes under the floor and the wheels are only drawn on. On the soccer ball, wait for the wake to start swinging side to side.</p>
+<script src="lbm.js"></script><script src="../shared.js"></script><script>{
+const $ = i => document.getElementById(i), W = 330, H = 110, F = new Fluid(W, H), cv = $('t'), x = cv.getContext('2d'), CW = cv.width, CH = cv.height, K = CW / W;
+const off = Object.assign(document.createElement('canvas'), { width: W, height: H }), ox = off.getContext('2d'), img = ox.createImageData(W, H), mk = Object.assign(document.createElement('canvas'), { width: CW, height: CH }), mx = mk.getContext('2d', { willReadFrequently: true }), sm = Object.assign(document.createElement('canvas'), { width: W, height: H }), sx = sm.getContext('2d', { willReadFrequently: true });
+let shape = 'car', view = 0, strokes = [], warm = 0;
+const wing = (c, px, py, len, th, deg) => { c.save(); c.translate(px, py); c.rotate(-deg * Math.PI / 180); c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(len * .3, th * 1.5, len, th * .3); c.quadraticCurveTo(len * .4, -th * .5, 0, 0); c.fill(); c.restore() };
+function car(c, art) { // nose points left, into the wind
+  const f = +$('fw').value, r = +$('rw').value, G = 388; const body = art ? '#f7f9fd' : '#000', red = art ? '#cd2e3a' : '#000', blue = art ? '#2f6fd0' : '#000', tyre = art ? '#10131c' : '#000';
+  c.fillStyle = body; c.beginPath(); c.moveTo(262, G - 48); c.quadraticCurveTo(350, G - 84, 452, G - 96); c.lineTo(486, G - 92); c.lineTo(540, G - 90); c.quadraticCurveTo(552, G - 138, 590, G - 140); c.quadraticCurveTo(690, G - 112, 812, G - 72); c.lineTo(812, G - 34); c.lineTo(790, G - 26); c.lineTo(400, G - 26); c.lineTo(384, G - 38); c.closePath(); c.fill();
+  c.fillStyle = blue; c.beginPath(); c.moveTo(470, G - 72); c.quadraticCurveTo(590, G - 86, 770, G - 46); c.lineTo(762, G - 26); c.lineTo(440, G - 26); c.closePath(); c.fill();
+  c.fillStyle = red; c.beginPath(); c.arc(512, G - 100, 17, 0, 7); c.fill(); c.lineWidth = 8; c.strokeStyle = tyre; c.beginPath(); c.moveTo(448, G - 94); c.quadraticCurveTo(490, G - 132, 548, G - 118); c.stroke();
+  c.fillStyle = red; wing(c, 222, G - 32, 78, 13, f); c.fillRect(262, G - 52, 9, 24);
+  c.fillStyle = red; wing(c, 806, G - 134, 86, 15, r); c.lineWidth = 9; c.strokeStyle = body; c.beginPath(); c.moveTo(800, G - 60); c.lineTo(846, G - 138); c.stroke();
+  if (art) for (const X of [345, 772]) { c.fillStyle = tyre; c.beginPath(); c.arc(X, G - 40, 42, 0, 7); c.fill(); if (art) { c.strokeStyle = '#cd2e3a'; c.lineWidth = 4; c.beginPath(); c.arc(X, G - 40, 31, 0, 7); c.stroke(); c.fillStyle = '#7d8aa8'; c.beginPath(); c.arc(X, G - 40, 14, 0, 7); c.fill() } }
+}
+function ball(c, art) {
+  const X = 330, Y = 205, r = 52; c.fillStyle = '#f7f9fd'; c.beginPath(); c.arc(X, Y, r, 0, 7); c.fill(); if (!art) return; c.save(); c.clip(); const pent = (a, b, s, o) => { c.beginPath(); for (let i = 0; i < 5; i++)c.lineTo(a + s * Math.cos(o + i * 1.2566), b + s * Math.sin(o + i * 1.2566)); c.closePath(); c.fill() };
+  c.fillStyle = '#10131c'; c.strokeStyle = '#10131c'; c.lineWidth = 3; pent(X, Y, 19, -1.571); for (let i = 0; i < 5; i++) { const a = -1.571 + i * 1.2566; c.beginPath(); c.moveTo(X + 19 * Math.cos(a), Y + 19 * Math.sin(a)); c.lineTo(X + 38 * Math.cos(a), Y + 38 * Math.sin(a)); c.stroke(); pent(X + 53 * Math.cos(a), Y + 53 * Math.sin(a), 18, a + Math.PI) } c.restore()
+}
+function sketch(c, art) { c.strokeStyle = art ? '#f7f9fd' : '#000'; c.lineWidth = 26; c.lineCap = c.lineJoin = 'round'; for (const s of strokes) { c.beginPath(); s.forEach(p => c.lineTo(...p)); if (s.length === 1) c.lineTo(s[0][0] + .1, s[0][1]); c.stroke() } }
+const paint = (c, art) => (shape === 'car' ? car : shape === 'ball' ? ball : sketch)(c, art);
+function rebuild() {
+  mx.clearRect(0, 0, CW, CH); paint(mx, false); sx.clearRect(0, 0, W, H); sx.drawImage(mk, 0, 0, W, H); const d = sx.getImageData(0, 0, W, H).data, s = new Uint8Array(W * H);
+  for (let y = 1; y < H - 1; y++) for (let X = 3; X < W - 3; X++) if (d[(y * W + X) * 4 + 3] > 120) s[(H - 1 - y) * W + X] = 1; F.setSolid(s); mx.clearRect(0, 0, CW, CH); paint(mx, true); warm = 0;
+}
+const ramp = (S) => { const o = new Uint8Array(256 * 3); for (let i = 0; i < 256; i++) { const t = i / 255 * (S.length - 1), k = Math.min(S.length - 2, t | 0), f = t - k; for (let j = 0; j < 3; j++)o[i * 3 + j] = S[k][j] * (1 - f) + S[k + 1][j] * f } return o };
+const R1 = ramp([[7, 14, 40], [14, 44, 108], [40, 112, 200], [160, 206, 246], [255, 255, 255], [236, 100, 104], [205, 46, 58]]), R2 = ramp([[90, 170, 255], [20, 80, 180], [11, 27, 61], [150, 30, 50], [255, 110, 115]]);
+const P = Array.from({ length: 420 }, () => ({ x: Math.random() * W, y: Math.random() * H, h: [] }));
+function render() {
+  const { ux, uy, rho, solid } = F, d = img.data, u0 = F.u0;
+  for (let y = 0; y < H; y++) for (let X = 0; X < W; X++) {
+    const i = y * W + X, j = ((H - 1 - y) * W + X) * 4; let v, R = R2;
+    if (solid[i]) { d[j] = 11; d[j + 1] = 27; d[j + 2] = 61; d[j + 3] = 255; continue }
+    if (view === 0) { v = Math.hypot(ux[i], uy[i]) / u0 / 1.75; R = R1 } else if (view === 1) v = X && y && X < W - 1 && y < H - 1 ? .5 + (uy[i + 1] - uy[i - 1] - ux[i + W] + ux[i - W]) / u0 * 1.1 : .5; else v = .5 + (rho[i] - 1) / (u0 * u0) * .32;
+    const q = Math.max(0, Math.min(255, v * 255 | 0)) * 3; d[j] = R[q]; d[j + 1] = R[q + 1]; d[j + 2] = R[q + 2]; d[j + 3] = 255;
+  }
+  ox.putImageData(img, 0, 0); x.imageSmoothingQuality = 'high'; x.drawImage(off, 0, 0, CW, CH);
+  x.strokeStyle = '#fff'; x.lineWidth = 1.4; x.globalAlpha = view ? .4 : .5; x.beginPath();
+  for (const p of P) { const i = (p.y | 0) * W + (p.x | 0); if (p.x >= W - 2 || p.x < 0 || p.y < 1 || p.y > H - 1 || F.solid[i] || Math.random() < .003) { p.x = Math.random() < .7 ? Math.random() * 20 : Math.random() * W; p.y = 1 + Math.random() * (H - 2); p.h = []; continue } p.h.push(p.x, p.y); if (p.h.length > 18) p.h.splice(0, 2); p.x += ux[i] * 9; p.y += uy[i] * 9; for (let k = 0; k < p.h.length; k += 2) { const X = p.h[k] * K, Y = CH - p.h[k + 1] * K; k ? x.lineTo(X, Y) : x.moveTo(X, Y) } }
+  x.stroke(); x.globalAlpha = 1; x.fillStyle = '#071230'; x.fillRect(0, CH - 5, CW, 5); x.drawImage(mk, 0, 0);
+  if (shape === 'draw' && !strokes.length) { x.fillStyle = '#071230'; x.font = '600 26px "IBM Plex Sans KR",sans-serif'; x.fillText('Draw a shape in the air stream', 420, 208) }
+}
+const q = () => 1e4 / (F.u0 * F.u0) / 5200;
+function ui() { $('ow').textContent = $('wind').value + '%'; $('of').textContent = $('fw').value + '°'; $('or').textContent = $('rw').value + '°'; F.u0 = .09 * $('wind').value / 100; for (const s of ['car', 'ball', 'draw']) $(s).setAttribute('aria-pressed', s === shape); for (const v of [0, 1, 2]) $('v' + v).setAttribute('aria-pressed', v === view); $('fw').disabled = $('rw').disabled = shape !== 'car' }
+for (const s of ['car', 'ball', 'draw']) $(s).onclick = () => { shape = s; strokes = []; rebuild(); F.reset(); ui() }; for (const v of [0, 1, 2]) $('v' + v).onclick = () => { view = v; ui() };
+$('wind').oninput = ui; $('fw').oninput = $('rw').oninput = () => { rebuild(); ui() };
+let pen = false; const at = e => { const b = cv.getBoundingClientRect(), s = Math.max(b.width / CW, b.height / CH), ex = CW * s - b.width; return [(e.clientX - b.left + ex * .3) / s, (e.clientY - b.top) / s] };
+cv.onpointerdown = e => { if (shape !== 'draw') return; pen = true; cv.setPointerCapture(e.pointerId); strokes.push([at(e)]); rebuild() }; cv.onpointermove = e => { if (pen) { strokes.at(-1).push(at(e)); rebuild() } }; cv.onpointerup = cv.onpointercancel = () => pen = false;
+let n = 6, tick = 0; function frame() {
+  if (!document.hidden) { const t = performance.now(); for (let i = 0; i < n; i++) F.step(); const ms = performance.now() - t; if (ms > 13 && n > 2) n--; else if (ms < 7 && n < 10) n++; warm += n; if (!isFinite(F.ux[W * 60 + 200])) F.reset(); render();
+    if (!(tick++ % 12)) { const dyn = (F.u0 / .09) ** 2, D = F.drag * 1000, L = -F.lift * 1000; const ok = warm > 700; $('dr').textContent = ok ? D.toFixed(0) : '…'; $('df').textContent = shape === 'car' ? ok ? L.toFixed(0) : '…' : '–' } }
+  requestAnimationFrame(frame)
+}
+ui(); rebuild(); for (let i = 0; i < 250; i++) F.step(); requestAnimationFrame(frame); window.dbg = F; window.rebuild = rebuild;
+}</script></body></html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset="utf-8"><title>EJ logo versions</title><style>:root{--border:#cfd8e8;--text-primary:#111}body{margin:24px;font-family:sans-serif}</style>
+<style>#ej{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px 16px}#ej figure{margin:0}#ej svg{display:block;width:100%;border-radius:8px;border:1px solid var(--border)}#ej figcaption{margin-top:6px;font-size:14px;color:var(--text-primary)}</style>
+<div id="ej"></div>
+<script>{
+const E = (a, b = a, c = a) => `<path fill="${a}" d="M0 4h24v8H0z"/><path fill="${b}" d="M0 18h24v8H0z"/><path fill="${c}" d="M0 32h24v8H0z"/>`;
+const hook = c => `<path fill="${c}" d="M58 26a14 14 0 0 1-28 0h8a6 6 0 0 0 12 0z"/>`;
+const j3 = (a, b, c) => `<path fill="${a}" d="M34 4h16v8H34z"/><path fill="${b}" d="M50 4h8v22h-8z"/>` + hook(c);
+const j2 = (a, c) => `<path fill="${a}" d="M34 4h24v22h-8V12H34z"/>` + hook(c);
+const gap = (a, b, c) => `<path fill="${a}" d="M34 4h13v8H34z"/><path fill="${b}" d="M50 4h8v19h-8z"/>` + hook(c);
+const swirl = (a, b) => `<path fill="${a}" d="M34 4h24v10C58 25 50 17 50 26V12H34z"/><path fill="${b}" d="M50 26C50 17 58 25 58 14V26a14 14 0 0 1-28 0h8a6 6 0 0 0 12 0z"/>`;
+const ball = (r, b) => `<g transform="translate(43 21.5) scale(.42) rotate(33.69)"><circle r="12" fill="${b}"/><path fill="${r}" d="M-12 0A12 12 0 0 1 12 0A6 6 0 0 0 0 0A6 6 0 0 1-12 0Z"/></g>`;
+// k = black (white on dark), r = red, b = blue
+const V = [
+ ['Black E, J in three colours', (k, r, b) => E(k) + j3(k, r, b)],
+ ['Black E, J in two', (k, r, b) => E(k) + j2(r, b)],
+ ['Black E, J cut into three pieces', (k, r, b) => E(k) + gap(k, r, b)],
+ ['Black E, J split by a taegeuk curve', (k, r, b) => E(k) + swirl(r, b)],
+ ['Blue E, red and black J', (k, r, b) => E(b) + j2(r, k)],
+ ['Red E, black and blue J', (k, r, b) => E(r) + j2(k, b)],
+ ['Colour in the E, black J in three pieces', (k, r, b) => E(r, k, b) + gap(k, k, k)],
+ ['All black, taegeuk resting in the J', (k, r, b) => E(k) + j2(k, k) + `<path fill="${k}" d="M50 24h8v4h-8z"/>` + ball(r, b)]];
+const half = (f, x, bg, c) => `<rect x="${x}" width="130" height="100" fill="${bg}"/><g transform="translate(${x + 26} 14) scale(1.35)">${f(...c)}</g><g transform="translate(${x + 101} 78) scale(.3)">${f(...c)}</g>`;
+document.getElementById('ej').innerHTML = V.map((v, i) => `<figure><svg viewBox="0 0 260 100" role="img" aria-label="${v[0]}, on white and on navy">${half(v[1], 0, '#ffffff', ['#111111', '#cd2e3a', '#0047a0'])}${half(v[1], 130, '#0b1b3d', ['#ffffff', '#e8404c', '#4a90e8'])}</svg><figcaption>${i + 1}. ${v[0]}</figcaption></figure>`).join('');
+}</script>

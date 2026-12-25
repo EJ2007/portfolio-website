@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Particle logo</title>
+<meta name="claude:search" content="Fourteen thousand 3D particles that form four versions of an EJ logo. Push them with the pointer, click to burst them, and switch between a dark and a light background.">
+<link rel="stylesheet" href="shared.css"><style>
+body{overflow:hidden}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#hd{position:fixed;left:max(4vw,16px);top:22px;pointer-events:none}h1{font-size:clamp(30px,4.500vw,44px)}#hd p{margin-top:6px;color:#cfdcf4}
+#ctl{position:fixed;left:max(4vw,16px);right:16px;bottom:20px}button{background:#0b1b3d}#ctl{align-items:center}#ctl b{font-weight:500;margin-right:4px}#ctl b~b{margin-left:14px}#bg{margin-left:auto}
+body.day{background:#fff;color:#0b1b3d;color-scheme:light}.day #hd p{color:#4a5876}.day button{background:#fff}.day button[aria-pressed=true]{background:#0b1b3d;color:#fff;border-color:#0b1b3d}@media(max-width:760px){button{padding:0 11px}#ctl b{flex-basis:100%}#ctl b~b,#bg{margin-left:0}}
+</style></head><body class="night"><canvas id="c"></canvas><div id="hd"><h1>Particle logo</h1><p>Push through them. Click for a burst.</p></div><div id="ctl" class="row"></div>
+<script src="three.min.js"></script><script src="shared.js"></script><script>{
+const $ = i => document.getElementById(i), N = 14000, R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true }), S = new THREE.Scene(), C = new THREE.PerspectiveCamera(40, 1, .1, 50); R.setPixelRatio(Math.min(devicePixelRatio, 2)); S.background = new THREE.Color('#0b1b3d');
+const pos = new Float32Array(N * 3), vel = new Float32Array(N * 3), col = new Float32Array(N * 3), tp = new Float32Array(N * 3), tc = new Float32Array(N * 3), sd = new Float32Array(N).map(() => Math.random());
+const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(pos, 3)); G.setAttribute('color', new THREE.BufferAttribute(col, 3));
+const mat = new THREE.ShaderMaterial({ uniforms: { h: { value: 900 }, z: { value: 5.6 }, bg: { value: new THREE.Color('#0b1b3d') } }, vertexColors: true, vertexShader: 'varying vec3 k;varying float f;uniform float h;uniform float z;void main(){k=color;vec4 p=modelViewMatrix*vec4(position,1.);f=clamp(1.25-(-p.z-z+.4)*.28,.35,1.2);gl_Position=projectionMatrix*p;gl_PointSize=.026*h/-p.z;}', fragmentShader: 'varying vec3 k;varying float f;uniform vec3 bg;void main(){if(length(gl_PointCoord-.5)>.5)discard;gl_FragColor=vec4(mix(bg,k,clamp(f,0.,1.)),1.);}' }), pts = new THREE.Points(G, mat); pts.frustumCulled = false; S.add(pts);
+// Flat art is drawn on a canvas, then sampled into points with a little depth
+function sample(draw, depth) {
+  const s = 420, c = Object.assign(document.createElement('canvas'), { width: s, height: s }), x = c.getContext('2d'); x.translate(s / 2, s / 2); draw(x); const d = x.getImageData(0, 0, s, s).data, ok = []; for (let i = 0; i < s * s; i++) if (d[i * 4 + 3] > 128) ok.push(i);
+  return n => { const o = ok[Math.floor((n + Math.random()) / N * ok.length)], X = (o % s + Math.random() - s / 2) / 105, Y = (s / 2 - (o / s | 0) - Math.random()) / 105; return [X, Y, depth(X, Y) + (Math.random() - .5) * .16, d[o * 4] / 255, d[o * 4 + 1] / 255, d[o * 4 + 2] / 255] };
+}
+// Black on light, white on dark; red and blue brighten a little on navy
+let day = false; const INK = () => day ? '#111111' : '#ffffff', RD = () => day ? '#cd2e3a' : '#ee3a48', B = () => day ? '#0047a0' : '#3f8cf0';
+const svgPath = (x, p, f) => { x.fillStyle = f; x.fill(new Path2D(p)) };
+const flag = x => { x.save(); x.rotate(33.69 * Math.PI / 180); const k = 92 / 12; x.scale(k, k); x.fillStyle = B(); x.beginPath(); x.arc(0, 0, 12, 0, 7); x.fill(); svgPath(x, 'M-12 0A12 12 0 0 1 12 0A6 6 0 0 0 0 0A6 6 0 0 1-12 0Z', RD()); x.restore();
+  for (const [k, a, b] of [['geon', -1, -1], ['gam', 1, -1], ['ri', -1, 1], ['gon', 1, 1]]) { x.save(); x.translate(a * 148, b * 99); x.rotate(Math.atan2(b * 2, a * 3) + Math.PI / 2); x.scale(5, 5); x.fillStyle = INK(); TRI[k].forEach((v, i) => { const y = -5 + i * 3.5; if (v) x.fillRect(-6, y, 12, 2.4); else { x.fillRect(-6, y, 5.4, 2.4); x.fillRect(.6, y, 5.4, 2.4) } }); x.restore() } };
+function tiger(x) { // folk-painting tiger face
+  const O = '#f08a3c', W = day ? '#cdd8ea' : '#fff6ea', K = '#2b3a66'; const m = f => { f(1); x.save(); x.scale(-1, 1); f(-1); x.restore() }; const e = (a, b, r, q, c, t = 0) => { x.fillStyle = c; x.beginPath(); x.ellipse(a, b, r, q, t, 0, 7); x.fill() }, ln = (p, w, c) => { x.strokeStyle = c; x.lineWidth = w; x.lineCap = 'round'; x.stroke(new Path2D(p)) };
+  m(() => { e(98, -112, 40, 40, O); e(98, -110, 22, 22, W) }); svgPath(x, 'M0-138C80-140 146-92 146-10C146 40 132 72 100 104C70 134 34 146 0 146C-34 146-70 134-100 104C-132 72-146 40-146-10C-146-92-80-140 0-138Z', O);
+  m(() => { e(62, -40, 40, 34, W); svgPath(x, 'M146 0C120 14 96 40 100 104C132 72 146 40 146 0Z', W); e(34, 62, 42, 34, W) }); e(0, 108, 46, 30, W);
+  m(() => { e(60, -30, 24, 24, '#ffd34d'); e(56, -28, 11, 14, '#0b1b3d'); ln('M26-54Q60-76 98-50', 9, K); ln('M100-20Q124-30 140-30M104 6Q124 4 142 8M104 32Q120 36 134 44', 10, K); ln('M44-128Q48-104 40-88M76-116Q80-98 72-86', 10, K); ln('M46 60L112 52M46 72L112 80', 4, '#8fb8ee') });
+  ln('M-24-116H24M-18-98H18M-24-80H24M0-116V-80', 9, K); svgPath(x, 'M-24 22Q0 12 24 22Q18 44 0 48Q-18 44-24 22Z', '#ee3a48'); ln('M0 48V66M0 66Q-18 92-46 78M0 66Q18 92 46 78', 8, K);
+}
+// The favourites, numbered as in the logo sheet
+const HOOK = 'M58 26a14 14 0 0 1-28 0h8a6 6 0 0 0 12 0z', logo = f => x => { x.scale(6, 6); x.translate(-29, -22); svgPath(x, 'M0 4h24v8H0zM0 18h24v8H0zM0 32h24v8H0z', INK()); f((d, c) => svgPath(x, d, c), x) };
+const one = logo(p => { p('M34 4h16v8H34z', INK()); p('M50 4h8v22h-8z', RD()); p(HOOK, B()) });
+const three = logo(p => { p('M34 4h13v8H34z', INK()); p('M50 4h8v19h-8z', RD()); p(HOOK, B()) });
+const four = logo(p => { p('M34 4h24v10C58 25 50 17 50 26V12H34z', RD()); p('M50 26C50 17 58 25 58 14V26a14 14 0 0 1-28 0h8a6 6 0 0 0 12 0z', B()) });
+const eight = logo((p, x) => { p('M34 4h24v22h-8V12H34z', INK()); p(HOOK, INK()); p('M50 24h8v4h-8z', INK()); x.translate(43, 21.5); x.scale(.42, .42); x.rotate(33.69 * Math.PI / 180); x.fillStyle = B(); x.beginPath(); x.arc(0, 0, 12, 0, 7); x.fill(); p('M-12 0A12 12 0 0 1 12 0A6 6 0 0 0 0 0A6 6 0 0 1-12 0Z', RD()) });
+const thin = () => 0, BX = (43 - 29) * 6 / 105, BY = -(21.5 - 22) * 6 / 105, BR = 5.04 * 6 / 105; // centre and radius of the ball in logo 8
+const bulge = (x, y) => { const q = BR * BR - (x - BX) ** 2 - (y - BY) ** 2; return q > 0 ? Math.sqrt(q) * .8 : 0 };
+const ico = (() => { const p = (1 + 5 ** .5) / 2, v = []; for (const a of [-1, 1]) for (const b of [-p, p]) v.push([0, a, b], [a, b, 0], [b, 0, a]); return v.map(q => new THREE.Vector3(...q).normalize()) })();
+function football(n) { const y = 1 - 2 * (n + .5) / N, a = n * 2.399963, r = Math.sqrt(1 - y * y), v = new THREE.Vector3(r * Math.cos(a), y, r * Math.sin(a)), s = ico.map((q, i) => [q.dot(v), i]).sort((a, b) => b[0] - a[0]);
+  // pentagon patches sit at icosahedron corners, seams run between hexagon centres
+  const c = ico[s[0][1]]; let edge = 0; for (const q of ico) { if (q === c) continue; const d = q.dot(c); if (d > .4 && d < .5) { const t = q.clone().addScaledVector(c, -d).normalize(); edge = Math.max(edge, v.dot(t) / v.dot(c)) } }
+  const black = edge < .37, seam = !black && s[0][0] - s[1][0] < .035; const k = day ? black ? [.07, .07, .07] : seam ? [.35, .42, .55] : [.76, .82, .9] : black ? [.16, .3, .62] : seam ? [.45, .58, .85] : [1, 1, 1]; return [v.x * 1.38, v.y * 1.38, v.z * 1.38, ...k] }
+const flat = (x, y) => Math.sin(x * 1.5) * .16;
+const make = () => [['1', sample(one, thin)], ['3', sample(three, thin)], ['4', sample(four, thin)], ['8', sample(eight, bulge)], ['Taegeukgi', sample(flag, flat)], ['Tiger', sample(tiger, (x, y) => .75 * Math.max(0, 1 - (x * x + y * y) / 2.4))], ['Soccer ball', football]]; let SH = make(); const BALL = 6, LOGO8 = 3; let spin = [];
+let cur = 0, T = 0;
+function set(i) { cur = i; for (let n = 0; n < N; n++) { const a = SH[i][1](n); tp.set(a.slice(0, 3), n * 3); tc.set(a.slice(3), n * 3) }
+  spin = []; if (i === LOGO8) for (let n = 0; n < N; n++) { const x = tp[n * 3] - BX, y = tp[n * 3 + 1] - BY, d = Math.hypot(x, y); if (d < BR + .012) spin.push(n, d, Math.atan2(y, x)) }
+  document.querySelectorAll('#ctl [data-i]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i)) }
+const btn = i => `<button id="p${i}" data-i="${i}">${SH[i][0]}</button>`;
+$('ctl').innerHTML = `<b>EJ logo</b>${[0, 1, 2, 3].map(btn).join('')}<button id="bg">Light background</button>`;
+document.querySelectorAll('#ctl [data-i]').forEach(b => b.onclick = () => { auto = 0; set(+b.dataset.i) });
+$('bg').onclick = () => { day = !day; auto = 0; document.body.className = day ? 'day' : 'night'; $('bg').textContent = day ? 'Dark background' : 'Light background'; S.background.set(day ? '#ffffff' : '#0b1b3d'); mat.uniforms.bg.value.copy(S.background); SH = make(); set(cur); col.set(tc) };
+for (let n = 0; n < N; n++) { const v = new THREE.Vector3().randomDirection().multiplyScalar(calm ? 0 : 3 + Math.random() * 2); v.toArray(pos, n * 3) } let auto = 1; set(LOGO8); if (calm) { pos.set(tp) } col.set(tc);
+const ray = new THREE.Raycaster(), m = new THREE.Vector2(9, 9), pl = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), hit = new THREE.Vector3(99, 0, 0), inv = new THREE.Matrix4(), dir = new THREE.Vector3(), org = new THREE.Vector3(); let burst = 0, held = 0;
+addEventListener('pointermove', e => { m.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); held = 1 }); $('c').addEventListener('pointerdown', e => { m.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); held = 1; burst = 1 }); document.addEventListener('pointerleave', () => held = 0); addEventListener('pointerup', e => { if (e.pointerType === 'touch') held = 0 });
+const size = () => { R.setSize(innerWidth, innerHeight, false); C.aspect = innerWidth / innerHeight; const low = $('ctl').offsetHeight + 24, top = 90, room = Math.max(.45, 1 - (low + top) / innerHeight); C.position.z = Math.max(4.75 / room, 5.6, 6.3 / C.aspect); C.setViewOffset(innerWidth, innerHeight, 0, (low - top) / 2, innerWidth, innerHeight); mat.uniforms.z.value = C.position.z; C.updateProjectionMatrix(); mat.uniforms.h.value = R.domElement.height / (2 * Math.tan(Math.PI / 9)) }; addEventListener('resize', size); size();
+let lt = 0; function frame(ts) {
+  const dt = Math.min(.033, (ts - lt) / 1000 || .016); lt = ts; T += dt; if (auto && !calm && (auto += dt) > 9) { set((cur + 1) % 4); auto = 1 }
+  if (cur === BALL) pts.rotation.y += calm ? 0 : dt * .5; else { let a = pts.rotation.y % (2 * Math.PI); if (a > Math.PI) a -= 2 * Math.PI; pts.rotation.y = a + ((calm ? 0 : Math.sin(T * .5) * .42) - a) * Math.min(1, dt * 4) }
+  if (!calm) for (let j = 0; j < spin.length; j += 3) { const n = spin[j] * 3, a = spin[j + 2] + T * .9; tp[n] = BX + Math.cos(a) * spin[j + 1]; tp[n + 1] = BY + Math.sin(a) * spin[j + 1] }
+  pts.updateMatrixWorld(); ray.setFromCamera(m, C); inv.copy(pts.matrixWorld).invert(); org.copy(ray.ray.origin).applyMatrix4(inv); dir.copy(ray.ray.direction).transformDirection(inv);
+  const k = 26, dm = Math.exp(-4.6 * dt), r2 = .36, B = burst; burst = 0;
+  for (let i = 0; i < N * 3; i += 3) {
+    const x = pos[i], y = pos[i + 1], z = pos[i + 2]; let ax = (tp[i] - x) * k, ay = (tp[i + 1] - y) * k, az = (tp[i + 2] - z) * k;
+    if (held) { const px = x - org.x, py = y - org.y, pz = z - org.z, t = px * dir.x + py * dir.y + pz * dir.z, qx = px - dir.x * t, qy = py - dir.y * t, qz = pz - dir.z * t, d = qx * qx + qy * qy + qz * qz;
+      if (d < r2) { const f = (1 - d / r2) * 70 / (Math.sqrt(d) + .06); ax += qx * f - qy * f * .6; ay += qy * f + qx * f * .6; az += qz * f + (sd[i / 3] - .5) * 26 } if (B && d < 3) { const f = 9 / (.4 + d); vel[i] += qx * f; vel[i + 1] += qy * f; vel[i + 2] += (sd[i / 3] - .35) * f * 1.4 } }
+    vel[i] = (vel[i] + ax * dt) * dm; vel[i + 1] = (vel[i + 1] + ay * dt) * dm; vel[i + 2] = (vel[i + 2] + az * dt) * dm; pos[i] += vel[i] * dt; pos[i + 1] += vel[i + 1] * dt; pos[i + 2] += vel[i + 2] * dt;
+    for (let j = 0; j < 3; j++) col[i + j] += (tc[i + j] - col[i + j]) * dt * 3;
+  }
+  G.attributes.position.needsUpdate = G.attributes.color.needsUpdate = true; R.render(S, C); requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame);
+}</script></body></html>

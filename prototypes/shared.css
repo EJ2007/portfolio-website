@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;800&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap');
+:root{color-scheme:light dark;--night:#0b1b3d;--deep:#071230;--red:#cd2e3a;--blue:#0047a0;--sky:#8fb8ee;--white:#f7f9fd;
+--bg:light-dark(#ffffff,#0b1b3d);--ink:light-dark(#0b1b3d,#eef3fc);--soft:light-dark(#4a5876,#afbedb);--line:light-dark(#cfd8e8,#2b3f6c);--panel:light-dark(#edf2fb,#13274f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans KR',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Hahmlet,'Nanum Myeongjo',Georgia,serif;line-height:1.08;margin:0;font-weight:800;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid currentColor;background:none;cursor:pointer}
+button[aria-pressed=true]{background:var(--white);color:var(--night);border-color:var(--white)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+input[type=range]{accent-color:var(--red);height:44px;width:100%;margin:0}
+.night{background:var(--night);color:var(--white);color-scheme:dark}
+canvas{display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px}

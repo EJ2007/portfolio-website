@@ -1,0 +1,94 @@
+# Portfolio design decisions
+
+Last updated December 25, 2026. Open `prototypes/index.html` in a browser to see everything. `PLAN.md` has the build order and `CONTENT.md` has the text.
+
+## Decided
+
+| Topic | Decision |
+|---|---|
+| Home | Hanok gate opens on load, then the hero scene, then projects |
+| Scenes | Korea (hanok village) and Canada (snow, pines, cabin), with a switch |
+| Sky | Follows the visitor's clock. No slider |
+| Globe journey | Keep. Stops: space, Seongnam, Chongqing, Montréal |
+| Particle logo | Keep, EJ logo only. No flag, tiger or soccer ball for now. Suggested place: the contact section |
+| Cursor trails | Snow in Canada, 건곤감리 in Korea. Small, and easy to turn off |
+| Goals track | 3D circuit with a car and flags. Eunjun edits a list in the code and picks which goals are public. Visitors can only look |
+| Wind tunnel | Later, in the Lab, after Eunjun builds a version as a real project |
+| Globe placement | Inside About, moving as you scroll through the story |
+| Logo use | 8 in the header, 3 as the browser tab icon |
+| First scene | Korea, with a switch that the site remembers |
+| Languages | English first. French and Korean versions of the same site come after. All text lives in one content file so they are easy to add |
+| Build and hosting | Next.js on Vercel |
+| Portrait photo | Not on Home. A casual one can go in About later. (Claude's suggestion, not yet confirmed by Eunjun.) |
+| Brick race car | Dropped. The code is in `prototypes/dropped/` in case the car is useful on the goals track |
+| Brush ink and twin ribbon trails | Dropped |
+| Favourite logos | 1, 3, 4 and 8, with 8 liked most |
+| Logo colours | Black, red, blue on light. White, red, blue on dark. Logo 8 is all black or all white with a coloured taegeuk |
+| Taegeuk spin | Counterclockwise |
+
+## Colours
+
+| Name | Hex | Use |
+|---|---|---|
+| Night navy | `#0b1b3d` | Main dark background |
+| Deep navy | `#071230` | Space, control bars |
+| White | `#ffffff` | Light background, ink on dark |
+| Ink black | `#111111` | Logo on light |
+| Taegeuk red | `#cd2e3a` | Accent. On dark in the logo: `#e8404c` |
+| Taegeuk blue | `#0047a0` | Support. On dark in the logo: `#4a90e8` |
+| Sky blue | `#8fb8ee` | Focus rings, map dots |
+| Gate wood | `#7a332c` | Doors only |
+| Dancheong green | `#1f6f63` | Eaves only |
+
+Body text on light is `#0b1b3d`, with `#4a5876` for quieter text. On dark it is `#eef3fc` and `#afbedb`.
+
+## Type
+
+- Headings: Hahmlet 800 (has Korean letters)
+- Body: IBM Plex Sans KR 400, 500, 600
+- Both are free on Google Fonts. Body is 16px or larger.
+
+## Logo
+
+- Files are in `logo/`, in on-light and on-dark versions. `favicon.svg` uses logo 3 and changes with the device's dark mode.
+- The E is ☰ (건), the trigram for heaven.
+- Avoid logo 8 below about 32px wide, because the taegeuk becomes a dot.
+
+## Behaviour
+
+- **Gate:** about 4 seconds in the prototype. On the real site it should play once per visit, with a click or key press to skip. (Claude's suggestion, not yet confirmed by Eunjun.)
+- **Sky:** colours are set for key hours in `home.html` (`KEY`) and blended between them. It updates every five minutes. To preview an hour in the prototype, run `previewHour(21)` in the browser console.
+- **Trails:** about 60% of the first size and faster to fade. They run only over the hero, stop when the mouse stops, never run on touch, and have an on/off button.
+- **Reduced motion:** the gate opens at once, trails are off, the globe jumps instead of flying.
+- **Dark and light:** scenes keep their own colours. Reading sections follow the device setting.
+- **Phones:** everything works from 360px wide.
+
+## Which prototype to follow
+
+| Part of the site | File |
+|---|---|
+| Gate, scenes, sky, header | `prototypes/home.html` |
+| Trails, flag shapes, logo 8 | `prototypes/shared.js` |
+| Trails on their own | `prototypes/cursor.html` |
+| Particle logo | `prototypes/particles.html` |
+| Globe | `prototypes/journey.html`, `prototypes/land.js` |
+| Goals circuit | `prototypes/goals.html` (2D, to be rebuilt in 3D) |
+
+## Tabs
+
+Only show a tab once its page is ready.
+
+1. Home
+2. Projects: ECHØ, Internship AutoApply and Gym Tracker, in that order
+3. About: the globe journey, bio, experience, soccer, résumé
+4. Goals: the 3D track
+5. Lab: opens later, with Eunjun's own wind tunnel
+6. Contact: a section on Home
+
+## Inspiration
+
+- [Thai Tran](https://thaimtl.github.io/): one personal scene carries the site
+- [Yahya Hallani](https://yahya-hallani.dev/achievements/): results first, large type
+- [Ian Wilson](https://ianwilson.dev/): one drawing that builds itself
+- [McGill Physics Hackathon](https://www.hackathon.physics.mcgill.ca/): the grid trail that inspired the 건곤감리 trail
+- [McHacks](https://mchacks.ca/): objects in the scene work as links

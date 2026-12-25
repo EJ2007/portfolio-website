@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Globe journey</title>
+<meta name="claude:search" content="A dotted 3D globe that flies from space down to Korea, on to China and across to Canada, with a short story card at each stop. Drag to spin it.">
+<link rel="stylesheet" href="shared.css"><style>
+body{overflow:hidden;background:#071230}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#card{position:fixed;left:max(5vw,16px);top:50%;transform:translateY(-50%);width:min(370px,calc(100vw - 32px));pointer-events:none}
+#card h1{font-size:clamp(38px,6vw,52px)}#card p{margin-top:12px;font-size:17px;color:#cfdcf4}
+#go{position:fixed;left:max(5vw,16px);right:16px;bottom:22px}
+#go button{background:#071230}#go button[aria-pressed=true]{background:#f7f9fd}
+@media(max-width:700px){#card{top:24px;transform:none}#card p{font-size:16px}#go{left:16px}}
+</style></head><body class="night"><canvas id="c"></canvas><div id="card" aria-live="polite"></div><div id="go" class="row"></div>
+<script src="three.min.js"></script><script src="land.js"></script><script src="shared.js"></script><script>{
+const $ = i => document.getElementById(i), V = (lo, la, r = 1) => { const p = la * Math.PI / 180, t = lo * Math.PI / 180; return new THREE.Vector3(r * Math.cos(p) * Math.sin(t), r * Math.sin(p), r * Math.cos(p) * Math.cos(t)) };
+const STOPS = [
+  { n: 'Space', h: 'Three countries, one map', p: 'Pick a stop, or drag the globe.', lo: 178, la: 56, d: 3.5 },
+  { n: 'Korea', h: 'Korea', p: 'Seongnam, from birth to grade 4. Your story and photos go here.', lo: 127.8, la: 36.2, d: 1.42, k: 'kr', c: '#ff5964' },
+  { n: 'China', h: 'China', p: 'Chongqing, grades 4 to 6. Your story and photos go here.', lo: 106, la: 32, d: 2.05, k: 'cn', c: '#ffb0a6' },
+  { n: 'Canada', h: 'Canada', p: 'Montréal and McGill. ECHØ at CodeJam 16 happened here.', lo: -84, la: 52, d: 2.15, k: 'ca', c: '#ffffff', pin: [-73.57, 45.5] }];
+const R = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true }), S = new THREE.Scene(), C = new THREE.PerspectiveCamera(38, 1, .01, 50); R.setPixelRatio(Math.min(devicePixelRatio, 2)); S.background = new THREE.Color('#071230');
+const glow = new THREE.Mesh(new THREE.SphereGeometry(1.16, 64, 64), new THREE.ShaderMaterial({ side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexShader: 'varying vec3 n;varying vec3 v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}', fragmentShader: 'varying vec3 n;varying vec3 v;void main(){float f=clamp(-dot(n,v),0.,1.);gl_FragColor=vec4(.32,.58,1.,1.)*pow(f*1.75,3.2)*.62;}' })); S.add(glow);
+S.add(new THREE.Mesh(new THREE.SphereGeometry(.996, 96, 96), new THREE.ShaderMaterial({ vertexShader: 'varying vec3 n;varying vec3 v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}', fragmentShader: 'varying vec3 n;varying vec3 v;void main(){float f=1.-max(dot(n,v),0.);gl_FragColor=vec4(mix(vec3(.035,.11,.27),vec3(.16,.36,.72),pow(f,2.6)),1.);}' })));
+const mats = {};
+function dots(a, col, size, key) { // size in globe units, so dots grow as you fly in
+  const p = new Float32Array(a.length / 2 * 3); for (let i = 0; i < a.length; i += 2) V(a[i], a[i + 1], 1.001).toArray(p, i / 2 * 3);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+  const m = new THREE.ShaderMaterial({ uniforms: { c: { value: new THREE.Color(col) }, s: { value: size }, h: { value: 1000 } }, vertexShader: 'uniform float s;uniform float h;void main(){vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=max(1.6,s*h/-p.z);}', fragmentShader: 'uniform vec3 c;void main(){if(length(gl_PointCoord-.5)>.5)discard;gl_FragColor=vec4(c,1.);}' });
+  mats[key] = m; S.add(new THREE.Points(g, m));
+}
+dots(LAND.land, '#4d76b8', .0115, 'land'); dots(LAND.kr, '#cd2e3a', .0019, 'kr'); dots(LAND.cn, '#8fb8ee', .0085, 'cn'); dots(LAND.ca, '#8fb8ee', .0085, 'ca');
+{ const p = []; for (let i = 0; i < 1800; i++) { const v = new THREE.Vector3().randomDirection().multiplyScalar(14 + Math.random() * 10); p.push(v.x, v.y, v.z) } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); S.add(new THREE.Points(g, new THREE.PointsMaterial({ color: '#cfe0ff', size: 1.6, sizeAttenuation: false }))) }
+const arcs = [[[127.13, 37.42], [106.55, 29.56]], [[106.55, 29.56], [-73.57, 45.5]]].map(([a, b]) => { const A = V(...a), B = V(...b), w = A.angleTo(B), pts = Array.from({ length: 121 }, (_, i) => { const t = i / 120, q = A.clone().multiplyScalar(Math.sin((1 - t) * w)).add(B.clone().multiplyScalar(Math.sin(t * w))).divideScalar(Math.sin(w)); return q.multiplyScalar(1.004 + Math.sin(t * Math.PI) * w * .13) }); const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 160, .0032, 8); g.setDrawRange(0, 0); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: '#ff5964' })); S.add(m); return { g, n: g.index.count, v: 0 } });
+const pin = new THREE.Mesh(new THREE.SphereGeometry(.009, 20, 20), new THREE.MeshBasicMaterial({ color: '#cd2e3a' })); pin.position.copy(V(-73.57, 45.5, 1.004)); S.add(pin);
+let cur = 0, from, to, t = 1, spin = 0, W, H; const cam = { lo: 150, la: 25, d: 4.6 };
+const ease = x => x < .5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;
+function go(i) {
+  const s = STOPS[i]; from = { ...cam }; from.lo = ((from.lo + 540) % 360) - 180; to = { ...s }; const dl = ((s.lo - from.lo + 540) % 360) - 180; to.lo = from.lo + dl;
+  to.hop = i && cur ? Math.min(1.7, Math.abs(dl) / 75) : 0; t = calm ? .999 : 0; cur = i;
+  mats.land.uniforms.c.value.set(i === 1 ? '#1d3f7c' : '#4d76b8');
+  $('card').innerHTML = `<h1>${s.h}</h1><p>${s.p}</p>`; [...$('go').children].forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+  for (const k of ['kr', 'cn', 'ca']) mats[k].uniforms.c.value.set(k === s.k ? s.c : i === 1 ? '#234c92' : i ? '#5f8fd6' : { kr: '#ff5964', cn: '#a9caf5', ca: '#a9caf5' }[k]);
+}
+$('go').innerHTML = STOPS.map((s, i) => `<button id="s${i}">${s.n}</button>`).join(''); [...$('go').children].forEach((b, i) => b.onclick = () => go(i));
+let drag = null; const cv = $('c');
+cv.onpointerdown = e => { drag = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); t = 1 };
+cv.onpointermove = e => { if (!drag) return; const k = .22 * (cam.d - .85); cam.lo -= (e.clientX - drag.x) * k; cam.la = Math.max(-80, Math.min(80, cam.la + (e.clientY - drag.y) * k)); drag = { x: e.clientX, y: e.clientY } };
+cv.onpointerup = cv.onpointercancel = () => drag = null;
+cv.addEventListener('wheel', e => { e.preventDefault(); t = 1; cam.d = Math.max(1.25, Math.min(5, cam.d * (1 + e.deltaY * .0008))) }, { passive: false });
+addEventListener('keydown', e => { if (e.key === 'ArrowRight') go((cur + 1) % 4); if (e.key === 'ArrowLeft') go((cur + 3) % 4) });
+let px = 1000; const size = () => { W = innerWidth; H = innerHeight; R.setSize(W, H, false); C.aspect = W / H; const w = W > 700; C.setViewOffset(W, H, w ? -W * .17 : 0, w ? 0 : -H * .13, W, H); C.fov = w ? 38 : Math.min(62, 38 * Math.max(1, .95 * H / W * .8)); C.updateProjectionMatrix(); const h = R.domElement.height / (2 * Math.tan(C.fov * Math.PI / 360)); for (const k in mats) mats[k].uniforms.h.value = h; px = h }; addEventListener('resize', size); size();
+let lt = 0; function frame(ts) {
+  const dt = Math.min(.05, (ts - lt) / 1000 || 0); lt = ts;
+  if (t < 1) { t = Math.min(1, t + dt / 2.8); const e = ease(t); cam.lo = from.lo + (to.lo - from.lo) * e; cam.la = from.la + (to.la - from.la) * e; cam.d = Math.exp(Math.log(from.d) * (1 - e) + Math.log(to.d) * e) + Math.sin(e * Math.PI) * to.hop } else if (!cur && !drag && !calm) cam.lo += dt * 2.5;
+  arcs.forEach((a, i) => { const w = cur >= i + 2 ? Math.max(a.v, ease(t)) : cur ? 0 : 1; a.v += (w - a.v) * Math.min(1, dt * 5); a.g.setDrawRange(0, Math.floor(a.v * a.n / 48) * 48) });
+  for (const k in mats) mats[k].uniforms.h.value = px * (k === 'kr' ? 1 : Math.min(1, .3 + (cam.d - 1.3) * .95)); pin.visible = cur === 3; C.position.copy(V(cam.lo, cam.la, cam.d)); C.lookAt(0, 0, 0); R.render(S, C); requestAnimationFrame(frame)
+}
+go(0); requestAnimationFrame(frame); window.goStop = go;
+}</script></body></html>

@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+.next/
+.env*
+.vercel/
+
+# Kept on this computer only, for now
+/CONTENT.md
+/media/echo/
+/prototypes/home.html

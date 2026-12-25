@@ -40,7 +40,7 @@ Last updated December 26, 2026. Open `prototypes/index.html` in a browser to see
 | Gate wood | `#7a332c` | Doors only |
 | Dancheong green | `#1f6f63` | Eaves only |
 
-Body text on light is `#0b1b3d`, with `#4a5876` for quieter text. On dark it is `#eef3fc` and `#afbedb`.
+Body text on light is `#0b1b3d`, with `#4a5876` for quieter text. On dark it is `#eef3fc` and `#afbedb`. Thin divider lines are `#cfd8e8` on light and `#2b3f6c` on dark.
 
 ## Type
 
@@ -56,9 +56,10 @@ Body text on light is `#0b1b3d`, with `#4a5876` for quieter text. On dark it is 
 
 ## Behaviour
 
-- **Gate:** about 4 seconds. It plays once per visit, the first time someone opens Home, with a click or key press to skip. A button replays it.
-- **Sky:** colours are set for key hours in `home.html` (`KEY`) and blended between them. It updates every five minutes. To preview an hour in the prototype, run `previewHour(21)` in the browser console.
-- **Trails:** about 60% of the first size and faster to fade. They run only over the hero, stop when the mouse stops, never run on touch, and have an on/off button.
+- **Gate:** under 2 seconds. It plays when Home is opened or refreshed, but not when someone comes back to Home from another page or with the back button. A click or key press skips it, with no hint on screen. A button replays it. The speed is set by `--gate-wait` and `--gate-open` in `globals.css`.
+- **Sky:** colours are set for key hours in `home.html` (`KEY`) and blended between them. It updates every five minutes. To preview an hour on the site, add `?hour=21` to the address. In the prototype, run `previewHour(21)` in the browser console.
+- **Hero text:** a soft navy shade behind the text and header keeps white text at 4.5 to 1 or better at every hour. The sun and moon keep clear of the text and the menu.
+- **Trails:** about 60% of the first size and faster to fade. They run only over the hero, stop when the mouse stops, never run on touch, and have an on/off button that the site remembers. The button is hidden where trails can't run.
 - **Reduced motion:** the gate opens at once, trails are off, the globe jumps instead of flying.
 - **Dark and light:** scenes keep their own colours. Reading sections follow the device setting.
 - **Phones:** everything works from 360px wide.

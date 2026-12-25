@@ -15,11 +15,13 @@ export type Project = {
   slug: string;
   name: string;
   summary: string;
+  /** The picture in the project list, from site/public. */
+  cover: string;
   date: string;
   /** An award or outcome worth showing first. */
   result?: string;
   sections: ProjectSection[];
-  /** A limit visitors should know about. Always show it with the project. */
+  /** A limit visitors should know about. Always show it on the project page. */
   caveat?: string;
   builtWith: string[];
   links: Link[];
@@ -28,7 +30,16 @@ export type Project = {
 export type SiteContent = {
   lang: string;
   meta: { title: string; description: string };
+  nav: { label: string; home: string; links: Link[] };
   home: { heading: string; intro: string; status: string };
+  scene: {
+    label: string;
+    korea: string;
+    canada: string;
+    trail: string;
+    replayGate: string;
+  };
+  projectList: { heading: string };
   /** In display order. */
   projects: Project[];
   about: {
@@ -47,5 +58,5 @@ export type SiteContent = {
     tools: string[];
   };
   journey: { country: string; city: string; when: string }[];
-  contact: { links: Link[] };
+  contact: { heading: string; links: Link[] };
 };

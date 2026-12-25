@@ -1,18 +1,13 @@
-.intro {
-  max-width: 44rem;
-  padding: clamp(2.5rem, 12vh, 8rem) max(4vw, 1rem);
-}
-
-.intro h1 {
+.heading {
   font-size: clamp(2.5rem, 6vw, 3.25rem);
 }
 
-.intro p {
+.intro,
+.status {
   margin-top: 0.875rem;
   font-size: 1.125rem;
 }
 
-.intro .status {
-  color: var(--text-quiet);
-  font-weight: 500;
+.status {
+  font-weight: 600;
 }

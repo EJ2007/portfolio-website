@@ -27,12 +27,12 @@ Start from `prototypes/home.html` and `prototypes/shared.js`.
 1. Scene: port the Korea and Canada drawings to a function that takes a place and an hour and returns the SVG.
 2. Sky: read the visitor's clock after the page loads, and update every five minutes. Support `?hour=21` in the address for testing.
 3. Korea and Canada switch, remembered in the browser.
-4. Gate: plays once per visit, with a click or key press to skip, and a replay button. Drive the opening with CSS animation so that a script error can't leave it closed.
+4. Gate: plays when Home is opened or refreshed, with a click or key press to skip, and a replay button. Drive the opening with CSS animation so that a script error can't leave it closed.
 5. Cursor trails: 건곤감리 in Korea, snow in Canada, with an on/off button.
 6. Header with logo 8, the projects list, and the contact section.
 
 **Done when:**
-- the gate opens on the first visit and is skipped on the next page load in the same visit
+- the gate opens when Home is opened or refreshed, and stays away when someone comes back to Home from another page
 - 6 am, noon, 7 pm and 10 pm all look right, with readable text, in both scenes
 - with reduced motion on, there is no gate animation and no trail
 - it works at 360px, 768px and 1440px wide
@@ -80,6 +80,8 @@ Start from the circuit shape in `prototypes/goals.html`.
 
 ## Later
 
+- A better hero background, with texture or a more realistic look. Eunjun is collecting inspiration first.
+- Redesigned gate doors. Keep the current opening speed, which Eunjun likes. The doors are in `site/src/components/gate.tsx` and `gate.module.css`.
 - French and Korean versions
 - Lab tab, with the wind tunnel Eunjun builds. `prototypes/later/wind-tunnel.html` is a reference for how it could look.
 - A hidden penalty shootout

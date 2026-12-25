@@ -1,0 +1,171 @@
+/* The scene keeps its own colours in light and dark mode. */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: max(100svh, 35rem);
+  padding: clamp(5.5rem, 20vh, 12.5rem) var(--page-margin) 1rem;
+  overflow: hidden;
+  color: var(--white);
+  color-scheme: dark;
+  --focus: var(--sky);
+}
+
+.sky,
+.sky > svg,
+.trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* These two colours are set before the first paint, so the sky never flashes. */
+.sky {
+  background: linear-gradient(
+    var(--sky-top, var(--night)),
+    var(--sky-bottom, var(--night)) 82%
+  );
+}
+
+:global(html[data-gate="play"]) .sky {
+  animation: walk-in var(--gate-open) var(--gate-wait)
+    cubic-bezier(0.3, 0, 0.1, 1) both;
+}
+
+@keyframes walk-in {
+  from {
+    transform: scale(1.28);
+  }
+}
+
+/*
+ * Two shades keep white text readable on the brightest skies: one behind the
+ * header, and one tied to the text. On wide screens the second is a vignette
+ * from the left edge. On narrow or tall ones it deepens the whole upper sky.
+ */
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5rem;
+  background: linear-gradient(
+    rgb(7 18 48 / 0.4),
+    rgb(7 18 48 / 0.32) 50%,
+    transparent
+  );
+}
+
+.text::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -13rem -22rem -13rem calc(-1 * var(--page-margin));
+  background: radial-gradient(
+    farthest-side at 0 50%,
+    rgb(7 18 48 / 0.52),
+    rgb(7 18 48 / 0.48) 50%,
+    rgb(7 18 48 / 0.34) 70%,
+    rgb(7 18 48 / 0.12) 88%,
+    transparent
+  );
+}
+
+@media (max-width: 999px), (max-aspect-ratio: 1/1) {
+  .text::before {
+    inset: -13rem -100vw -6rem;
+    background: linear-gradient(
+      rgb(7 18 48 / 0.3),
+      rgb(7 18 48 / 0.5) 40%,
+      rgb(7 18 48 / 0.5) calc(100% - 6rem),
+      rgb(7 18 48 / 0.18) calc(100% - 3.25rem),
+      transparent
+    );
+  }
+}
+
+.trail {
+  z-index: 4;
+  pointer-events: none;
+}
+
+.text {
+  position: relative;
+  z-index: 3;
+  max-width: 34rem;
+  text-shadow: 0 1px 14px rgb(7 18 48 / 0.5);
+}
+
+.controls {
+  position: relative;
+  z-index: 6;
+  align-self: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 100%;
+  padding: 0.5rem 0.875rem;
+  border-radius: 8px;
+  background: rgb(7 18 48 / 0.9);
+}
+
+.places {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.controls button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.controls button[aria-pressed="true"] {
+  border-color: var(--white);
+  background: var(--white);
+  color: var(--night);
+}
+
+/* Trails need a mouse, and neither trails nor the gate run with reduced motion. */
+@media not all and (any-hover: hover) {
+  .controls .trailButton {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .controls .trailButton,
+  .controls .replayButton {
+    display: none;
+  }
+}
+
+/* Without JavaScript the buttons can't do anything. */
+@media (scripting: none) {
+  .controls {
+    display: none;
+  }
+}
+
+@media (max-width: 699px) {
+  .hero {
+    /* Tall enough that the sun stays below the text on small phones. */
+    min-height: max(100svh, 42rem);
+    padding-top: 5.5rem;
+  }
+
+  .controls {
+    padding: 0.5rem;
+  }
+
+  .controls button {
+    padding: 0 0.75rem;
+  }
+}

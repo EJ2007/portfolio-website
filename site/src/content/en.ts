@@ -13,12 +13,32 @@ export const en: SiteContent = {
       "I'm Eunjun Ko, a first-year Software Engineering co-op student at McGill.",
   },
 
+  // Only link to a page or section once it is ready.
+  nav: {
+    label: "Main",
+    home: "Home",
+    links: [
+      { label: "Projects", href: "#projects" },
+      { label: "Contact", href: "#contact" },
+    ],
+  },
+
   home: {
     heading: "Hi, I'm EJ.",
     intro:
       "I'm Eunjun Ko, a first-year Software Engineering co-op student at McGill. I learn best when I'm building something I'll actually use.",
     status: "Looking for a Summer 2027 internship.",
   },
+
+  scene: {
+    label: "Scene",
+    korea: "Korea",
+    canada: "Canada",
+    trail: "Trail",
+    replayGate: "Replay gate",
+  },
+
+  projectList: { heading: "Projects" },
 
   projects: [
     {
@@ -27,6 +47,7 @@ export const en: SiteContent = {
       name: "ECHØ",
       summary:
         "Your laptop can hear your hands. ECHØ turns an ordinary laptop into a sonar that reads hand gestures, with no camera and no extra hardware.",
+      cover: "/projects/echo.svg",
       date: "November 2026",
       result:
         "Winner of the Human First track at McGill CodeJam 16, November 2026. Built in 36 hours by a team of four.",
@@ -85,6 +106,7 @@ export const en: SiteContent = {
       name: "Internship AutoApply",
       summary:
         "A free Chrome extension that fills out job applications in one click, from a profile stored only in your browser.",
+      cover: "/projects/internship-autoapply.svg",
       date: "December 2026",
       sections: [
         {
@@ -142,6 +164,7 @@ export const en: SiteContent = {
       name: "Gym Tracker",
       summary:
         "A workout tracker for building routines, logging sets and seeing the week add up.",
+      cover: "/projects/gym-tracker.svg",
       date: "Started September 2026, still in progress. My first personal project.",
       sections: [
         {
@@ -259,6 +282,7 @@ export const en: SiteContent = {
   ],
 
   contact: {
+    heading: "Contact",
     links: [
       { label: "GitHub", href: "https://github.com/EJ2007" },
       { label: "LinkedIn", href: "https://www.linkedin.com/in/eunjunko" },

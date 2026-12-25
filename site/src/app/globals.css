@@ -19,6 +19,14 @@
   --text: #0b1b3d;
   --text-quiet: #4a5876;
   --focus: var(--blue);
+  --accent: var(--red);
+  --line: #cfd8e8;
+
+  --page-margin: max(4vw, 1rem);
+
+  /* The gate stays shut for a moment, then opens. Change its speed here. */
+  --gate-wait: 0.35s;
+  --gate-open: 1.4s;
 
   /* The two --font-* names come from next/font in layout.tsx. */
   --heading: var(--font-hahmlet), "Nanum Myeongjo", Georgia, serif;
@@ -31,6 +39,8 @@
     --text: #eef3fc;
     --text-quiet: #afbedb;
     --focus: var(--sky);
+    --accent: var(--red-on-dark);
+    --line: #2b3f6c;
   }
 }
 
@@ -40,7 +50,14 @@
   box-sizing: border-box;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
+  position: relative;
   margin: 0;
   background: var(--bg);
   color: var(--text);

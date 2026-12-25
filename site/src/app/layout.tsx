@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hahmlet, IBM_Plex_Sans_KR } from "next/font/google";
 import { en } from "@/content/en";
+import { entryScript } from "@/lib/entry-script";
 import "./globals.css";
 
 // "latin" is only what gets preloaded. Korean letters are still included, and
@@ -24,7 +25,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang={en.lang} className={`${hahmlet.variable} ${plexKr.variable}`}>
+    // The script below changes <html> before React loads, which is expected.
+    <html
+      lang={en.lang}
+      className={`${hahmlet.variable} ${plexKr.variable}`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: entryScript() }} />
+      </head>
       <body>{children}</body>
     </html>
   );

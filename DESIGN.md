@@ -1,6 +1,6 @@
 # Portfolio design decisions
 
-Last updated December 25, 2026. Open `prototypes/index.html` in a browser to see everything. `PLAN.md` has the build order and `CONTENT.md` has the text.
+Last updated December 26, 2026. Open `prototypes/index.html` in a browser to see everything. `PLAN.md` has the build order and `CONTENT.md` has the text.
 
 ## Decided
 
@@ -35,8 +35,8 @@ Last updated December 25, 2026. Open `prototypes/index.html` in a browser to see
 | White | `#ffffff` | Light background, ink on dark |
 | Ink black | `#111111` | Logo on light |
 | Taegeuk red | `#cd2e3a` | Accent. On dark in the logo: `#e8404c` |
-| Taegeuk blue | `#0047a0` | Support. On dark in the logo: `#4a90e8` |
-| Sky blue | `#8fb8ee` | Focus rings, map dots |
+| Taegeuk blue | `#0047a0` | Support, and focus rings on light. On dark in the logo: `#4a90e8` |
+| Sky blue | `#8fb8ee` | Focus rings on dark, map dots |
 | Gate wood | `#7a332c` | Doors only |
 | Dancheong green | `#1f6f63` | Eaves only |
 
@@ -56,7 +56,7 @@ Body text on light is `#0b1b3d`, with `#4a5876` for quieter text. On dark it is 
 
 ## Behaviour
 
-- **Gate:** about 4 seconds in the prototype. On the real site it should play once per visit, with a click or key press to skip. (Claude's suggestion, not yet confirmed by Eunjun.)
+- **Gate:** about 4 seconds. It plays once per visit, the first time someone opens Home, with a click or key press to skip. A button replays it.
 - **Sky:** colours are set for key hours in `home.html` (`KEY`) and blended between them. It updates every five minutes. To preview an hour in the prototype, run `previewHour(21)` in the browser console.
 - **Trails:** about 60% of the first size and faster to fade. They run only over the hero, stop when the mouse stops, never run on touch, and have an on/off button.
 - **Reduced motion:** the gate opens at once, trails are off, the globe jumps instead of flying.

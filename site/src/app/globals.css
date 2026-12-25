@@ -18,6 +18,7 @@
   --bg: var(--white);
   --text: #0b1b3d;
   --text-quiet: #4a5876;
+  --focus: var(--blue);
 
   /* The two --font-* names come from next/font in layout.tsx. */
   --heading: var(--font-hahmlet), "Nanum Myeongjo", Georgia, serif;
@@ -29,6 +30,7 @@
     --bg: var(--night);
     --text: #eef3fc;
     --text-quiet: #afbedb;
+    --focus: var(--sky);
   }
 }
 
@@ -61,6 +63,6 @@ p {
 }
 
 :focus-visible {
-  outline: 3px solid var(--sky);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }

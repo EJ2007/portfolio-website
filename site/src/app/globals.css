@@ -1,0 +1,66 @@
+/* Colours and type from DESIGN.md. */
+:root {
+  /* Palette: the same in light and dark mode. */
+  --night: #0b1b3d;
+  --deep: #071230;
+  --white: #ffffff;
+  --black: #111111;
+  --red: #cd2e3a;
+  --red-on-dark: #e8404c;
+  --blue: #0047a0;
+  --blue-on-dark: #4a90e8;
+  --sky: #8fb8ee;
+  --wood: #7a332c;
+  --dancheong: #1f6f63;
+
+  /* Roles: these follow the device setting. */
+  color-scheme: light dark;
+  --bg: var(--white);
+  --text: #0b1b3d;
+  --text-quiet: #4a5876;
+
+  /* The two --font-* names come from next/font in layout.tsx. */
+  --heading: var(--font-hahmlet), "Nanum Myeongjo", Georgia, serif;
+  --body: var(--font-plex-kr), system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--night);
+    --text: #eef3fc;
+    --text-quiet: #afbedb;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem/1.55 var(--body);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--heading);
+  font-weight: 800;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+}

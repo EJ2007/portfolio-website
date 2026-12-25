@@ -1,0 +1,267 @@
+import type { SiteContent } from "./types";
+
+// All visible English text. It comes from the "Ready" parts of CONTENT.md.
+// Check the "Keep honest", "Don't claim" and "Don't publish" lists there
+// before changing a fact. Anything still under "Needed" stays out of this file.
+
+export const en: SiteContent = {
+  lang: "en",
+
+  meta: {
+    title: "Eunjun Ko",
+    description:
+      "I'm Eunjun Ko, a first-year Software Engineering co-op student at McGill.",
+  },
+
+  home: {
+    heading: "Hi, I'm EJ.",
+    intro:
+      "I'm Eunjun Ko, a first-year Software Engineering co-op student at McGill. I learn best when I'm building something I'll actually use.",
+    status: "Looking for a Summer 2027 internship.",
+  },
+
+  projects: [
+    {
+      // Teammates' names and the team's images wait for their OK.
+      slug: "echo",
+      name: "ECHØ",
+      summary:
+        "Your laptop can hear your hands. ECHØ turns an ordinary laptop into a sonar that reads hand gestures, with no camera and no extra hardware.",
+      date: "November 2026",
+      result:
+        "Winner of the Human First track at McGill CodeJam 16, November 2026. Built in 36 hours by a team of four.",
+      sections: [
+        {
+          heading: "How it works",
+          text: "The speaker plays a 20 kHz tone that most adults can't hear. A moving hand shifts the pitch of the echo, and a small neural network in the browser reads that shift as a gesture, about 12 times a second. No audio is stored.",
+        },
+        {
+          heading: "Three apps",
+          items: [
+            "Care: a patient who can't reach a call button signals a caregiver with a hand gesture.",
+            "Lock: a Chrome extension that makes blocked sites look like they're down until a parent enters a secret set of gestures.",
+            "Habit: notices scratching, ignores typing and gives a gentle reminder.",
+          ],
+        },
+        {
+          heading: "What I did",
+          text: "I built and trained the feature that detects scratching. I also worked on the website, including its 3D scenes, and helped the team agree on which apps to build, what to demo and how to finish testing on time.",
+        },
+        {
+          heading: "What was hard",
+          text: "Background noise made the model less accurate. We fixed it by tuning the confidence thresholds and recalibrating to the room.",
+        },
+        {
+          heading: "Numbers",
+          items: [
+            "48 of 50 gestures recognised in live tests (96%), on our calibrated demo laptop",
+            "14 of 15 scratches caught in a live test",
+            "202 recordings from 5 people",
+            "About 32,000 parameters, 128 KB",
+          ],
+        },
+        {
+          heading: "How we worked",
+          text: "Four people directed five AI coding agents through one shared GitHub board.",
+        },
+      ],
+      caveat:
+        "This is a proof of concept, not a medical device. The model is much weaker on people it has never seen.",
+      builtWith: [
+        "Python",
+        "PyTorch",
+        "React",
+        "TypeScript",
+        "Vite",
+        "ONNX Runtime Web",
+      ],
+      links: [
+        { label: "Live site", href: "https://echo-codejam16.vercel.app" },
+        { label: "Code", href: "https://github.com/I-ala-Wilson/codejam16" },
+      ],
+    },
+    {
+      slug: "internship-autoapply",
+      name: "Internship AutoApply",
+      summary:
+        "A free Chrome extension that fills out job applications in one click, from a profile stored only in your browser.",
+      date: "December 2026",
+      sections: [
+        {
+          heading: "Why I built it",
+          text: "While applying to internships, I got tired of retyping the same details.",
+        },
+        {
+          heading: "How it works",
+          text: 'It scans the page, works out what each field is asking, matches it to a saved profile and reports what still needs attention, such as "Filled 18 of 22 fields".',
+        },
+        {
+          heading: "Main choice",
+          text: "I used rules instead of AI calls because the task didn't need AI. That keeps it free, predictable and private.",
+        },
+        {
+          heading: "You stay in control",
+          text: "It never guesses on unclear questions, never overwrites an answer and never presses Submit.",
+        },
+        {
+          heading: "What was hard",
+          text: "Workday forms have slow searchable dropdowns and fields that undo values set by code. The extension imitates real typing, waits for lists to load and checks that each value stuck.",
+        },
+        {
+          heading: "A bug I remember",
+          text: "It once entered 09/2009 instead of 09/2026. I traced it to detecting the month and year together, and fixed it by handling each one separately.",
+        },
+        {
+          heading: "Proudest moment",
+          text: "The first time it filled out an entire page on its own.",
+        },
+        {
+          heading: "Testing",
+          text: "60+ end-to-end tests on local practice forms, in English and French",
+        },
+        {
+          heading: "How I built it",
+          text: "With Claude Code as my coding assistant, including custom review and debugging agents.",
+        },
+      ],
+      builtWith: [
+        "TypeScript",
+        "Chrome Extensions (Manifest V3)",
+        "Vite",
+        "Playwright",
+      ],
+      links: [
+        {
+          label: "Code and install guide",
+          href: "https://github.com/EJ2007/internship-autoapply",
+        },
+      ],
+    },
+    {
+      slug: "gym-tracker",
+      name: "Gym Tracker",
+      summary:
+        "A workout tracker for building routines, logging sets and seeing the week add up.",
+      date: "Started September 2026, still in progress. My first personal project.",
+      sections: [
+        {
+          heading: "Why I built it",
+          text: "The workout apps I'd been using weren't convenient, and I wanted one built around how I actually train.",
+        },
+        {
+          heading: "How it works",
+          text: "Create a routine, start a workout from it, tick off each set and see the week's workouts, volume and time.",
+        },
+        {
+          heading: "Where it is now",
+          text: "The local Streamlit version records real workouts. I'm rebuilding it as a full-stack web app with FastAPI and Next.js.",
+        },
+        {
+          heading: "What was hard",
+          text: "Joining workouts with their many sets could count a workout's duration more than once. I totalled workouts and sets separately, then checked the results against values worked out by hand.",
+        },
+        {
+          heading: "Under the hood",
+          text: "Five-table SQLite database, protection against saving a workout twice, and weekly totals that handle time zones and daylight saving",
+        },
+        {
+          heading: "Testing",
+          text: "30+ pytest tests, including weight conversions and weekly reports",
+        },
+      ],
+      builtWith: [
+        "Python",
+        "FastAPI",
+        "SQL",
+        "SQLite",
+        "Next.js",
+        "React",
+        "pytest",
+      ],
+      links: [{ label: "Code", href: "https://github.com/EJ2007/gym-tracker" }],
+    },
+  ],
+
+  about: {
+    bio: "I grew up in Korea and have lived in three countries. Moving between three high schools meant starting over many times, and it taught me to find my footing quickly. I got into software because I was good at Python, and I've stayed because of AI. I want to work wherever technology is moving fastest, building tools that make people's lives easier.",
+    building:
+      "Since I was young, I've loved building things, from Lego sets and puzzles I'd sit with for hours to software today.",
+    soccer:
+      "I've played centre-back in competitive soccer since I was young, and it taught me to lead from the back. Good offence scores goals, but good defence wins games. I support Tottenham.",
+    saying: {
+      label: "A saying I grew up with",
+      text: "Kind words come back as kind words.",
+    },
+    experience: [
+      {
+        when: "Sep 2026 to now",
+        role: "Software & Controls",
+        organisation: "McGill Formula Electric",
+        what: "Rebuilding the torque vectoring controller in MATLAB/Simulink and testing it in IPG CarMaker. Reviewing C++ firmware for an STM32-based CAN node. Analysing car data in MoTeC.",
+      },
+      {
+        when: "May to Jun 2026",
+        role: "Korean QA Tester",
+        organisation: "Altagram",
+        what: "Tested unreleased games for gameplay bugs and Korean translation errors, with 10+ testers in other languages.",
+      },
+      {
+        when: "Jan to Jun 2026",
+        role: "Math and Science Tutor",
+        organisation: "Tutorax",
+        what: "Taught CEGEP and high school students one-on-one online.",
+      },
+    ],
+    education: [
+      {
+        school: "McGill University",
+        programme: "Bachelor of Engineering, Software Engineering (Co-op)",
+        when: "Aug 2026 to Dec 2029",
+      },
+      {
+        school: "Marianopolis College",
+        programme: "Honours Pure and Applied Science",
+        when: "Aug 2024 to May 2026",
+        note: "Dean's List",
+      },
+    ],
+    languages: [
+      { name: "Korean", level: "native" },
+      { name: "English", level: "native" },
+      { name: "French", level: "professional working" },
+      { name: "Mandarin", level: "beginner" },
+    ],
+    tools: [
+      "Python",
+      "SQL",
+      "C++",
+      "C",
+      "FastAPI",
+      "Pandas",
+      "SQLite",
+      "pytest",
+      "Playwright",
+      "Git",
+      "MATLAB",
+      "Simulink",
+      "MoTeC",
+    ],
+  },
+
+  journey: [
+    { country: "Korea", city: "Seongnam", when: "Birth to grade 4" },
+    { country: "China", city: "Chongqing", when: "Grades 4 to 6" },
+    {
+      country: "Canada",
+      city: "Montréal",
+      when: "Secondary school, CEGEP (Marianopolis) and university (McGill)",
+    },
+  ],
+
+  contact: {
+    links: [
+      { label: "GitHub", href: "https://github.com/EJ2007" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/eunjunko" },
+    ],
+  },
+};

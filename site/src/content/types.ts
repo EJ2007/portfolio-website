@@ -10,6 +10,20 @@ export type ProjectSection = {
   items?: string[];
 };
 
+/** A screenshot or a short silent video, from site/public. */
+export type ProjectMedia = {
+  src: string;
+  /** Describes what the picture shows, for people who can't see it. */
+  alt: string;
+  caption?: string;
+  width: number;
+  height: number;
+} & (
+  | { type: "image" }
+  /** The still picture shows until the video plays, or always with reduced motion. */
+  | { type: "video"; still: string }
+);
+
 export type Project = {
   /** Used in the page address, e.g. /projects/echo */
   slug: string;
@@ -20,6 +34,7 @@ export type Project = {
   date: string;
   /** An award or outcome worth showing first. */
   result?: string;
+  media?: ProjectMedia[];
   sections: ProjectSection[];
   /** A limit visitors should know about. Always show it on the project page. */
   caveat?: string;
@@ -40,6 +55,12 @@ export type SiteContent = {
     replayGate: string;
   };
   projectList: { heading: string };
+  projectPage: {
+    back: string;
+    caveat: string;
+    builtWith: string;
+    next: string;
+  };
   /** In display order. */
   projects: Project[];
   about: {

@@ -1,20 +1,35 @@
+import Link from "next/link";
 import { en } from "@/content/en";
 import { EjLogo } from "./ej-logo";
 import styles from "./site-header.module.css";
 
-export function SiteHeader() {
+type Props = {
+  /** Lays the header over the hero scene. */
+  overlay?: boolean;
+  /** The menu link to mark as the current page, such as "/projects". */
+  current?: string;
+};
+
+export function SiteHeader({ overlay = false, current }: Props) {
   const { nav } = en;
 
   return (
-    <header className={styles.header}>
-      <a href="#top" className={styles.home} aria-label={nav.home}>
+    <header
+      className={overlay ? `${styles.header} ${styles.overlay}` : styles.header}
+    >
+      <Link href="/" className={styles.home} aria-label={nav.home}>
         <EjLogo />
-      </a>
+      </Link>
       <nav aria-label={nav.label}>
         <ul className={styles.links}>
           {nav.links.map((link) => (
             <li key={link.href}>
-              <a href={link.href}>{link.label}</a>
+              <Link
+                href={link.href}
+                aria-current={link.href === current ? "page" : undefined}
+              >
+                {link.label}
+              </Link>
             </li>
           ))}
         </ul>

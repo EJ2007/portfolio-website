@@ -19,7 +19,7 @@ const plexKr = IBM_Plex_Sans_KR({
 });
 
 export const metadata: Metadata = {
-  title: en.meta.title,
+  title: { default: en.meta.title, template: `%s | ${en.meta.title}` },
   description: en.meta.description,
 };
 

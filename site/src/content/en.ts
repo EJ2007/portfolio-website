@@ -18,8 +18,8 @@ export const en: SiteContent = {
     label: "Main",
     home: "Home",
     links: [
-      { label: "Projects", href: "#projects" },
-      { label: "Contact", href: "#contact" },
+      { label: "Projects", href: "/projects" },
+      { label: "Contact", href: "/#contact" },
     ],
   },
 
@@ -40,9 +40,16 @@ export const en: SiteContent = {
 
   projectList: { heading: "Projects" },
 
+  projectPage: {
+    back: "All projects",
+    caveat: "Keep in mind",
+    builtWith: "Built with",
+    next: "Next project",
+  },
+
   projects: [
     {
-      // Teammates' names and the team's images wait for their OK.
+      // The team's images wait for their OK.
       slug: "echo",
       name: "ECHØ",
       summary:
@@ -80,6 +87,10 @@ export const en: SiteContent = {
             "202 recordings from 5 people",
             "About 32,000 parameters, 128 KB",
           ],
+        },
+        {
+          heading: "Team",
+          text: "Ian Wilson, Yahya Hallani, Michael Lulic and Eunjun Ko",
         },
         {
           heading: "How we worked",
@@ -139,7 +150,7 @@ export const en: SiteContent = {
         },
         {
           heading: "Testing",
-          text: "60+ end-to-end tests on local practice forms, in English and French",
+          text: "60+ end-to-end tests on local practice forms, in English and French.",
         },
         {
           heading: "How I built it",
@@ -166,6 +177,17 @@ export const en: SiteContent = {
         "A workout tracker for building routines, logging sets and seeing the week add up.",
       cover: "/projects/gym-tracker.svg",
       date: "Started September 2026, still in progress. My first personal project.",
+      media: [
+        {
+          type: "image",
+          src: "/projects/gym-tracker/start-workout.png",
+          alt: "The Start new workout page. An Arms plan is chosen, with 3 sets of 10 bicep curls and 3 sets of 10 tricep extensions.",
+          caption:
+            "Starting a workout from a saved plan, in the older Streamlit version.",
+          width: 2000,
+          height: 872,
+        },
+      ],
       sections: [
         {
           heading: "Why I built it",
@@ -185,11 +207,11 @@ export const en: SiteContent = {
         },
         {
           heading: "Under the hood",
-          text: "Five-table SQLite database, protection against saving a workout twice, and weekly totals that handle time zones and daylight saving",
+          text: "Five-table SQLite database, protection against saving a workout twice, and weekly totals that handle time zones and daylight saving.",
         },
         {
           heading: "Testing",
-          text: "30+ pytest tests, including weight conversions and weekly reports",
+          text: "30+ pytest tests, including weight conversions and weekly reports.",
         },
       ],
       builtWith: [

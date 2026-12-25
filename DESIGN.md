@@ -60,7 +60,8 @@ Body text on light is `#0b1b3d`, with `#4a5876` for quieter text. On dark it is 
 - **Sky:** colours are set for key hours in `home.html` (`KEY`) and blended between them. It updates every five minutes. To preview an hour on the site, add `?hour=21` to the address. In the prototype, run `previewHour(21)` in the browser console.
 - **Hero text:** a soft navy shade behind the text and header keeps white text at 4.5 to 1 or better at every hour. The sun and moon keep clear of the text and the menu.
 - **Trails:** about 60% of the first size and faster to fade. They run only over the hero, stop when the mouse stops, never run on touch, and have an on/off button that the site remembers. The button is hidden where trails can't run.
-- **Reduced motion:** the gate opens at once, trails are off, the globe jumps instead of flying.
+- **Project pages:** one layout for every project, filled from `en.ts`: name, summary, result, links, pictures, then short titled sections. A win or result is bold, a plain date is quiet. Demo clips are silent videos that play only while on screen and can be paused.
+- **Reduced motion:** the gate opens at once, trails are off, demo clips show a still, the globe jumps instead of flying.
 - **Dark and light:** scenes keep their own colours. Reading sections follow the device setting.
 - **Phones:** everything works from 360px wide.
 

@@ -10,7 +10,7 @@ export default function Home() {
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader overlay />
       <main>
         <Hero>
           <h1 className={styles.heading}>{heading}</h1>

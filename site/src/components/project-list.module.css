@@ -2,7 +2,7 @@
   padding: clamp(2.5rem, 7vw, 5.5rem) var(--page-margin);
 }
 
-.section h2 {
+.section .heading {
   margin-bottom: 1.75rem;
   font-size: clamp(2rem, 4vw, 2.75rem);
 }
@@ -14,6 +14,7 @@
 }
 
 .project {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: clamp(1rem, 4vw, 3.5rem);
@@ -22,9 +23,25 @@
   border-top: 1px solid var(--line);
 }
 
-.project h3 {
+.name {
   margin-bottom: 0.5rem;
   font-size: 1.75rem;
+}
+
+.name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Makes the whole row open the project page. */
+.name a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.project:hover .name {
+  color: var(--accent);
 }
 
 .cover {
@@ -35,8 +52,14 @@
 }
 
 .summary,
+.result,
 .detail {
   max-width: 60ch;
+}
+
+.result {
+  margin-top: 0.5rem;
+  font-weight: 600;
 }
 
 .detail {
@@ -44,7 +67,11 @@
   color: var(--text-quiet);
 }
 
+/* Above the row's own link, so these stay clickable. */
 .links {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.5rem;

@@ -1,11 +1,16 @@
 import Image from "next/image";
+import Link from "next/link";
 import { en } from "@/content/en";
 import styles from "./project-list.module.css";
 
-export function ProjectList() {
+/** Every project. On its own page the heading is an h1 and the tools show too. */
+export function ProjectList({ ownPage = false }: { ownPage?: boolean }) {
+  const Heading = ownPage ? "h1" : "h2";
+  const Name = ownPage ? "h2" : "h3";
+
   return (
     <section id="projects" className={styles.section}>
-      <h2>{en.projectList.heading}</h2>
+      <Heading className={styles.heading}>{en.projectList.heading}</Heading>
       <ul className={styles.list}>
         {en.projects.map((project) => (
           <li key={project.slug} className={styles.project}>
@@ -17,9 +22,18 @@ export function ProjectList() {
               height={190}
             />
             <div>
-              <h3>{project.name}</h3>
+              <Name className={styles.name}>
+                <Link href={`/projects/${project.slug}`}>{project.name}</Link>
+              </Name>
               <p className={styles.summary}>{project.summary}</p>
-              <p className={styles.detail}>{project.result ?? project.date}</p>
+              {project.result ? (
+                <p className={styles.result}>{project.result}</p>
+              ) : (
+                <p className={styles.detail}>{project.date}</p>
+              )}
+              {ownPage && (
+                <p className={styles.detail}>{project.builtWith.join(", ")}</p>
+              )}
               <div className={styles.links}>
                 {project.links.map((link) => (
                   <a

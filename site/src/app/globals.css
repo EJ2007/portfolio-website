@@ -22,6 +22,10 @@
   --accent: var(--red);
   --line: #cfd8e8;
 
+  --logo-ink: var(--black);
+  --logo-red: var(--red);
+  --logo-blue: var(--blue);
+
   --page-margin: max(4vw, 1rem);
 
   /* The gate stays shut for a moment, then opens. Change its speed here. */
@@ -41,6 +45,9 @@
     --focus: var(--sky);
     --accent: var(--red-on-dark);
     --line: #2b3f6c;
+    --logo-ink: var(--white);
+    --logo-red: var(--red-on-dark);
+    --logo-blue: var(--blue-on-dark);
   }
 }
 

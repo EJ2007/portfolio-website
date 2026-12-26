@@ -1,4 +1,11 @@
+/* Red and navy halves, like the taegeuk. */
 .contact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.text {
+  align-content: center;
   padding: clamp(2.5rem, 7vw, 5.5rem) var(--page-margin);
   background: var(--red);
   color: var(--white);
@@ -35,4 +42,10 @@
 
 .links a:hover {
   text-decoration-thickness: 3px;
+}
+
+@media (max-width: 699px) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

@@ -10,7 +10,7 @@ Last updated December 26, 2026. Open `prototypes/index.html` in a browser to see
 | Scenes | Korea (hanok village) and Canada (snow, pines, cabin), with a switch |
 | Sky | Follows the visitor's clock. No slider |
 | Globe journey | Keep. Stops: space, Seongnam, Chongqing, Montréal |
-| Particle logo | Keep, EJ logo only. No flag, tiger or soccer ball for now. Suggested place: the contact section |
+| Particle logo | Keep, EJ logo only. No flag, tiger or soccer ball for now. It is in the contact section |
 | Cursor trails | Snow in Canada, 건곤감리 in Korea. Small, and easy to turn off |
 | Goals track | 3D circuit with a car and flags. Eunjun edits a list in the code and picks which goals are public. Visitors can only look |
 | Wind tunnel | Later, in the Lab, after Eunjun builds a version as a real project |
@@ -61,6 +61,8 @@ Body text on light is `#0b1b3d`, with `#4a5876` for quieter text. On dark it is 
 - **Hero text:** a soft navy shade behind the text and header keeps white text at 4.5 to 1 or better at every hour. The sun and moon keep clear of the text and the menu.
 - **Trails:** about 60% of the first size and faster to fade. They run only over the hero, stop when the mouse stops, never run on touch, and have an on/off button that the site remembers. The button is hidden where trails can't run.
 - **Project pages:** one layout for every project, filled from `en.ts`: name, summary, result, links, pictures, then short titled sections. A win or result is bold, a plain date is quiet. Demo clips are silent videos that play only while on screen and can be paused.
+- **Contact section:** two halves, like the taegeuk: text on red, and logo 8 on navy, because the red half of the taegeuk would vanish on red. The halves stack on phones.
+- **Particle logo:** points fly in, move away from the pointer and burst on a click or tap. It loads just before it scrolls into view and pauses off screen. The plain logo shows until then, and stays with reduced motion or when the browser can't draw in 3D.
 - **Sharing card:** links to the site show `site/public/share.jpg`, a picture of the Korea scene at dusk with the Home text. Remake it when the hero or that text changes.
 - **Reduced motion:** the gate opens at once, trails are off, demo clips show a still, the globe jumps instead of flying.
 - **Dark and light:** scenes keep their own colours. Reading sections follow the device setting.

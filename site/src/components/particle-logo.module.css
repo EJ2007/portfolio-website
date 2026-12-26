@@ -1,0 +1,34 @@
+.panel {
+  position: relative;
+  container-type: size;
+  height: 100%;
+  min-height: clamp(16rem, 34vw, 26rem);
+  overflow: hidden;
+  background: var(--night);
+  --logo-ink: var(--white);
+  --logo-red: var(--red-on-dark);
+  --logo-blue: var(--blue-on-dark);
+  /* The same size as the particles: see FILL in lib/particle-logo.ts. */
+  --logo-width: min(72cqw, 50cqh * 58 / 36);
+}
+
+.plain {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.3s;
+}
+
+.panel[data-ready="true"] .plain {
+  opacity: 0;
+}
+
+.panel canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* A finger can still scroll the page from here. */
+  touch-action: pan-y;
+}

@@ -1,6 +1,6 @@
 .logo {
   display: block;
-  width: 4rem;
+  width: var(--logo-width, 4rem);
 }
 
 .spin {

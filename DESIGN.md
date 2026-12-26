@@ -14,7 +14,7 @@ Last updated December 26, 2026. Open `prototypes/index.html` in a browser to see
 | Cursor trails | Snow in Canada, 건곤감리 in Korea. Small, and easy to turn off |
 | Goals track | 3D circuit with a car and flags. Eunjun edits a list in the code and picks which goals are public. Visitors can only look |
 | Wind tunnel | Later, in the Lab, after Eunjun builds a version as a real project |
-| Globe placement | Inside About, moving as you scroll through the story |
+| Globe placement | Inside About, right after the bio, moving as you scroll through the story |
 | Logo use | 8 in the header, 3 as the browser tab icon |
 | First scene | Korea, with a switch that the site remembers |
 | Languages | English first. French and Korean versions of the same site come after. All text lives in one content file so they are easy to add |
@@ -63,6 +63,7 @@ Body text on light is `#0b1b3d`, with `#4a5876` for quieter text. On dark it is 
 - **Project pages:** one layout for every project, filled from `en.ts`: name, summary, result, links, pictures, then short titled sections. A win or result is bold, a plain date is quiet. Demo clips are silent videos that play only while on screen and can be paused.
 - **Contact section:** two halves, like the taegeuk: text on red, and logo 8 on navy, because the red half of the taegeuk would vanish on red. The halves stack on phones.
 - **Particle logo:** points fly in, move away from the pointer and burst on a click or tap. It loads just before it scrolls into view and pauses off screen. The plain logo shows until then, and stays with reduced motion or when the browser can't draw in 3D.
+- **Globe:** it stays in view while the story scrolls past, and flies to each country in about 2.4 seconds. A pin marks each city. It spins slowly in space, rests at each stop, and can be dragged. On phones and tall screens it sits above the text. A dark shade keeps the text readable over the map. Without 3D, only the text shows. Each stop has room for a story and one or two photos under the city. Empty spots show as dashed boxes with `npm run dev` and never on the live site.
 - **Sharing card:** links to the site show `site/public/share.jpg`, a picture of the Korea scene at dusk with the Home text. Remake it when the hero or that text changes.
 - **Reduced motion:** the gate opens at once, trails are off, demo clips show a still, the globe jumps instead of flying.
 - **Dark and light:** scenes keep their own colours. Reading sections follow the device setting.

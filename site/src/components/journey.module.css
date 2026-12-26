@@ -1,0 +1,182 @@
+/* Space is always dark. It runs to both edges of the page. */
+.journey {
+  margin: 0 calc(-1 * var(--page-margin)) clamp(2rem, 5vw, 4rem);
+  background: var(--deep);
+  color: #eef3fc;
+  color-scheme: dark;
+  --text-quiet: #afbedb;
+  --focus: var(--sky);
+}
+
+/* Stays put while the steps scroll over it. */
+.globe {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  /* Moves the globe right, out from under the text. Read by lib/globe.ts. */
+  --globe-shift: 0.17;
+}
+
+.globe canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  /* A finger can still scroll the page from here. */
+  touch-action: pan-y;
+}
+
+.globe canvas:active {
+  cursor: grabbing;
+}
+
+/* Keeps the text readable when the map is behind it. */
+.globe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgb(7 18 48 / 0.92),
+    rgb(7 18 48 / 0.85) 20rem,
+    rgb(7 18 48 / 0) 36rem
+  );
+  pointer-events: none;
+}
+
+.steps {
+  position: relative;
+  margin-top: -100svh;
+  padding: 0 var(--page-margin);
+  /* Lets the mouse reach the globe between the lines of text. */
+  pointer-events: none;
+}
+
+.step {
+  align-content: center;
+  max-width: 23rem;
+  min-height: 85svh;
+  padding: 2rem 0;
+}
+
+.step:first-child,
+.step:last-child {
+  min-height: 100svh;
+}
+
+.step > * {
+  pointer-events: auto;
+}
+
+.step h2,
+.step h3 {
+  font-size: clamp(2.375rem, 6vw, 3.25rem);
+}
+
+.city {
+  margin-top: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.when {
+  color: var(--text-quiet);
+  font-size: 1.0625rem;
+}
+
+.story {
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+}
+
+.photos {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.photos > * {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.photos > :only-child {
+  aspect-ratio: 3 / 2;
+}
+
+/* Marks where a story or photo will go. */
+.empty {
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--sky);
+  border-radius: 6px;
+  background: rgb(7 18 48 / 0.85);
+  color: var(--sky);
+  text-align: center;
+}
+
+.story.empty {
+  min-height: 6.5rem;
+}
+
+/* Phones and tall screens: the globe on top, the text below it. */
+@media (max-width: 799px), (max-aspect-ratio: 1/1) {
+  .globe {
+    z-index: 1;
+    height: 46svh;
+    --globe-shift: 0;
+  }
+
+  .globe::after {
+    background: linear-gradient(rgb(7 18 48 / 0) 80%, var(--deep));
+  }
+
+  .steps {
+    margin-top: 0;
+  }
+
+  .step,
+  .step:first-child,
+  .step:last-child {
+    align-content: start;
+    max-width: 36rem;
+    min-height: 54svh;
+    padding: 1.5rem 0 2.5rem;
+  }
+}
+
+/* No 3D: just the text, without the empty space around it. */
+.journey[data-plain="true"] .globe {
+  display: none;
+}
+
+.journey[data-plain="true"] .steps {
+  margin-top: 0;
+}
+
+.journey[data-plain="true"] .step {
+  min-height: 0;
+}
+
+@media (scripting: none) {
+  .globe {
+    display: none;
+  }
+
+  .steps {
+    margin-top: 0;
+  }
+
+  .step,
+  .step:first-child,
+  .step:last-child {
+    min-height: 0;
+  }
+}

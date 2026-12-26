@@ -14,7 +14,6 @@ import {
   ShaderMaterial,
   Vector2,
   Vector3,
-  WebGLRenderer,
 } from "three";
 import {
   LOGO_BALL,
@@ -24,6 +23,7 @@ import {
   TAEGEUK_RED,
   TAEGEUK_TILT,
 } from "./logo-shapes";
+import { createStage } from "./stage";
 
 /** How much of the panel the logo fills. The plain logo's CSS matches this. */
 const FILL = { width: 0.72, height: 0.5 };
@@ -119,17 +119,8 @@ const BALL = {
   radius: TAEGEUK_RADIUS * LOGO_BALL.scale * SCALE,
 };
 
-/**
- * Puts the particle logo inside `panel` and returns a function that removes it.
- * `onLost` runs if the browser takes the 3D canvas away. Throws if the browser
- * can't draw in 3D.
- */
+/** Puts the particle logo inside `panel`. See createStage for `onLost`. */
 export function startParticleLogo(panel: HTMLElement, onLost: () => void) {
-  const canvas = document.createElement("canvas");
-  canvas.setAttribute("aria-hidden", "true");
-  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: false });
-  renderer.setClearColor(0x000000, 0);
-
   const count = window.matchMedia("(max-width: 699px)").matches ? 7000 : 14000;
   const style = getComputedStyle(panel);
   const sample = logoSampler({
@@ -177,12 +168,7 @@ export function startParticleLogo(panel: HTMLElement, onLost: () => void) {
   const scene = new Scene().add(points);
   const camera = new PerspectiveCamera(VIEW_ANGLE, 1, 0.1, 50);
 
-  function resize() {
-    const width = panel.clientWidth;
-    const height = panel.clientHeight;
-    if (!width || !height) return;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(width, height, false);
+  function resize(width: number, height: number, pixelHeight: number) {
     camera.aspect = width / height;
     camera.position.z =
       Math.max(
@@ -191,8 +177,7 @@ export function startParticleLogo(panel: HTMLElement, onLost: () => void) {
       ) / VIEW_HEIGHT;
     camera.updateProjectionMatrix();
     material.uniforms.distance.value = camera.position.z;
-    material.uniforms.pixels.value = canvas.height / VIEW_HEIGHT;
-    if (!frame) renderer.render(scene, camera);
+    material.uniforms.pixels.value = pixelHeight / VIEW_HEIGHT;
   }
 
   // The pointer is a line going into the scene. Points near it move away.
@@ -222,8 +207,6 @@ export function startParticleLogo(panel: HTMLElement, onLost: () => void) {
     burst = true;
   }
 
-  let frame = 0;
-  let previous = 0;
   let time = 0;
 
   function move(step: number) {
@@ -287,62 +270,27 @@ export function startParticleLogo(panel: HTMLElement, onLost: () => void) {
     positions.needsUpdate = true;
   }
 
-  function draw(now: number) {
-    // A long gap (a slow phone, or a tab coming back) must not fling them.
-    const step = Math.min(0.033, (now - previous) / 1000);
-    previous = now;
-    time += step;
-    move(step);
-    renderer.render(scene, camera);
-    frame = requestAnimationFrame(draw);
-  }
-
-  // It only runs while someone can see it.
-  let onScreen = false;
-  function runOrPause() {
-    const run = onScreen && !document.hidden;
-    if (run && !frame) {
-      previous = performance.now();
-      frame = requestAnimationFrame(draw);
-    } else if (!run && frame) {
-      cancelAnimationFrame(frame);
-      frame = 0;
-    }
-  }
-  const watchScreen = new IntersectionObserver(([entry]) => {
-    onScreen = entry.isIntersecting;
-    runOrPause();
-  });
-  const watchSize = new ResizeObserver(resize);
-
-  function stop() {
-    cancelAnimationFrame(frame);
-    watchScreen.disconnect();
-    watchSize.disconnect();
-    document.removeEventListener("visibilitychange", runOrPause);
-    canvas.removeEventListener("webglcontextlost", lose);
-    canvas.remove();
-    geometry.dispose();
-    material.dispose();
-    renderer.dispose();
-    renderer.forceContextLoss();
-  }
-  function lose() {
-    stop();
-    onLost();
-  }
+  const { canvas, stop } = createStage(
+    panel,
+    {
+      scene,
+      camera,
+      antialias: false,
+      resize,
+      update(step) {
+        time += step;
+        move(step);
+        return true;
+      },
+    },
+    onLost,
+  );
 
   canvas.addEventListener("pointermove", aim);
   canvas.addEventListener("pointerdown", press);
   canvas.addEventListener("pointerup", release);
   canvas.addEventListener("pointerleave", release);
   canvas.addEventListener("pointercancel", release);
-  canvas.addEventListener("webglcontextlost", lose);
-  document.addEventListener("visibilitychange", runOrPause);
-  panel.append(canvas);
-  resize();
-  watchSize.observe(panel);
-  watchScreen.observe(panel);
 
-  return stop;
+  return { stop };
 }

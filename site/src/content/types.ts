@@ -42,6 +42,21 @@ export type Project = {
   links: Link[];
 };
 
+/** The countries the globe knows how to fly to. See lib/globe.ts. */
+export type JourneyPlace = "korea" | "china" | "canada";
+
+export type JourneyStop = {
+  place: JourneyPlace;
+  country: string;
+  city: string;
+  when: string;
+  story?: string;
+  /** One photo fills the column. Two sit side by side, cropped to portrait. */
+  photos?: { src: string; alt: string; width: number; height: number }[];
+  /** Marks the empty spots while the site runs on your own computer. */
+  placeholder: { story: string; photos: string[] };
+};
+
 export type SiteContent = {
   lang: string;
   meta: { title: string; description: string; shareImageAlt: string };
@@ -88,7 +103,7 @@ export type SiteContent = {
     languages: { name: string; level: string }[];
     tools: string[];
   };
-  journey: { country: string; city: string; when: string }[];
+  journey: { heading: string; stops: JourneyStop[] };
   contact: { heading: string; links: Link[] };
   notFound: { heading: string; text: string; links: Link[] };
 };

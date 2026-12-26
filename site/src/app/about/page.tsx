@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Journey } from "@/components/journey";
 import { SiteHeader } from "@/components/site-header";
 import { TitledRow } from "@/components/titled-row";
 import { en } from "@/content/en";
@@ -25,6 +26,8 @@ export default function AboutPage() {
             )}
           </div>
         </div>
+
+        <Journey />
 
         <TitledRow heading={labels.experience}>
           <ol className={styles.entries}>

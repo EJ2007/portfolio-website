@@ -343,15 +343,45 @@ export const en: SiteContent = {
     ],
   },
 
-  journey: [
-    { country: "Korea", city: "Seongnam", when: "Birth to grade 4" },
-    { country: "China", city: "Chongqing", when: "Grades 4 to 6" },
-    {
-      country: "Canada",
-      city: "Montréal",
-      when: "Secondary school, CEGEP (Marianopolis) and university (McGill)",
-    },
-  ],
+  // To fill a stop in, add a story and photos to it:
+  //   story: "Two or three sentences.",
+  //   photos: [{ src: "/journey/korea-1.jpg", alt: "…", width: 1200, height: 1600 }],
+  // Until then its placeholder shows on this computer, but never on the live site.
+  journey: {
+    heading: "Three countries, one map",
+    stops: [
+      {
+        place: "korea",
+        country: "Korea",
+        city: "Seongnam",
+        when: "Birth to grade 4",
+        placeholder: {
+          story: "Story in Korea",
+          photos: ["Photo 1 in Korea", "Photo 2 in Korea"],
+        },
+      },
+      {
+        place: "china",
+        country: "China",
+        city: "Chongqing",
+        when: "Grades 4 to 6",
+        placeholder: {
+          story: "Story in China",
+          photos: ["Photo 1 in China", "Photo 2 in China"],
+        },
+      },
+      {
+        place: "canada",
+        country: "Canada",
+        city: "Montréal",
+        when: "Secondary school, CEGEP (Marianopolis) and university (McGill)",
+        placeholder: {
+          story: "Story in Canada",
+          photos: ["Photo 1 in Canada", "Photo 2 in Canada"],
+        },
+      },
+    ],
+  },
 
   contact: {
     heading: "Contact",

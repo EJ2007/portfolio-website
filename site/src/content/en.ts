@@ -31,6 +31,8 @@ export const en: SiteContent = {
     intro:
       "I'm Eunjun Ko, a first-year Software Engineering co-op student at McGill. I learn best when I'm building something I'll actually use.",
     status: "Looking for a Summer 2027 internship.",
+    notice:
+      "This site is still being built, so some information may be missing or incorrect.",
   },
 
   scene: {

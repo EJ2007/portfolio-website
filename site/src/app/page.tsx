@@ -6,7 +6,7 @@ import { en } from "@/content/en";
 import styles from "./page.module.css";
 
 export default function Home() {
-  const { heading, intro, status } = en.home;
+  const { heading, intro, status, notice } = en.home;
 
   return (
     <>
@@ -16,6 +16,7 @@ export default function Home() {
           <h1 className={styles.heading}>{heading}</h1>
           <p className={styles.intro}>{intro}</p>
           <p className={styles.status}>{status}</p>
+          {notice && <p className={styles.notice}>{notice}</p>}
         </Hero>
         <ProjectList />
         <Contact />

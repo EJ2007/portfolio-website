@@ -61,7 +61,13 @@ export type SiteContent = {
   lang: string;
   meta: { title: string; description: string; shareImageAlt: string };
   nav: { label: string; home: string; links: Link[] };
-  home: { heading: string; intro: string; status: string };
+  home: {
+    heading: string;
+    intro: string;
+    status: string;
+    /** Remove this once the site is finished. */
+    notice?: string;
+  };
   scene: {
     label: string;
     korea: string;

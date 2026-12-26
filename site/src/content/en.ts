@@ -64,7 +64,7 @@ export const en: SiteContent = {
         {
           type: "video",
           src: "/projects/echo/hero.mp4",
-          still: "/projects/echo/hero.jpg",
+          still: "/projects/echo/hero.webp",
           alt: "The ECHØ website, with a flower drawn in white dots beside the words: Your laptop can hear your hands.",
           caption: "The ECHØ website.",
           width: 900,
@@ -73,7 +73,7 @@ export const en: SiteContent = {
         {
           type: "video",
           src: "/projects/echo/care.mp4",
-          still: "/projects/echo/care.jpg",
+          still: "/projects/echo/care.webp",
           alt: "A 3D scene of a patient in bed signalling a caregiver's phone with a hand gesture.",
           caption: "Care: calling for help without reaching a button.",
           width: 900,
@@ -82,7 +82,7 @@ export const en: SiteContent = {
         {
           type: "video",
           src: "/projects/echo/lock.mp4",
-          still: "/projects/echo/lock.jpg",
+          still: "/projects/echo/lock.webp",
           alt: "A 3D scene of a hand gesture in front of a laptop that shows a blocked site.",
           caption: "Lock: a blocked site looks like it's down.",
           width: 900,
@@ -91,7 +91,7 @@ export const en: SiteContent = {
         {
           type: "video",
           src: "/projects/echo/habit.mp4",
-          still: "/projects/echo/habit.jpg",
+          still: "/projects/echo/habit.webp",
           alt: "A 3D scene of a person scratching their arm beside a laptop, with the message: Hands down for a moment.",
           caption: "Habit: a gentle reminder to stop scratching.",
           width: 900,

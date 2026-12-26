@@ -5,17 +5,18 @@ import { entryScript } from "@/lib/entry-script";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
-// "latin" is only what gets preloaded. Korean letters are still included, and
-// the browser fetches them when a page uses them.
+// Korean fonts come in about 90 small pieces each. Preloading would fetch every
+// piece on every page (1.7 MB), so it is off. The browser then downloads only
+// the pieces with letters the page uses.
 const hahmlet = Hahmlet({
   weight: "800",
-  subsets: ["latin"],
+  preload: false,
   variable: "--font-hahmlet",
 });
 
 const plexKr = IBM_Plex_Sans_KR({
   weight: ["400", "500", "600"],
-  subsets: ["latin"],
+  preload: false,
   variable: "--font-plex-kr",
 });
 

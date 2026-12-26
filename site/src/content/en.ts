@@ -11,6 +11,8 @@ export const en: SiteContent = {
     title: "Eunjun Ko",
     description:
       "I'm Eunjun Ko, a first-year Software Engineering co-op student at McGill.",
+    shareImageAlt:
+      "A Korean hanok village at dusk, with the words: Hi, I'm EJ.",
   },
 
   // Only link to a page or section once it is ready.
@@ -19,6 +21,7 @@ export const en: SiteContent = {
     home: "Home",
     links: [
       { label: "Projects", href: "/projects" },
+      { label: "About", href: "/about" },
       { label: "Contact", href: "/#contact" },
     ],
   },
@@ -49,7 +52,6 @@ export const en: SiteContent = {
 
   projects: [
     {
-      // The team's images wait for their OK.
       slug: "echo",
       name: "ECHØ",
       summary:
@@ -58,6 +60,44 @@ export const en: SiteContent = {
       date: "November 2026",
       result:
         "Winner of the Human First track at McGill CodeJam 16, November 2026. Built in 36 hours by a team of four.",
+      media: [
+        {
+          type: "video",
+          src: "/projects/echo/hero.mp4",
+          still: "/projects/echo/hero.jpg",
+          alt: "The ECHØ website, with a flower drawn in white dots beside the words: Your laptop can hear your hands.",
+          caption: "The ECHØ website.",
+          width: 900,
+          height: 538,
+        },
+        {
+          type: "video",
+          src: "/projects/echo/care.mp4",
+          still: "/projects/echo/care.jpg",
+          alt: "A 3D scene of a patient in bed signalling a caregiver's phone with a hand gesture.",
+          caption: "Care: calling for help without reaching a button.",
+          width: 900,
+          height: 540,
+        },
+        {
+          type: "video",
+          src: "/projects/echo/lock.mp4",
+          still: "/projects/echo/lock.jpg",
+          alt: "A 3D scene of a hand gesture in front of a laptop that shows a blocked site.",
+          caption: "Lock: a blocked site looks like it's down.",
+          width: 900,
+          height: 452,
+        },
+        {
+          type: "video",
+          src: "/projects/echo/habit.mp4",
+          still: "/projects/echo/habit.jpg",
+          alt: "A 3D scene of a person scratching their arm beside a laptop, with the message: Hands down for a moment.",
+          caption: "Habit: a gentle reminder to stop scratching.",
+          width: 900,
+          height: 454,
+        },
+      ],
       sections: [
         {
           heading: "How it works",
@@ -227,7 +267,17 @@ export const en: SiteContent = {
     },
   ],
 
+  aboutPage: {
+    heading: "About",
+    experience: "Experience",
+    education: "Education",
+    soccer: "Soccer",
+    languages: "Languages",
+    tools: "Tools",
+  },
+
   about: {
+    resume: { label: "Résumé (PDF)", href: "/Eunjun-Ko-resume.pdf" },
     bio: "I grew up in Korea and have lived in three countries. Moving between three high schools meant starting over many times, and it taught me to find my footing quickly. I got into software because I was good at Python, and I've stayed because of AI. I want to work wherever technology is moving fastest, building tools that make people's lives easier.",
     building:
       "Since I was young, I've loved building things, from Lego sets and puzzles I'd sit with for hours to software today.",
@@ -308,6 +358,15 @@ export const en: SiteContent = {
     links: [
       { label: "GitHub", href: "https://github.com/EJ2007" },
       { label: "LinkedIn", href: "https://www.linkedin.com/in/eunjunko" },
+    ],
+  },
+
+  notFound: {
+    heading: "Page not found",
+    text: "This page doesn't exist, or it has moved.",
+    links: [
+      { label: "Go to Home", href: "/" },
+      { label: "See projects", href: "/projects" },
     ],
   },
 };

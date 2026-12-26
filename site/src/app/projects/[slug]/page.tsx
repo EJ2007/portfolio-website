@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
 import { DemoVideo } from "@/components/demo-video";
 import { SiteHeader } from "@/components/site-header";
+import { TitledRow } from "@/components/titled-row";
 import { en } from "@/content/en";
 import type { ProjectMedia } from "@/content/types";
 import styles from "./page.module.css";
@@ -80,7 +80,7 @@ export default async function ProjectPage({
         )}
 
         {project.sections.map((section) => (
-          <Row key={section.heading} heading={section.heading}>
+          <TitledRow key={section.heading} heading={section.heading}>
             {section.text && <p>{section.text}</p>}
             {section.items && (
               <ul>
@@ -89,16 +89,16 @@ export default async function ProjectPage({
                 ))}
               </ul>
             )}
-          </Row>
+          </TitledRow>
         ))}
         {project.caveat && (
-          <Row heading={labels.caveat}>
+          <TitledRow heading={labels.caveat}>
             <p>{project.caveat}</p>
-          </Row>
+          </TitledRow>
         )}
-        <Row heading={labels.builtWith}>
+        <TitledRow heading={labels.builtWith}>
           <p>{project.builtWith.join(", ")}</p>
-        </Row>
+        </TitledRow>
 
         {next !== project && (
           <Link href={`/projects/${next.slug}`} className={styles.next}>
@@ -110,15 +110,6 @@ export default async function ProjectPage({
         )}
       </main>
     </>
-  );
-}
-
-function Row({ heading, children }: { heading: string; children: ReactNode }) {
-  return (
-    <section className={styles.row}>
-      <h2>{heading}</h2>
-      <div>{children}</div>
-    </section>
   );
 }
 

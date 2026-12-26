@@ -44,7 +44,7 @@ export type Project = {
 
 export type SiteContent = {
   lang: string;
-  meta: { title: string; description: string };
+  meta: { title: string; description: string; shareImageAlt: string };
   nav: { label: string; home: string; links: Link[] };
   home: { heading: string; intro: string; status: string };
   scene: {
@@ -63,7 +63,17 @@ export type SiteContent = {
   };
   /** In display order. */
   projects: Project[];
+  aboutPage: {
+    heading: string;
+    experience: string;
+    education: string;
+    soccer: string;
+    languages: string;
+    tools: string;
+  };
   about: {
+    /** Leave this out until there is a file to link to. */
+    resume?: Link;
     bio: string;
     building: string;
     soccer: string;
@@ -80,4 +90,5 @@ export type SiteContent = {
   };
   journey: { country: string; city: string; when: string }[];
   contact: { heading: string; links: Link[] };
+  notFound: { heading: string; text: string; links: Link[] };
 };

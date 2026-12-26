@@ -61,6 +61,7 @@ Body text on light is `#0b1b3d`, with `#4a5876` for quieter text. On dark it is 
 - **Hero text:** a soft navy shade behind the text and header keeps white text at 4.5 to 1 or better at every hour. The sun and moon keep clear of the text and the menu.
 - **Trails:** about 60% of the first size and faster to fade. They run only over the hero, stop when the mouse stops, never run on touch, and have an on/off button that the site remembers. The button is hidden where trails can't run.
 - **Project pages:** one layout for every project, filled from `en.ts`: name, summary, result, links, pictures, then short titled sections. A win or result is bold, a plain date is quiet. Demo clips are silent videos that play only while on screen and can be paused.
+- **Sharing card:** links to the site show `site/public/share.jpg`, a picture of the Korea scene at dusk with the Home text. Remake it when the hero or that text changes.
 - **Reduced motion:** the gate opens at once, trails are off, demo clips show a still, the globe jumps instead of flying.
 - **Dark and light:** scenes keep their own colours. Reading sections follow the device setting.
 - **Phones:** everything works from 360px wide.

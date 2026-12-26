@@ -117,37 +117,6 @@
   color: var(--text-quiet);
 }
 
-.row {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: 0.75rem clamp(1.5rem, 4vw, 3.5rem);
-  padding: 1.75rem 0;
-  border-top: 1px solid var(--line);
-}
-
-.row h2 {
-  font-size: 1.5rem;
-}
-
-.row p,
-.row ul {
-  max-width: 65ch;
-  margin: 0;
-  font-size: 1.0625rem;
-}
-
-.row ul {
-  padding-left: 1.25rem;
-}
-
-.row li + li {
-  margin-top: 0.5rem;
-}
-
-.row li::marker {
-  color: var(--accent);
-}
-
 .next {
   display: block;
   padding-top: 1.75rem;
@@ -176,8 +145,7 @@
 }
 
 @media (max-width: 699px) {
-  .intro,
-  .row {
+  .intro {
     grid-template-columns: minmax(0, 1fr);
   }
 

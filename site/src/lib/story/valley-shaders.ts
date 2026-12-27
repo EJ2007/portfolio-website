@@ -128,7 +128,7 @@ export const PROGRAMS = {
         vec3 c = vec3(0.); if (soft < .25) c = textureLod(picture, uv, 0.).rgb; else { float spin = texture(grain, gl_FragCoord.xy / 256.).b * 6.283; for (int i = 0; i < 10; i++) { float a = spin + float(i) * 2.4, r = sqrt((float(i) + .5) / 10.) * exp2(soft) * 1.25; c += textureLod(picture, uv + vec2(cos(a), sin(a)) * r / size, max(0., soft - .35)).rgb; } c /= 10.; }
         c = mix(vec3(dot(c, vec3(.3, .59, .11))), c, 1.08); c = c * (.93 + .16 * c); vec3 navy = vec3(.028, .07, .19);
         c = mix(c, navy, smoothstep(.34, .95, length(q * vec2(1.05, 1.1))) * .62); c = mix(c, navy, smoothstep(.74, 1.04, uv.y) * .5); c = mix(c, navy, smoothstep(.2, -.06, uv.y) * .6);
-        vec2 s = (uv - vec2(.5, shadeAt)) * vec2(min(aspect, 1.9) * wideShade, 2.5); c *= mix(vec3(1.), vec3(.3, .36, .52), exp(-dot(s, s) * 2.1) * (1. - .45 * dark));
+        vec2 s = (uv - vec2(.5, shadeAt)) * vec2(min(aspect, 1.9) * wideShade, 2.5); c *= mix(vec3(1.), vec3(.3, .36, .52), exp(-dot(s, s) * 2.1) * (1. - .3 * dark));
         float keep = 1. - length((uv - vec2(.5, .4)) * vec2(aspect, 1.25)) * .72 + (texture(grain, uv * vec2(aspect, 1.) * .8).r - .5) * .7; float a = 1. - smoothstep(-.35, 0., melt * 1.75 - .35 - keep);
         a *= smoothstep(open, open - .22, abs(uv.x - .5) * 1.0) * dip; c += (texture(grain, gl_FragCoord.xy / 256.).a - .5) * .016; colour = vec4(max(c, 0.) * a, a);
       }`,

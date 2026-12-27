@@ -4,7 +4,7 @@ import { SKY_STARTS } from "./story/skies";
 
 // Runs in <head> before the first paint, so nothing flashes:
 // 1. sets the sky and its colours for the visitor's hour
-// 2. plays the gate when Home is opened or refreshed. Coming back to Home from
+// 2. plays the gate when the top of Home is opened or refreshed. Coming back to Home from
 //    another page of the site never replays it, and neither does changing the
 //    language, the back button or reduced motion.
 // 3. lets any click or key press skip the gate, even before React has loaded
@@ -38,6 +38,7 @@ export function entryScript(): string {
     var fromHere = document.referrer.indexOf(location.origin + "/") === 0;
     if (
       ${JSON.stringify(homes)}.indexOf(location.pathname) !== -1 &&
+      !location.hash &&
       (!fromHere || (visit && visit.type === "reload")) &&
       !matchMedia("(prefers-reduced-motion: reduce)").matches &&
       !(visit && visit.type === "back_forward")

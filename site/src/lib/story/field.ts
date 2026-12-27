@@ -18,8 +18,6 @@ import { COMMON, PROGRAMS } from "./valley-shaders";
 /** Seconds: shut, opening, then passing through. Under two in total. */
 const GATE = { wait: 0.35, open: 0.75, pass: 0.8 };
 const GATE_TIME = GATE.wait + GATE.open + GATE.pass;
-/** If the 3D takes longer than this to get ready, the gate is skipped. */
-const GATE_LIMIT = 1700;
 const BURST_TIME = 1.6;
 
 type Drawn = Omit<Shape, "triangles"> & { buffer: WebGLBuffer };
@@ -66,6 +64,8 @@ export function startStory(panel: HTMLElement, onLost: () => void) {
     antialias: false,
     depth: false,
     powerPreference: "high-performance",
+    // Without a real graphics card this would crawl, so show the drawing.
+    failIfMajorPerformanceCaveat: true,
   });
   if (!context) throw new Error("No WebGL 2");
   const gl = context;
@@ -298,7 +298,9 @@ export function startStory(panel: HTMLElement, onLost: () => void) {
     measure();
     shown = whereAt();
 
-    if (root.dataset.gate === "play" && performance.now() > GATE_LIMIT)
+    // CSS shows the words after a moment. Once it has, it is too late for the
+    // gate, because they would have to hide again.
+    if (getComputedStyle(words).visibility === "visible")
       delete root.dataset.gate;
     panel.dataset.ready = "true";
 

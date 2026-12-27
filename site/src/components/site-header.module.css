@@ -40,7 +40,7 @@
 
 /* It waits for the gate, like the words in story.module.css. */
 :root[data-gate="play"] .overlay {
-  animation: appear 0.5s 1.7s both;
+  animation: appear 0.5s 1.2s both;
 }
 
 :root[data-gate="open"] .overlay {

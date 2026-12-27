@@ -23,6 +23,11 @@ export function StoryStage({ flags }: { flags: number[] }) {
     stage?.setHour(hour);
   }, [stage, hour]);
 
+  // Without the 3D there is no gate to wait for.
+  useEffect(() => {
+    if (failed) delete document.documentElement.dataset.gate;
+  }, [failed]);
+
   // The header is white on the valley, and gets a backing further down.
   useEffect(() => {
     const root = document.documentElement;
@@ -46,6 +51,7 @@ export function StoryStage({ flags }: { flags: number[] }) {
         className={styles.panel}
         data-place={place}
         data-flags={JSON.stringify(flags)}
+        data-failed={failed || undefined}
         aria-hidden="true"
       />
       {failed && hour !== null ? (

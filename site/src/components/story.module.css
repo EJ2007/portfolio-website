@@ -36,17 +36,25 @@
   position: absolute;
   inset: 0 0 auto;
   height: 100svh;
-  background:
-    linear-gradient(rgb(7 18 48 / 0.55), rgb(7 18 48 / 0.35)),
-    linear-gradient(var(--sky-top, #081433), var(--sky-bottom, #1d3a75));
+  background: linear-gradient(
+    var(--sky-top, #081433),
+    var(--sky-bottom, #1d3a75)
+  );
 }
 
 .sky svg {
   position: absolute;
-  z-index: -1;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+/* Keeps the words readable, whatever the hour. */
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(7 18 48 / 0.6), rgb(7 18 48 / 0.3));
 }
 
 .panel[data-ready] ~ .sky {
@@ -238,7 +246,7 @@ h2 + .text {
    ready, and "open" that the gate is moving. Both end by themselves. Hidden
    links can't be clicked by accident. */
 :root[data-gate="play"] :is(.hello, .foot, .sky) {
-  animation: appear 0.5s 1.7s both;
+  animation: appear 0.5s 1.2s both;
 }
 
 :root[data-gate="open"] :is(.hello, .foot) {
@@ -297,7 +305,11 @@ h2 + .text {
   display: flex;
 }
 
-/* The gate doesn't play with reduced motion. */
+/* There is no gate without the 3D, or with reduced motion. */
+.panel[data-failed] ~ .main .replay {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .controls .replay {
     display: none;

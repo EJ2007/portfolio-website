@@ -6,17 +6,66 @@
   padding: 0.75rem var(--page-margin);
 }
 
-/* On top of the hero scene, so it keeps its own colours. */
+/* On Home it stays in view, over a soft backing in the colour of the sky. */
 .overlay {
-  position: absolute;
+  position: fixed;
   z-index: 5;
   inset: 0 0 auto;
+  color: var(--text);
+}
+
+.overlay::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -1.5rem;
+  background: linear-gradient(var(--bar) 35%, transparent);
+  opacity: 0.94;
+  transition: opacity 0.4s;
+}
+
+/* At the very top it sits on the valley, so it is always white. */
+:root:not([data-scrolled]) .overlay {
   color: var(--white);
-  color-scheme: dark;
   --focus: var(--sky);
+  --line: rgb(255 255 255 / 0.4);
   --logo-ink: var(--white);
   --logo-red: var(--red-on-dark);
   --logo-blue: var(--blue-on-dark);
+}
+
+:root:not([data-scrolled]) .overlay::before {
+  opacity: 0;
+}
+
+/* It waits for the gate, like the words in story.module.css. */
+:root[data-gate="play"] .overlay {
+  animation: appear 0.5s 1.7s both;
+}
+
+:root[data-gate="open"] .overlay {
+  animation: appear-after-gate 0.5s 0.76s both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes appear-after-gate {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Without JavaScript the backing never appears, so the header scrolls away. */
+@media (scripting: none) {
+  .overlay {
+    position: absolute;
+  }
 }
 
 .home {
@@ -28,16 +77,6 @@
 .menus {
   display: flex;
   align-items: center;
-}
-
-/* In very wide windows the sun and moon pass behind the menu. */
-@media (min-width: 700px) and (min-aspect-ratio: 9/5) {
-  .overlay .menus {
-    margin-right: -0.75rem;
-    padding: 0 0.75rem;
-    border-radius: 8px;
-    background: rgb(7 18 48 / 0.5);
-  }
 }
 
 /* On phones the languages are at the bottom of the page. */
@@ -52,9 +91,28 @@
     padding-left: 1.25rem;
     border-left: 1px solid var(--line);
   }
+}
 
-  .overlay .languages {
-    border-color: rgb(255 255 255 / 0.4);
+.resume {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .resume {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-left: 1.5rem;
+    padding: 0 1.25rem;
+    border-radius: 1.5rem;
+    background: var(--pill, var(--red));
+    color: var(--pill-text, var(--white));
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .resume:hover {
+    background: var(--pill-hover, #b32530);
   }
 }
 
@@ -102,10 +160,6 @@
     padding: 0 0.25rem;
     font-size: 0.9375rem;
   }
-}
-
-.overlay .menus a {
-  text-shadow: 0 0 0.5rem rgb(7 18 48 / 0.7);
 }
 
 .links a:hover,

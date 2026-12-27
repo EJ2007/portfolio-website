@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" class="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eunjun Ko: prototype</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500&family=IBM+Plex+Sans+KR:wght@300;400;600&display=swap">
+<script>
+// Which of the four backgrounds suits an hour. Runs first, so nothing flashes.
+window.skyName = h => h >= 5 && h < 8 ? 'sunrise' : h >= 8 && h < 17 ? 'day' : h >= 17 && h < 20.5 ? 'sunset' : 'night';
+{ const asked = new URLSearchParams(location.search).get('hour'), d = new Date(); document.documentElement.dataset.sky = skyName(asked === null ? d.getHours() + d.getMinutes() / 60 : +asked); }
+</script>
+<style>
+/* The page opens on a valley in 3D. As you scroll, the picture breaks into
+   triangles, which then take a new shape for each section. The rest is type on
+   navy: no cards, boxes or dividers. */
+:root {
+  color-scheme: dark;
+  --night: #0b1b3d;
+  --deep: #071230;
+  --white: #fff;
+  --red: #cd2e3a;
+  --margin: max(8vw, 1.25rem);
+
+  /* Night. The other three change these roles below. */
+  --text: #fff;
+  --quiet: #afbedb;
+  --label: #8fb8ee;
+  --focus: #8fb8ee;
+  --pill: var(--red);
+  --pill-hover: #b32530;
+  --pill-text: #fff;
+  --logo-red: #e8404c;
+  --logo-blue: #4a90e8;
+  --bar: var(--deep);
+  --shade: rgb(9 23 54 / 0.85);
+  --back: radial-gradient(75% 85% at var(--glow, 70%) 50%, #12285a, var(--night) 45%, var(--deep) 100%);
+}
+[data-sky="day"] {
+  color-scheme: light;
+  --text: #0b1b3d;
+  --quiet: #4a5876;
+  --label: #0047a0;
+  --focus: #0047a0;
+  --logo-red: #cd2e3a;
+  --logo-blue: #0047a0;
+  --bar: #fff;
+  --shade: rgb(255 255 255 / 0.88);
+  --back: radial-gradient(70% 80% at var(--glow, 70%) 50%, #dbe9fa, #f3f8fe 55%, #fff 100%);
+}
+[data-sky="sunrise"] {
+  color-scheme: light;
+  --text: #0b1b3d;
+  --quiet: #3f4a6b;
+  --label: #0b3f8f;
+  --focus: #0047a0;
+  --logo-red: #cd2e3a;
+  --logo-blue: #0047a0;
+  --bar: #c9d8f3;
+  --shade: rgb(250 232 226 / 0.8);
+  --back: radial-gradient(60% 55% at var(--glow, 70%) 92%, #fff3d6, rgb(255 214 170 / 0.6) 45%, transparent), linear-gradient(#bcd0f2, #e6dcec 38%, #fbdccf 68%, #ffc7ad);
+}
+[data-sky="sunset"] {
+  --text: #fff;
+  --quiet: #ecd3dc;
+  --label: #ffd0ae;
+  --focus: #ffd0ae;
+  --pill: #fff;
+  --pill-hover: #ffe3d3;
+  --pill-text: #4a1c48;
+  --logo-red: #ff6b6b;
+  --logo-blue: #8fb0ff;
+  --bar: #1c1a4a;
+  --shade: rgb(48 26 74 / 0.72);
+  --back: radial-gradient(55% 45% at var(--glow, 70%) 100%, rgb(255 158 96 / 0.75), rgb(232 92 84 / 0.4) 50%, transparent), linear-gradient(#1c1a4a, #45285f 42%, #762f5c 74%, #983a4b);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--deep);
+  color: var(--text);
+  font: 300 1.125rem/1.55 "IBM Plex Sans KR", system-ui, sans-serif;
+  overflow-x: clip;
+}
+#field {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--back);
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+
+header {
+  position: fixed;
+  z-index: 3;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem max(3vw, 1.25rem);
+}
+header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -1.5rem;
+  background: linear-gradient(var(--bar) 30%, transparent);
+  opacity: 0.94;
+  transition: opacity 0.4s;
+}
+.top header::before { opacity: 0; }
+.top:not(.opening) :is(nav a:not(.pill), .logo) { color: #fff; }
+.top:not(.opening) .logo { --logo-red: #e8404c; --logo-blue: #4a90e8; }
+.logo { display: grid; place-items: center; min-height: 2.75rem; }
+.logo svg { display: block; width: 4rem; }
+nav { display: flex; align-items: center; gap: clamp(0.25rem, 1.6vw, 1.5rem); }
+nav a:not(.pill) {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  color: var(--quiet);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+nav a:not(.pill):is(:hover, [aria-current]) { color: var(--text); }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 1.5rem;
+  background: var(--pill);
+  color: var(--pill-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.pill:hover { background: var(--pill-hover); }
+
+main { position: relative; z-index: 2; pointer-events: none; }
+main a { pointer-events: auto; }
+section {
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  margin-bottom: 45svh;
+  padding: 7rem var(--margin) 4rem;
+}
+section:last-child { margin-bottom: 0; }
+section > div { width: min(100%, 38vw); }
+section.right > div { justify-self: end; }
+/* A soft shade, so the triangles never make the words hard to read. */
+section:not(#home) > div { position: relative; }
+section:not(#home) > div::before { content: ""; position: absolute; z-index: -1; inset: -4rem -3rem; background: radial-gradient(closest-side, var(--shade) 45%, transparent); }
+h1, h2 {
+  margin: 0;
+  font: 400 clamp(2.75rem, 7vw, 7rem)/1 Hahmlet, "Nanum Myeongjo", Georgia, serif;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+h2 { font-size: clamp(2.25rem, 4.6vw, 4.75rem); line-height: 1.04; }
+
+/* The opening: words in the sky, and the valley below them. */
+#home { color: #fff; grid-template-rows: 1fr auto; justify-items: center; margin-bottom: 130svh; padding: clamp(6.5rem, 17svh, 11rem) 1.25rem 2.25rem; text-align: center; }
+#home > div { width: auto; }
+#home > div:first-child { align-self: start; max-width: 36rem; }
+#home h1 { font-size: clamp(3rem, 6.4vw, 6rem); }
+#home .body { max-width: 25rem; margin: 1.125rem auto 0; font-weight: 400; }
+#home .actions { justify-content: center; }
+/* While the gate opens, the words wait. Only the script adds this class. */
+#home > div { transition: opacity 0.5s; }
+.opening #home > div { opacity: 0; }
+.places { display: none; padding: 0.25rem; border-radius: 1.75rem; background: rgb(7 18 48 / 0.72); pointer-events: auto; }
+.live .places { display: flex; }
+.places button { min-width: 6rem; min-height: 2.75rem; border: 0; border-radius: 1.5rem; background: none; color: #afbedb; font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer; }
+.places button:hover { color: var(--white); }
+.places button[aria-pressed="true"] { background: var(--white); color: var(--night); }
+.credit { margin: 1.5rem 0 0; color: var(--quiet); font-size: 0.875rem; }
+.credit a { display: inline-block; padding: 0.75rem 0; }
+.label {
+  margin: 2rem 0 0;
+  color: var(--label);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+.body { max-width: 30rem; margin: 0.625rem 0 0; text-wrap: pretty; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; margin-top: 1.75rem; }
+.actions a:not(.pill) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 400;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.375rem;
+}
+h2 + .body { margin-top: 1.5rem; }
+.stops { margin: 1.5rem 0 0; }
+.stops div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0 1rem; margin-top: 0.5rem; }
+.stops dt { font-weight: 600; }
+.stops dd { margin: 0; color: var(--quiet); }
+
+/* On phones the shape takes the top half and the words sit below it. */
+@media (max-width: 799px) {
+  body { font-size: 1.0625rem; }
+  header { padding: 0.75rem 1.25rem; }
+  .logo svg { width: 3.25rem; }
+  nav { gap: 0; }
+  nav a:not(.pill) { padding: 0 0.35rem; font-size: 0.75rem; }
+  nav .pill { display: none; }
+  section { align-items: end; margin-bottom: 30svh; padding: 48svh 1.25rem 2rem; }
+  #home { align-items: stretch; margin-bottom: 110svh; }
+  section:not(#home) > div { position: relative; justify-self: start; width: 100%; }
+  section:not(#home) > div::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -3rem -1.25rem -2rem;
+    background: linear-gradient(transparent, var(--shade) 4.5rem);
+  }
+  .label { margin-top: 1rem; }
+  .stops div { grid-template-columns: 6rem 1fr; }
+}
+/* Only in this prototype: jump to another time of day. */
+.tools { position: fixed; z-index: 4; left: 1rem; bottom: 1rem; display: flex; gap: 0.25rem; padding: 0.25rem; border-radius: 0.75rem; background: rgb(7 18 48 / 0.85); }
+.tools button { min-height: 2.75rem; padding: 0 0.75rem; border: 0; border-radius: 0.5rem; background: none; color: #dbe5f7; font: 600 0.8125rem/1 inherit; font-family: inherit; cursor: pointer; }
+.tools button[aria-pressed="true"] { background: #fff; color: #0b1b3d; }
+.tools button:last-child { margin-left: 0.5rem; }
+@media (max-width: 799px) { .tools { inset: auto 0 0; justify-content: center; border-radius: 0; } .tools button { padding: 0 0.5rem; } #home { padding-bottom: 5rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+
+<header>
+  <a class="logo" href="#home" aria-label="Home">
+    <svg viewBox="0 4 58 36" aria-hidden="true">
+      <path fill="currentColor" d="M0 4h24v8H0zM0 18h24v8H0zM0 32h24v8H0zM34 4h24v22a14 14 0 0 1-28 0h8a6 6 0 0 0 12 0V12H34z"/>
+      <g transform="translate(43 21.5) scale(.42) rotate(33.69)"><circle r="12" style="fill:var(--logo-blue)"/><path d="M-12 0A12 12 0 0 1 12 0A6 6 0 0 0 0 0A6 6 0 0 1-12 0Z" style="fill:var(--logo-red)"/></g>
+    </svg>
+  </a>
+  <nav aria-label="Main">
+    <a href="#echo">Projects</a>
+    <a href="#journey">About</a>
+    <a href="#goals">Goals</a>
+    <a href="#contact">Contact</a>
+    <a class="pill" href="../site/public/Eunjun-Ko-resume.pdf">Résumé</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home"><div>
+    <h1>Hi, I'm EJ.</h1>
+    <p class="body">I'm Eunjun Ko, a first-year Software Engineering co-op student at McGill.</p>
+    <p class="actions"><a class="pill" href="#echo">See projects</a></p>
+  </div>
+  <div class="places" role="group" aria-label="Scene"><button type="button" data-place="kr" aria-pressed="true">Korea</button><button type="button" data-place="ca" aria-pressed="false">Canada</button></div></section>
+
+  <section id="intro" data-shape="place"><div>
+    <h2>I learn best when I'm building something I'll actually use</h2>
+    <p class="label">Looking for a Summer 2027 internship</p>
+    <p class="actions"><a class="pill" href="../site/public/Eunjun-Ko-resume.pdf">Résumé</a><a href="#contact">Contact</a></p>
+  </div></section>
+
+  <section id="echo" class="right" data-shape="hand"><div>
+    <h2>Your laptop can hear your hands</h2>
+    <p class="label">ECHØ, winner of the Human First track at McGill CodeJam 16</p>
+    <p class="body">ECHØ turns an ordinary laptop into a sonar that reads hand gestures, with no camera and no extra hardware. Built in 36 hours by a team of four.</p>
+    <p class="actions"><a class="pill" href="https://echo-codejam16.vercel.app">Live site</a><a href="https://github.com/I-ala-Wilson/codejam16">Code</a></p>
+  </div></section>
+
+  <section id="autoapply" data-shape="form"><div>
+    <h2>Applications filled in one click</h2>
+    <p class="label">Internship AutoApply, December 2026</p>
+    <p class="body">A free Chrome extension that fills out job applications from a profile stored only in your browser.</p>
+    <p class="actions"><a class="pill" href="https://github.com/EJ2007/internship-autoapply">Code and install guide</a></p>
+  </div></section>
+
+  <section id="gym" class="right" data-shape="dumbbell"><div>
+    <h2>See the week add up</h2>
+    <p class="label">Gym Tracker, my first personal project</p>
+    <p class="body">A workout tracker for building routines, logging sets and seeing the week add up. Started September 2026, still in progress.</p>
+    <p class="actions"><a class="pill" href="https://github.com/EJ2007/gym-tracker">Code</a></p>
+  </div></section>
+
+  <section id="journey" data-shape="globe"><div>
+    <h2>Three countries, one map</h2>
+    <p class="body">Moving between three high schools meant starting over many times, and it taught me to find my footing quickly.</p>
+    <dl class="stops">
+      <div><dt>Seongnam</dt><dd>Birth to grade 4</dd></div>
+      <div><dt>Chongqing</dt><dd>Grades 4 to 6</dd></div>
+      <div><dt>Montréal</dt><dd>Secondary school, CEGEP and university</dd></div>
+    </dl>
+  </div></section>
+
+  <section id="soccer" class="right" data-shape="ball"><div>
+    <h2>Good defence wins games</h2>
+    <p class="body">I've played centre-back in competitive soccer since I was young, and it taught me to lead from the back.</p>
+  </div></section>
+
+  <section id="goals" data-shape="circuit"><div>
+    <h2>One lap is one year</h2>
+    <p class="label">My 2027 goals on Circuit Gilles Villeneuve</p>
+    <p class="body">Every flag is a goal, from McHacks 14 in January to the MFE season end in December.</p>
+    <p class="actions"><a class="pill" href="https://eunjunko.vercel.app/goals">See my goals</a></p>
+    <p class="credit">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
+  </div></section>
+
+  <section id="contact" class="right" data-shape="logo"><div>
+    <h2>Let's build something</h2>
+    <p class="label">Looking for a Summer 2027 internship</p>
+    <p class="actions"><a class="pill" href="https://www.linkedin.com/in/eunjunko">LinkedIn</a><a href="https://github.com/EJ2007">GitHub</a></p>
+  </div></section>
+</main>
+
+<script src="land.js"></script>
+<script src="constellation-shapes.js"></script>
+<script src="constellation-scene.js"></script>
+<script src="constellation.js"></script>
+</body>
+</html>

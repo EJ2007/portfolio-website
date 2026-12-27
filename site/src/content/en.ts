@@ -21,6 +21,7 @@ export const en: SiteContent = {
     label: "Main",
     home: "Home",
     languages: "Other languages",
+    resume: "Résumé",
     links: [
       { label: "Projects", href: "/projects" },
       { label: "About", href: "/about" },
@@ -32,10 +33,30 @@ export const en: SiteContent = {
   home: {
     heading: "Hi, I'm EJ.",
     intro:
-      "I'm Eunjun Ko, a first-year Software Engineering co-op student at McGill. I learn best when I'm building something I'll actually use.",
+      "I'm Eunjun Ko, a first-year Software Engineering co-op student at McGill.",
     status: "Looking for a Summer 2027 internship.",
     notice:
       "This site is still being built, so some information may be missing or incorrect.",
+    story: {
+      seeProjects: "See projects",
+      seeProject: "See the project",
+      learn: "I learn best when I'm building something I'll actually use",
+      journey: {
+        text: "Moving between three high schools meant starting over many times, and it taught me to find my footing quickly.",
+        link: "More about me",
+      },
+      soccer: {
+        heading: "Good defence wins games",
+        text: "I've played centre-back in competitive soccer since I was young, and it taught me to lead from the back.",
+      },
+      goals: {
+        heading: "One lap is one year",
+        label: "On Montréal's Circuit Gilles Villeneuve",
+        text: "Every flag is one of my goals, placed on the lap by its date.",
+        link: "See my goals",
+      },
+      contact: "Let's build something",
+    },
   },
 
   scene: {
@@ -65,6 +86,12 @@ export const en: SiteContent = {
       date: "November 2026",
       result:
         "Winner of the Human First track at McGill CodeJam 16, November 2026. Built in 36 hours by a team of four.",
+      pitch: {
+        headline: "Your laptop can hear your hands",
+        label: "ECHØ, winner of the Human First track at McGill CodeJam 16",
+        text: "ECHØ turns an ordinary laptop into a sonar that reads hand gestures, with no camera and no extra hardware. Built in 36 hours by a team of four.",
+        shape: "hand",
+      },
       media: [
         {
           type: "video",
@@ -164,6 +191,12 @@ export const en: SiteContent = {
         "A free Chrome extension that fills out job applications in one click, from a profile stored only in your browser.",
       cover: "/projects/internship-autoapply.svg",
       date: "December 2026",
+      pitch: {
+        headline: "Applications filled in one click",
+        label: "Internship AutoApply, December 2026",
+        text: "A free Chrome extension that fills out job applications from a profile stored only in your browser.",
+        shape: "form",
+      },
       media: [
         {
           type: "video",
@@ -234,6 +267,12 @@ export const en: SiteContent = {
         "A workout tracker for building routines, logging sets and seeing the week add up.",
       cover: "/projects/gym-tracker.svg",
       date: "Started September 2026, still in progress. My first personal project.",
+      pitch: {
+        headline: "See the week add up",
+        label: "Gym Tracker, my first personal project",
+        text: "A workout tracker for building routines, logging sets and seeing the week add up. Started September 2026, still in progress.",
+        shape: "dumbbell",
+      },
       media: [
         {
           type: "image",

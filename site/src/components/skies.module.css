@@ -1,0 +1,90 @@
+/* The four skies of Home. <html data-sky> is set before the first paint by
+   lib/entry-script.ts. The triangle colours are in lib/story/skies.ts. */
+.skies {
+  color-scheme: dark;
+  color: var(--text);
+  --text: #ffffff;
+  --text-quiet: #afbedb;
+  --label: #8fb8ee;
+  --focus: #8fb8ee;
+  --line: rgb(255 255 255 / 0.25);
+  --logo-ink: var(--white);
+  --logo-red: var(--red-on-dark);
+  --logo-blue: var(--blue-on-dark);
+  --pill: var(--red);
+  --pill-hover: #b32530;
+  --pill-text: var(--white);
+  /* Behind the header, and behind the words. */
+  --bar: var(--deep);
+  --shade: rgb(9 23 54 / 0.85);
+  /* The brightest spot sits behind the shape. field.ts moves --glow. */
+  --back: radial-gradient(
+    75% 85% at var(--glow, 74%) 50%,
+    #12285a,
+    var(--night) 45%,
+    var(--deep) 100%
+  );
+}
+
+:root[data-sky="sunrise"] .skies {
+  color-scheme: light;
+  --text: #0b1b3d;
+  --text-quiet: #3f4a6b;
+  --label: #0b3f8f;
+  --focus: var(--blue);
+  --line: rgb(11 27 61 / 0.25);
+  --logo-ink: var(--night);
+  --logo-red: var(--red);
+  --logo-blue: var(--blue);
+  --bar: #c9d8f3;
+  --shade: rgb(250 232 226 / 0.8);
+  --back:
+    radial-gradient(
+      60% 55% at var(--glow, 74%) 92%,
+      #fff3d6,
+      rgb(255 214 170 / 0.6) 45%,
+      transparent
+    ),
+    linear-gradient(#bcd0f2, #e6dcec 38%, #fbdccf 68%, #ffc7ad);
+}
+
+:root[data-sky="day"] .skies {
+  color-scheme: light;
+  --text: #0b1b3d;
+  --text-quiet: #4a5876;
+  --label: var(--blue);
+  --focus: var(--blue);
+  --line: rgb(11 27 61 / 0.2);
+  --logo-ink: var(--night);
+  --logo-red: var(--red);
+  --logo-blue: var(--blue);
+  --bar: #ffffff;
+  --shade: rgb(255 255 255 / 0.88);
+  --back: radial-gradient(
+    70% 80% at var(--glow, 74%) 50%,
+    #dbe9fa,
+    #f3f8fe 55%,
+    #ffffff 100%
+  );
+}
+
+:root[data-sky="sunset"] .skies {
+  --text-quiet: #ecd3dc;
+  --label: #ffd0ae;
+  --focus: #ffd0ae;
+  --logo-red: #ff6b6b;
+  --logo-blue: #8fb0ff;
+  --pill: #ffffff;
+  --pill-hover: #ffe3d3;
+  --pill-text: #4a1c48;
+  --bar: #1c1a4a;
+  --shade: rgb(48 26 74 / 0.72);
+  --back:
+    radial-gradient(
+      55% 45% at var(--glow, 74%) 100%,
+      rgb(255 158 96 / 0.75),
+      rgb(232 92 84 / 0.4) 50%,
+      transparent
+    ),
+    linear-gradient(#1c1a4a, #45285f 42%, #762f5c 74%, #983a4b);
+}

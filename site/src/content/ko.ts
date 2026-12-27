@@ -21,6 +21,7 @@ export const ko: SiteContent = {
     label: "주 메뉴",
     home: "홈",
     languages: "다른 언어",
+    resume: "이력서",
     links: [
       { label: "프로젝트", href: "/projects" },
       { label: "소개", href: "/about" },
@@ -31,11 +32,30 @@ export const ko: SiteContent = {
 
   home: {
     heading: "안녕하세요, EJ입니다.",
-    intro:
-      "맥길 대학교 소프트웨어 공학과(코업) 1학년 Eunjun Ko입니다. 제가 실제로 쓸 것을 만들 때 가장 많이 배웁니다.",
+    intro: "맥길 대학교 소프트웨어 공학과(코업) 1학년 Eunjun Ko입니다.",
     status: "2027년 여름 인턴십을 찾고 있습니다.",
     notice:
       "아직 만들고 있는 사이트라서 빠지거나 틀린 정보가 있을 수 있습니다.",
+    story: {
+      seeProjects: "프로젝트 보기",
+      seeProject: "자세히 보기",
+      learn: "실제로 쓸 것을 만들 때 가장 많이 배웁니다",
+      journey: {
+        text: "고등학교를 세 군데 다니면서 여러 번 처음부터 다시 시작해야 했고, 그 덕분에 새로운 곳에 빨리 적응하는 법을 배웠습니다.",
+        link: "소개 더 보기",
+      },
+      soccer: {
+        heading: "좋은 수비는 경기를 이깁니다",
+        text: "어릴 때부터 대회에 나가는 팀에서 센터백으로 뛰면서 뒤에서 팀을 이끄는 법을 배웠습니다.",
+      },
+      goals: {
+        heading: "한 바퀴가 1년입니다",
+        label: "몬트리올 질 빌뇌브 서킷",
+        text: "깃발 하나하나가 제 목표이고, 날짜에 맞춰 트랙 위에 꽂혀 있습니다.",
+        link: "목표 보기",
+      },
+      contact: "함께 만들어 봐요",
+    },
   },
 
   scene: {
@@ -58,6 +78,12 @@ export const ko: SiteContent = {
   projects: [
     {
       ...echo,
+      pitch: {
+        headline: "노트북이 손의 움직임을 듣습니다",
+        label: "ECHØ, McGill CodeJam 16 Human First 부문 우승",
+        text: "ECHØ는 카메라나 추가 장비 없이 평범한 노트북을 손동작을 읽는 소나로 바꿉니다. 네 명이 36시간 만에 만들었습니다.",
+        shape: "hand",
+      },
       summary:
         "노트북이 손의 움직임을 듣습니다. ECHØ는 카메라나 추가 장비 없이 평범한 노트북을 손동작을 읽는 소나로 바꿉니다.",
       date: "2026년 11월",
@@ -126,6 +152,12 @@ export const ko: SiteContent = {
     },
     {
       ...autoapply,
+      pitch: {
+        headline: "클릭 한 번으로 채우는 지원서",
+        label: "Internship AutoApply, 2026년 12월",
+        text: "브라우저에만 저장된 프로필로 입사 지원서를 채워 주는 무료 크롬 확장 프로그램입니다.",
+        shape: "form",
+      },
       summary:
         "브라우저에만 저장된 프로필로 입사 지원서를 클릭 한 번에 채워 주는 무료 크롬 확장 프로그램입니다.",
       date: "2026년 12월",
@@ -184,6 +216,12 @@ export const ko: SiteContent = {
     },
     {
       ...gymTracker,
+      pitch: {
+        headline: "한 주의 운동이 쌓이는 것을 보세요",
+        label: "Gym Tracker, 제 첫 개인 프로젝트",
+        text: "루틴을 만들고, 세트를 기록하고, 한 주의 운동이 쌓이는 것을 볼 수 있는 운동 기록 앱입니다. 2026년 9월에 시작해 지금도 만들고 있습니다.",
+        shape: "dumbbell",
+      },
       summary:
         "루틴을 만들고, 세트를 기록하고, 한 주의 운동이 쌓이는 것을 볼 수 있는 운동 기록 앱입니다.",
       date: "2026년 9월에 시작해 지금도 만들고 있습니다. 제 첫 개인 프로젝트입니다.",

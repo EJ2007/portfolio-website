@@ -10,12 +10,12 @@ type Props = {
   content: SiteContent;
   /** This page's address without its language, such as "/projects/echo". */
   path: string;
-  /** Lays the header over the hero scene. */
+  /** Keeps the header on top of the story on Home. */
   overlay?: boolean;
 };
 
 export function SiteHeader({ content, path, overlay = false }: Props) {
-  const { lang, nav } = content;
+  const { lang, nav, about } = content;
 
   return (
     <header
@@ -50,6 +50,11 @@ export function SiteHeader({ content, path, overlay = false }: Props) {
         <div className={styles.languages}>
           <LanguageLinks lang={lang} path={path} label={nav.languages} />
         </div>
+        {about.resume && (
+          <a className={styles.resume} href={about.resume.href}>
+            {nav.resume}
+          </a>
+        )}
       </div>
     </header>
   );

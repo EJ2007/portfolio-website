@@ -1,0 +1,349 @@
+/* The page opens on a valley in 3D. As you scroll, the picture breaks into
+   triangles, which take a new shape for each section. */
+.story {
+  position: relative;
+  overflow-x: clip;
+  font-size: 1.125rem;
+}
+
+.story::before,
+.panel {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  /* The largest height, so nothing jumps when a phone's address bar hides. */
+  height: 100lvh;
+}
+
+.story::before {
+  background: var(--back);
+}
+
+.panel canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.panel[data-ready] canvas {
+  opacity: 1;
+}
+
+/* A plain sky until the valley is ready, or if it can't be drawn. */
+.sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100svh;
+  background:
+    linear-gradient(rgb(7 18 48 / 0.55), rgb(7 18 48 / 0.35)),
+    linear-gradient(var(--sky-top, #081433), var(--sky-bottom, #1d3a75));
+}
+
+.sky svg {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.panel[data-ready] ~ .sky {
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.main {
+  position: relative;
+  z-index: 3;
+  /* The canvas behind reacts to clicks between the words. */
+  pointer-events: none;
+}
+
+.main :is(a, button) {
+  pointer-events: auto;
+}
+
+.main section {
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  margin-bottom: 45svh;
+  padding: 7rem max(8vw, 1.25rem) 4rem;
+}
+
+.main section:last-child {
+  margin-bottom: 0;
+}
+
+.words {
+  position: relative;
+  width: min(100%, 38vw);
+}
+
+.main [data-side="right"] .words {
+  justify-self: end;
+}
+
+/* A soft shade, so the triangles never make the words hard to read. */
+.words::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -4rem -3rem;
+  background: radial-gradient(closest-side, var(--shade) 45%, transparent);
+}
+
+.main h1,
+.main h2 {
+  font-size: clamp(2.25rem, 4.6vw, 4.75rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+
+.main :is(h1, h2):lang(ko) {
+  line-height: 1.2;
+}
+
+.label {
+  margin-top: 2rem;
+  color: var(--label);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.text {
+  max-width: 30rem;
+  margin-top: 0.625rem;
+}
+
+h2 + .text {
+  margin-top: 1.5rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.75rem;
+  margin-top: 1.75rem;
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.375rem;
+}
+
+.actions a:hover {
+  text-decoration-thickness: 3px;
+}
+
+.actions .pill {
+  padding: 0 1.375rem;
+  border-radius: 1.5rem;
+  background: var(--pill);
+  color: var(--pill-text);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.actions .pill:hover {
+  background: var(--pill-hover);
+}
+
+.stops {
+  margin: 1.5rem 0 0;
+}
+
+.stops div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0 1rem;
+  margin-top: 0.5rem;
+}
+
+.stops dt {
+  font-weight: 600;
+}
+
+.stops dd {
+  margin: 0;
+  color: var(--text-quiet);
+}
+
+.credit {
+  margin-top: 1.25rem;
+  color: var(--text-quiet);
+  font-size: 0.875rem;
+}
+
+.credit a {
+  display: inline-block;
+  padding: 0.75rem 0;
+  color: inherit;
+}
+
+/* ---- The opening: words in the sky, and the valley below them ---- */
+
+.main .opening {
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  margin-bottom: 130svh;
+  padding: clamp(6.5rem, 17svh, 11rem) 1.25rem 2.25rem;
+  color: var(--white);
+  text-align: center;
+  --focus: var(--sky);
+}
+
+.opening .hello {
+  align-self: start;
+  max-width: 36rem;
+}
+
+.opening h1 {
+  font-size: clamp(3rem, 6.4vw, 6rem);
+}
+
+.opening .text {
+  max-width: 25rem;
+  margin: 1.125rem auto 0;
+}
+
+.opening .actions {
+  justify-content: center;
+}
+
+/* Dark behind the buttons and the notice, whatever the valley looks like. */
+.foot {
+  max-width: 27rem;
+  padding: 0.25rem;
+  border-radius: 1.75rem;
+  background: rgb(7 18 48 / 0.78);
+}
+
+.notice {
+  padding: 0.375rem 1.25rem 0.625rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* While the gate opens, the words wait. "play" means the 3D is still getting
+   ready, and "open" that the gate is moving. Both end by themselves. Hidden
+   links can't be clicked by accident. */
+:root[data-gate="play"] :is(.hello, .foot, .sky) {
+  animation: appear 0.5s 1.7s both;
+}
+
+:root[data-gate="open"] :is(.hello, .foot) {
+  animation: appear-after-gate 0.5s 0.76s both;
+}
+
+:root[data-gate="open"] .sky {
+  opacity: 0;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes appear-after-gate {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.5rem;
+}
+
+.controls button {
+  min-width: 6rem;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 0;
+  border-radius: 1.5rem;
+  background: none;
+  color: #cdd9ef;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.controls button:hover {
+  color: var(--white);
+}
+
+.controls button[aria-pressed="true"] {
+  background: var(--white);
+  color: var(--night);
+}
+
+.places {
+  display: flex;
+}
+
+/* The gate doesn't play with reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .controls .replay {
+    display: none;
+  }
+}
+
+/* Without JavaScript the buttons can't do anything. */
+@media (scripting: none) {
+  .controls {
+    display: none;
+  }
+}
+
+/* On phones the shape takes the top half and the words sit below it. */
+@media (max-width: 799px) {
+  .story {
+    font-size: 1.0625rem;
+  }
+
+  .main section {
+    align-items: end;
+    margin-bottom: 30svh;
+    padding: 48svh 1.25rem 2rem;
+  }
+
+  .main .opening {
+    align-items: stretch;
+    margin-bottom: 110svh;
+  }
+
+  .words,
+  .main [data-side="right"] .words {
+    justify-self: start;
+    width: 100%;
+  }
+
+  .words::before {
+    inset: -3rem -1.25rem -2rem;
+    background: linear-gradient(transparent, var(--shade) 4.5rem);
+  }
+
+  .label {
+    margin-top: 1rem;
+  }
+
+  .stops div {
+    grid-template-columns: 6rem 1fr;
+  }
+}

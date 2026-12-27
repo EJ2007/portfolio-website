@@ -1,22 +1,5 @@
-.heading {
-  font-size: clamp(2.5rem, 6vw, 3.25rem);
-}
-
-.intro,
-.status {
-  margin-top: 0.875rem;
-  font-size: 1.125rem;
-}
-
-.status {
-  font-weight: 600;
-}
-
-.notice {
-  max-width: 28rem;
-  margin-top: 1.25rem;
-  padding: 0.625rem 0.875rem;
-  border-radius: 8px;
-  /* The sun can pass behind this line, so it has its own background. */
-  background: rgb(7 18 48 / 0.72);
+/* The languages at the bottom on phones sit on the sky too. */
+.home > footer {
+  position: relative;
+  z-index: 3;
 }

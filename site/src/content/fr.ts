@@ -3,7 +3,7 @@ import { translateLinks, translateMedia } from "./translate";
 import type { SiteContent } from "./types";
 
 // French, as written in Québec. English is the original: when a fact changes in en.ts, change it here
-// too. A no-break space goes before a colon and inside « ». The rules in CONTENT.md about what to claim apply in every language.
+// too. A no-break space goes before a colon and inside « ». The rules in CONTENT.md about what to claim apply in every language.
 
 const [echo, autoapply, gymTracker] = en.projects;
 
@@ -22,6 +22,7 @@ export const fr: SiteContent = {
     label: "Menu principal",
     home: "Accueil",
     languages: "Autres langues",
+    resume: "CV",
     links: [
       { label: "Projets", href: "/projects" },
       { label: "À propos", href: "/about" },
@@ -33,10 +34,31 @@ export const fr: SiteContent = {
   home: {
     heading: "Bonjour, je suis EJ.",
     intro:
-      "Je m'appelle Eunjun Ko et je suis en première année de génie logiciel, en programme coop, à McGill. J'apprends mieux quand je construis quelque chose que je vais vraiment utiliser.",
+      "Je m'appelle Eunjun Ko et je suis en première année de génie logiciel, en programme coop, à McGill.",
     status: "À la recherche d'un stage pour l'été 2027.",
     notice:
       "Ce site est encore en construction : certaines informations peuvent être manquantes ou inexactes.",
+    story: {
+      seeProjects: "Voir les projets",
+      seeProject: "Voir le projet",
+      learn:
+        "J'apprends mieux quand je construis quelque chose que je vais vraiment utiliser",
+      journey: {
+        text: "En passant par trois écoles secondaires, j'ai souvent dû recommencer à zéro, et j'y ai appris à trouver mes repères rapidement.",
+        link: "En savoir plus sur moi",
+      },
+      soccer: {
+        heading: "Une bonne défense gagne des matchs",
+        text: "Je joue au soccer de compétition comme défenseur central depuis que je suis jeune, et cela m'a appris à mener depuis l'arrière.",
+      },
+      goals: {
+        heading: "Un tour, une année",
+        label: "Sur le circuit Gilles-Villeneuve, à Montréal",
+        text: "Chaque drapeau est un de mes objectifs, placé sur le tour selon sa date.",
+        link: "Voir mes objectifs",
+      },
+      contact: "Construisons quelque chose",
+    },
   },
 
   scene: {
@@ -64,6 +86,12 @@ export const fr: SiteContent = {
       date: "Novembre 2026",
       result:
         "Gagnant du volet « Human First » au McGill CodeJam 16, en novembre 2026. Réalisé en 36 heures par une équipe de quatre personnes.",
+      pitch: {
+        headline: "Votre ordinateur peut entendre vos mains",
+        label: "ECHØ, gagnant du volet « Human First » au McGill CodeJam 16",
+        text: "ECHØ transforme un portable ordinaire en sonar qui lit les gestes de la main, sans caméra ni matériel supplémentaire. Réalisé en 36 heures par une équipe de quatre personnes.",
+        shape: "hand",
+      },
       media: translateMedia(echo.media, [
         {
           alt: "Le site web d'ECHØ, avec une fleur dessinée en points blancs à côté des mots : Your laptop can hear your hands.",
@@ -128,6 +156,12 @@ export const fr: SiteContent = {
     },
     {
       ...autoapply,
+      pitch: {
+        headline: "Des candidatures remplies en un clic",
+        label: "Internship AutoApply, décembre 2026",
+        text: "Une extension Chrome gratuite qui remplit les demandes d'emploi à partir d'un profil enregistré seulement dans votre navigateur.",
+        shape: "form",
+      },
       summary:
         "Une extension Chrome gratuite qui remplit les demandes d'emploi en un clic, à partir d'un profil enregistré uniquement dans votre navigateur.",
       date: "Décembre 2026",
@@ -186,6 +220,12 @@ export const fr: SiteContent = {
     },
     {
       ...gymTracker,
+      pitch: {
+        headline: "Voir la semaine prendre forme",
+        label: "Gym Tracker, mon premier projet personnel",
+        text: "Une application pour créer des routines, noter ses séries et voir sa semaine d'entraînement prendre forme. Commencée en septembre 2026, toujours en cours.",
+        shape: "dumbbell",
+      },
       summary:
         "Une application pour créer des programmes d'entraînement, noter ses séries et voir sa semaine s'additionner.",
       date: "Commencé en septembre 2026, toujours en cours. Mon premier projet personnel.",

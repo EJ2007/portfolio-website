@@ -42,6 +42,15 @@ export type Project = {
   caveat?: string;
   builtWith: string[];
   links: Link[];
+  /** Its section on Home. Without one, the name and summary show instead. */
+  pitch?: {
+    headline: string;
+    /** One line under the headline, such as an award. */
+    label: string;
+    text: string;
+    /** What the triangles turn into. See lib/story/shapes.ts. */
+    shape: "hand" | "form" | "dumbbell";
+  };
 };
 
 /** The countries the globe knows how to fly to. See lib/globe.ts. */
@@ -72,13 +81,29 @@ export type Goal = {
 export type SiteContent = {
   lang: Language;
   meta: { title: string; description: string; shareImageAlt: string };
-  nav: { label: string; home: string; languages: string; links: Link[] };
+  nav: {
+    label: string;
+    home: string;
+    languages: string;
+    resume: string;
+    links: Link[];
+  };
   home: {
     heading: string;
     intro: string;
     status: string;
     /** Remove this once the site is finished. */
     notice?: string;
+    /** The sections below the opening. The projects' own are in `projects`. */
+    story: {
+      seeProjects: string;
+      seeProject: string;
+      learn: string;
+      journey: { text: string; link: string };
+      soccer: { heading: string; text: string };
+      goals: { heading: string; label: string; text: string; link: string };
+      contact: string;
+    };
   };
   scene: {
     label: string;

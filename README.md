@@ -4,7 +4,7 @@ My personal site: https://eunjunko.vercel.app
 
 > **Still being built.** Some information on the site and in this repository may be missing or incorrect.
 
-Visitors walk in through a hanok gate, see a Korean or Canadian scene under their own local sky, then find my projects.
+Visitors walk in through a hanok gate, see a Korean or Canadian scene under their own local sky, then find my projects. It comes in English, French and Korean.
 
 ## Built with
 

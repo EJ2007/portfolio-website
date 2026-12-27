@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { en } from "@/content/en";
+import type { SiteContent } from "@/content/types";
 import type { GlobePlace } from "@/lib/globe";
 import { useStage } from "@/lib/use-stage";
 import styles from "./journey.module.css";
@@ -17,8 +17,8 @@ const load = () => import("@/lib/globe").then((module) => module.startGlobe);
  * each place as its text scrolls past. Without 3D or JavaScript, only the text
  * shows.
  */
-export function Journey() {
-  const { heading, stops } = en.journey;
+export function Journey({ text }: { text: SiteContent["journey"] }) {
+  const { heading, stops } = text;
   const { panel, stage: globe, failed } = useStage(load);
   const steps = useRef<HTMLDivElement>(null);
   const [place, setPlace] = useState<GlobePlace>("space");

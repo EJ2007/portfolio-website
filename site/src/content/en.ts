@@ -20,6 +20,7 @@ export const en: SiteContent = {
   nav: {
     label: "Main",
     home: "Home",
+    languages: "Other languages",
     links: [
       { label: "Projects", href: "/projects" },
       { label: "About", href: "/about" },
@@ -163,6 +164,18 @@ export const en: SiteContent = {
         "A free Chrome extension that fills out job applications in one click, from a profile stored only in your browser.",
       cover: "/projects/internship-autoapply.svg",
       date: "December 2026",
+      media: [
+        {
+          type: "video",
+          src: "/projects/internship-autoapply/fill.mp4",
+          still: "/projects/internship-autoapply/fill.webp",
+          alt: "The extension's panel on a practice job application. One click on Fill this page fills the form, then the panel says: Filled 23 of 27 fields, 4 need you, 2 to check.",
+          caption:
+            "Filling a practice form for a made-up applicant, at real speed.",
+          width: 1280,
+          height: 800,
+        },
+      ],
       sections: [
         {
           heading: "Why I built it",
@@ -178,7 +191,7 @@ export const en: SiteContent = {
         },
         {
           heading: "You stay in control",
-          text: "It never guesses on unclear questions, never overwrites an answer and never presses Submit.",
+          text: "It marks anything it isn't sure about for you to check, never overwrites an answer and never presses Submit.",
         },
         {
           heading: "What was hard",
@@ -224,12 +237,19 @@ export const en: SiteContent = {
       media: [
         {
           type: "image",
-          src: "/projects/gym-tracker/start-workout.png",
-          alt: "The Start new workout page. An Arms plan is chosen, with 3 sets of 10 bicep curls and 3 sets of 10 tricep extensions.",
-          caption:
-            "Starting a workout from a saved plan, in the older Streamlit version.",
+          src: "/projects/gym-tracker/dashboard.png",
+          alt: "The dashboard for one week: 3 workouts, 1,480 kg of volume and 90 minutes, with a list of recent workouts.",
+          caption: "The new web version's dashboard, with sample workouts.",
           width: 2000,
-          height: 872,
+          height: 1267,
+        },
+        {
+          type: "image",
+          src: "/projects/gym-tracker/workout.png",
+          alt: "A Pull Day workout with 3 of 6 sets checked. Each set has its own reps and weight.",
+          caption: "Ticking off sets in the web version.",
+          width: 2000,
+          height: 1267,
         },
       ],
       sections: [
@@ -243,7 +263,7 @@ export const en: SiteContent = {
         },
         {
           heading: "Where it is now",
-          text: "The local Streamlit version records real workouts. I'm rebuilding it as a full-stack web app with FastAPI and Next.js.",
+          text: "The local Streamlit version records real workouts. I'm rebuilding it as a full-stack web app with FastAPI and Next.js. So far the web version can create routines and start a workout from one, but it doesn't save finished workouts yet.",
         },
         {
           heading: "What was hard",
@@ -414,9 +434,32 @@ export const en: SiteContent = {
     },
   },
 
+  // The hidden game under Soccer on the About page.
+  shootout: {
+    open: "Take a penalty",
+    aim: "Pick a spot. You have {count} shots.",
+    goal: "Goal!",
+    saved: "Saved!",
+    score: "{goals} of {shots} scored",
+    result: "Full time: {goals} of {shots} scored.",
+    again: "Play again",
+    spots: [
+      "Top left",
+      "Top middle",
+      "Top right",
+      "Bottom left",
+      "Bottom middle",
+      "Bottom right",
+    ],
+  },
+
   contact: {
     heading: "Contact",
     links: [
+      {
+        label: "eunjun.ko@mail.mcgill.ca",
+        href: "mailto:eunjun.ko@mail.mcgill.ca",
+      },
       { label: "GitHub", href: "https://github.com/EJ2007" },
       { label: "LinkedIn", href: "https://www.linkedin.com/in/eunjunko" },
     ],

@@ -78,10 +78,18 @@ The circuit is the real Circuit Gilles Villeneuve in Montréal. See `DESIGN.md`.
 
 `prototypes/dropped/brick-car.html` has a 3D car that could be simplified for this.
 
+## Phase 6: Languages and extras
+
+1. French at `/fr` and Korean at `/ko`, with links between them. The text is in `fr.ts` and `ko.ts`.
+2. A recording of AutoApply and new Gym Tracker screenshots on their project pages.
+3. A hidden penalty shootout under Soccer on About.
+
+**Done when:** Eunjun has read the French and Korean text and is happy with it.
+
+How the pages are arranged: `src/views/` has one file per page. The files in `src/app/(en)` and `src/app/(translated)/[lang]` only pick the language and show a view.
+
 ## Later
 
 - A better hero background, with texture or a more realistic look. Eunjun is collecting inspiration first.
 - Redesigned gate doors. Keep the current opening speed, which Eunjun likes. The doors are in `site/src/components/gate.tsx` and `gate.module.css`.
-- French and Korean versions
 - Lab tab, with the wind tunnel Eunjun builds. `prototypes/later/wind-tunnel.html` is a reference for how it could look.
-- A hidden penalty shootout

@@ -85,8 +85,7 @@ const RIDE = {
 };
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
-const ease = (t: number) =>
-  t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 const blend = (from: number, to: number, part: number) =>
   from + (to - from) * part;
 
@@ -126,10 +125,10 @@ function textPicture(
       pen.strokeStyle = outline;
       pen.lineWidth = 22;
       pen.lineJoin = "round";
-      pen.strokeText(text, x, 93);
+      pen.strokeText(text, x, 93, LABEL_PICTURE.wide - 24);
     }
     pen.fillStyle = ink;
-    pen.fillText(text, x, 93);
+    pen.fillText(text, x, 93, LABEL_PICTURE.wide - 24);
   }
   return new CanvasTexture(canvas);
 }
@@ -196,7 +195,10 @@ export function startTrack(
   const lines = matte("#ffffff");
   const kerb = kerbs();
   const line = (right: number) =>
-    wholeLap({ right: right - 0.006, up: 0.005 }, { right: right + 0.006, up: 0.005 });
+    wholeLap(
+      { right: right - 0.006, up: 0.005 },
+      { right: right + 0.006, up: 0.005 },
+    );
   // The part of the lap that is already behind the car, and its glow.
   const driven = [
     new Mesh(
@@ -303,8 +305,7 @@ export function startTrack(
   /** Before its year starts, the car waits behind the line. */
   const grid = (scale: number) =>
     -(0.03 + (CAR_LENGTH / 2) * scale) / LAP_LENGTH;
-  const carGoal = () =>
-    lap && lap.car > 0 ? lap.car : grid(above.carScale);
+  const carGoal = () => (lap && lap.car > 0 ? lap.car : grid(above.carScale));
 
   // ---- The view of the whole lap ----
 
@@ -388,7 +389,9 @@ export function startTrack(
   function frameLap() {
     const small = size.width < 500;
     const view = size.width > size.height ? VIEWS.wide : VIEWS.tall;
-    const arriving = calm.matches ? 0 : 1 - ease(clamp(settling / SETTLE_SECONDS));
+    const arriving = calm.matches
+      ? 0
+      : 1 - ease(clamp(settling / SETTLE_SECONDS));
     const around = view.around + turned - arriving * 0.6;
     const { down } = view;
     const toCamera = new Vector3(
@@ -427,7 +430,10 @@ export function startTrack(
       /** How big one pixel is on the circuit. */
       perPixel = (2 * half * above.distance) / size.height;
       above.carScale = Math.max(1, ((small ? 38 : 58) * perPixel) / CAR_LENGTH);
-      above.flagScale = Math.max(1, ((small ? 34 : 42) * perPixel) / CLOTH.wide);
+      above.flagScale = Math.max(
+        1,
+        ((small ? 34 : 42) * perPixel) / CLOTH.wide,
+      );
       if (round === rounds) break;
 
       const boxes = boxesAt(perPixel);

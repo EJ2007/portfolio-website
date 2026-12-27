@@ -32,6 +32,7 @@ export function readMyGoals(): MyGoals | null {
     examples,
     goals: goals.map((goal: Partial<MyGoal>) => ({
       title: goal.title,
+      titles: goal.titles,
       date: goal.date,
       done: goal.done === true,
       // Private unless it clearly says otherwise.

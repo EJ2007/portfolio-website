@@ -1,18 +1,15 @@
-import type { Metadata } from "next";
 import { Journey } from "@/components/journey";
-import { SiteHeader } from "@/components/site-header";
+import { Shootout } from "@/components/shootout";
+import { SiteFrame } from "@/components/site-frame";
 import { TitledRow } from "@/components/titled-row";
-import { en } from "@/content/en";
-import styles from "./page.module.css";
+import type { SiteContent } from "@/content/types";
+import styles from "./about.module.css";
 
-export const metadata: Metadata = { title: en.aboutPage.heading };
-
-export default function AboutPage() {
-  const { about, aboutPage: labels } = en;
+export function AboutView({ content }: { content: SiteContent }) {
+  const { about, aboutPage: labels, journey } = content;
 
   return (
-    <>
-      <SiteHeader current="/about" />
+    <SiteFrame content={content} path="/about">
       <main className={styles.page}>
         <div className={styles.intro}>
           <h1>{labels.heading}</h1>
@@ -27,7 +24,7 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <Journey />
+        <Journey text={journey} />
 
         <TitledRow heading={labels.experience}>
           <ol className={styles.entries}>
@@ -60,6 +57,7 @@ export default function AboutPage() {
 
         <TitledRow heading={labels.soccer}>
           <p>{about.soccer}</p>
+          <Shootout text={content.shootout} />
         </TitledRow>
 
         <TitledRow heading={labels.languages}>
@@ -79,6 +77,6 @@ export default function AboutPage() {
           <blockquote>{about.saying.text}</blockquote>
         </figure>
       </main>
-    </>
+    </SiteFrame>
   );
 }

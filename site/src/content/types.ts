@@ -1,5 +1,7 @@
-// The shape every language file must have. When fr.ts and ko.ts arrive,
-// TypeScript will point out anything they are missing.
+// The shape every language file must have. TypeScript points out anything one
+// of them is missing.
+
+export type Language = "en" | "fr" | "ko";
 
 export type Link = { label: string; href: string };
 
@@ -60,15 +62,17 @@ export type JourneyStop = {
 /** A goal anyone can see. See lib/my-goals.ts for where they come from. */
 export type Goal = {
   title: string;
+  /** The title in other languages. Any that is missing shows `title`. */
+  titles?: Partial<Record<Language, string>>;
   /** "2027-01-16", or just "2027-05" when only the month is known. */
   date: string;
   done: boolean;
 };
 
 export type SiteContent = {
-  lang: string;
+  lang: Language;
   meta: { title: string; description: string; shareImageAlt: string };
-  nav: { label: string; home: string; links: Link[] };
+  nav: { label: string; home: string; languages: string; links: Link[] };
   home: {
     heading: string;
     intro: string;
@@ -113,7 +117,12 @@ export type SiteContent = {
       organisation: string;
       what: string;
     }[];
-    education: { school: string; programme: string; when: string; note?: string }[];
+    education: {
+      school: string;
+      programme: string;
+      when: string;
+      note?: string;
+    }[];
     languages: { name: string; level: string }[];
     tools: string[];
   };
@@ -137,6 +146,18 @@ export type SiteContent = {
     private: string;
     examples: string;
     mapCredit: { before: string; link: Link };
+  };
+  shootout: {
+    open: string;
+    /** {count}, {goals} and {shots} are filled in by the game. */
+    aim: string;
+    goal: string;
+    saved: string;
+    score: string;
+    result: string;
+    again: string;
+    /** Top row then bottom row, left to right. */
+    spots: string[];
   };
   contact: { heading: string; links: Link[] };
   notFound: { heading: string; text: string; links: Link[] };

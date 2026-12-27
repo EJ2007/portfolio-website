@@ -1,0 +1,180 @@
+/* A quiet ball after the text. Pressing it opens the game. */
+.open {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0.5rem 0 0 -0.625rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.open svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Without JavaScript the ball can't do anything. */
+@media (scripting: none) {
+  .open {
+    display: none;
+  }
+}
+
+/* Like the scene and the circuit, it keeps its own colours. */
+.game {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--deep);
+  color: var(--white);
+  color-scheme: dark;
+  --focus: var(--sky);
+}
+
+.game:focus {
+  outline: none;
+}
+
+.pitch {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: linear-gradient(var(--night) 66%, var(--dancheong) 66%);
+}
+
+/* The goal is 80% wide and 54% high. The keeper and spots sit on the same lines. */
+.net,
+.spots {
+  position: absolute;
+  inset: 14% 10% 32%;
+}
+
+.net {
+  border: 5px solid var(--white);
+  border-bottom: 0;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgb(143 184 238 / 0.28) 0 1px,
+      transparent 1px 14px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgb(143 184 238 / 0.28) 0 1px,
+      transparent 1px 14px
+    );
+}
+
+.spots {
+  display: grid;
+  grid-template: repeat(2, 1fr) / repeat(3, 1fr);
+}
+
+.spots button {
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  cursor: crosshair;
+}
+
+/* A ring marks each place the ball can go. */
+.spots button::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px dashed rgb(255 255 255 / 0.75);
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+
+.spots button:hover::after {
+  border-style: solid;
+  background: rgb(255 255 255 / 0.25);
+}
+
+.spots button[aria-disabled="true"] {
+  cursor: default;
+}
+
+.spots button[aria-disabled="true"]::after {
+  opacity: 0;
+}
+
+.keeper {
+  position: absolute;
+  bottom: 31%;
+  left: 50%;
+  width: 14%;
+  translate: -50% 0;
+}
+
+.ball {
+  position: absolute;
+  bottom: 7%;
+  left: 50%;
+  width: 10%;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.ball svg {
+  display: block;
+}
+
+/* One third of the goal is 26.67% of the pitch. */
+.pitch:not([data-state="ready"]) .ball {
+  bottom: calc(76.5% - 27% * var(--ball-y) - 9%);
+  left: calc(50% + 26.67% * var(--ball-x));
+  scale: 0.62;
+}
+
+.pitch:not([data-state="ready"]) .keeper {
+  left: calc(50% + 24% * var(--dive));
+  rotate: calc(38deg * var(--dive));
+}
+
+/* With reduced motion the ball and keeper change place at once. */
+@media (prefers-reduced-motion: no-preference) {
+  .pitch:not([data-state="ready"]) .ball {
+    transition:
+      left 0.45s ease-out,
+      bottom 0.45s cubic-bezier(0.2, 0.8, 0.5, 1),
+      scale 0.45s ease-out;
+  }
+
+  .pitch:not([data-state="ready"]) .keeper {
+    transition:
+      left 0.42s 0.06s ease-out,
+      rotate 0.42s 0.06s ease-out;
+  }
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  min-height: 4rem;
+  padding: 0.625rem 1rem;
+}
+
+.bar button {
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--red);
+  color: var(--white);
+  font: 600 1rem var(--body);
+  cursor: pointer;
+}

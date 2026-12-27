@@ -1,46 +1,27 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DemoVideo } from "@/components/demo-video";
-import { SiteHeader } from "@/components/site-header";
+import { SiteFrame } from "@/components/site-frame";
 import { TitledRow } from "@/components/titled-row";
-import { en } from "@/content/en";
-import type { ProjectMedia } from "@/content/types";
-import styles from "./page.module.css";
+import { localPath } from "@/content";
+import type { ProjectMedia, SiteContent } from "@/content/types";
+import styles from "./project.module.css";
 
-// One page is built for each project in the content file. Any other address
-// under /projects is "not found".
-export const dynamicParams = false;
+type Props = { content: SiteContent; slug: string };
 
-export function generateStaticParams() {
-  return en.projects.map(({ slug }) => ({ slug }));
-}
-
-export async function generateMetadata({
-  params,
-}: PageProps<"/projects/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
-  const project = en.projects.find((item) => item.slug === slug);
-  return { title: project?.name, description: project?.summary };
-}
-
-export default async function ProjectPage({
-  params,
-}: PageProps<"/projects/[slug]">) {
-  const { slug } = await params;
-  const index = en.projects.findIndex((item) => item.slug === slug);
+export function ProjectView({ content, slug }: Props) {
+  const { lang, projects, projectPage: labels } = content;
+  const index = projects.findIndex((item) => item.slug === slug);
   if (index === -1) notFound();
 
-  const project = en.projects[index];
-  const next = en.projects[(index + 1) % en.projects.length];
-  const labels = en.projectPage;
+  const project = projects[index];
+  const next = projects[(index + 1) % projects.length];
 
   return (
-    <>
-      <SiteHeader current="/projects" />
+    <SiteFrame content={content} path={`/projects/${slug}`}>
       <main className={styles.page}>
-        <Link href="/projects" className={styles.back}>
+        <Link href={localPath(lang, "/projects")} className={styles.back}>
           <span aria-hidden="true">←</span> {labels.back}
         </Link>
 
@@ -101,7 +82,10 @@ export default async function ProjectPage({
         </TitledRow>
 
         {next !== project && (
-          <Link href={`/projects/${next.slug}`} className={styles.next}>
+          <Link
+            href={localPath(lang, `/projects/${next.slug}`)}
+            className={styles.next}
+          >
             <span>{labels.next}</span>
             <strong>
               {next.name} <span aria-hidden="true">→</span>
@@ -109,7 +93,7 @@ export default async function ProjectPage({
           </Link>
         )}
       </main>
-    </>
+    </SiteFrame>
   );
 }
 

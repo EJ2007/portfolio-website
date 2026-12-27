@@ -6,21 +6,37 @@
   },
   {
     "title": "Start a summer internship",
+    "titles": {
+      "fr": "Commencer un stage d'été",
+      "ko": "여름 인턴십 시작하기"
+    },
     "date": "2027-05",
     "done": false
   },
   {
     "title": "Launch Gym Tracker for other people who train",
+    "titles": {
+      "fr": "Lancer Gym Tracker pour d'autres personnes qui s'entraînent",
+      "ko": "운동하는 다른 사람들도 쓸 수 있게 Gym Tracker 출시하기"
+    },
     "date": "2027-10",
     "done": false
   },
   {
     "title": "MFE 2027 season end",
+    "titles": {
+      "fr": "Fin de la saison 2027 de MFE",
+      "ko": "MFE 2027 시즌 마무리"
+    },
     "date": "2027-12",
     "done": false
   },
   {
     "title": "Build more cool projects",
+    "titles": {
+      "fr": "Créer d'autres projets cool",
+      "ko": "멋진 프로젝트 더 만들기"
+    },
     "date": "2027-12",
     "done": false
   }

@@ -32,7 +32,7 @@
   --gate-wait: 0.35s;
   --gate-open: 1.4s;
 
-  /* The two --font-* names come from next/font in layout.tsx. */
+  /* The two --font-* names come from next/font in app/document.tsx. */
   --heading: var(--font-hahmlet), "Nanum Myeongjo", Georgia, serif;
   --body: var(--font-plex-kr), system-ui, sans-serif;
 }
@@ -84,6 +84,12 @@ h3 {
 p {
   margin: 0;
   text-wrap: pretty;
+}
+
+/* Korean lines should break between words, not inside them. */
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 :focus-visible {

@@ -1,15 +1,21 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, type ReactNode } from "react";
-import { en } from "@/content/en";
+import type { SiteContent } from "@/content/types";
 import { useHour, useMediaQuery, useRemembered } from "@/lib/browser-state";
 import { drawScene } from "@/lib/scene";
 import { startTrail } from "@/lib/trail";
 import { Gate, replayGate } from "./gate";
 import styles from "./hero.module.css";
 
-/** The opening scene. `children` is the text that sits on top of it. */
-export function Hero({ children }: { children: ReactNode }) {
+type Props = {
+  text: SiteContent["scene"];
+  /** The words that sit on top of the scene. */
+  children: ReactNode;
+};
+
+/** The opening scene. */
+export function Hero({ text, children }: Props) {
   const [place, setPlace] = useRemembered("place", ["kr", "ca"]);
   const [trail, setTrail] = useRemembered("trail", ["on", "off"]);
   const hour = useHour();
@@ -30,27 +36,24 @@ export function Hero({ children }: { children: ReactNode }) {
 
   return (
     <section id="top" className={styles.hero}>
-      <div
-        className={styles.sky}
-        dangerouslySetInnerHTML={{ __html: scene }}
-      />
+      <div className={styles.sky} dangerouslySetInnerHTML={{ __html: scene }} />
       <div className={styles.text}>{children}</div>
       <canvas ref={canvas} className={styles.trail} aria-hidden="true" />
       <div className={styles.controls}>
-        <div className={styles.places} role="group" aria-label={en.scene.label}>
+        <div className={styles.places} role="group" aria-label={text.label}>
           <button
             type="button"
             aria-pressed={place === "kr"}
             onClick={() => setPlace("kr")}
           >
-            {en.scene.korea}
+            {text.korea}
           </button>
           <button
             type="button"
             aria-pressed={place === "ca"}
             onClick={() => setPlace("ca")}
           >
-            {en.scene.canada}
+            {text.canada}
           </button>
         </div>
         <button
@@ -59,14 +62,14 @@ export function Hero({ children }: { children: ReactNode }) {
           aria-pressed={trail === "on"}
           onClick={() => setTrail(trail === "on" ? "off" : "on")}
         >
-          {en.scene.trail}
+          {text.trail}
         </button>
         <button
           type="button"
           className={styles.replayButton}
           onClick={replayGate}
         >
-          {en.scene.replayGate}
+          {text.replayGate}
         </button>
       </div>
       <Gate />

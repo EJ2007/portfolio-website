@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useMemo, useState, type ReactNode } from "react";
-import { en } from "@/content/en";
+import type { Language, SiteContent } from "@/content/types";
 import { useMediaQuery, useToday } from "@/lib/browser-state";
 import type { ShownGoal } from "@/lib/goals";
 import {
@@ -17,11 +17,14 @@ import type { Ride } from "@/lib/track";
 import { useStage } from "@/lib/use-stage";
 import styles from "./goals-track.module.css";
 
-const text = en.goalsPage;
-const shortMonths = monthNames(en.lang, "short");
-const longMonths = monthNames(en.lang, "long");
+type GoalsText = SiteContent["goalsPage"];
 
-function statusOf(year: number, goals: ShownGoal[], today: string): string {
+function statusOf(
+  text: GoalsText,
+  year: number,
+  goals: ShownGoal[],
+  today: string,
+): string {
   const days = daysUntil(today, year);
   if (days === 1) return text.oneDayToStart;
   if (days > 1) return text.daysToStart.replace("{count}", String(days));
@@ -32,6 +35,8 @@ function statusOf(year: number, goals: ShownGoal[], today: string): string {
 
 type Props = {
   goals: ShownGoal[];
+  text: GoalsText;
+  lang: Language;
   /** The heading and introduction, shown over the circuit. */
   children: ReactNode;
 };
@@ -41,16 +46,22 @@ type Props = {
  * below it. Without 3D only the text shows, and without JavaScript the list has
  * every year.
  */
-export function GoalsTrack({ goals, children }: Props) {
+export function GoalsTrack({ goals, text, lang, children }: Props) {
   const today = useToday();
   const calm = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [picked, setPicked] = useState<number | null>(null);
   const [ride, setRide] = useState<Ride | null>(null);
 
+  const shortMonths = useMemo(() => monthNames(lang, "short"), [lang]);
+  const longMonths = useMemo(() => monthNames(lang, "long"), [lang]);
+
   // useStage needs one function that stays the same.
   const [load] = useState(() => async () => {
     const { startTrack } = await import("@/lib/track");
-    // The flags and month names are drawn with the site's own font.
+    // The flags and month names are drawn with the site's own font. Its Korean
+    // letters come in pieces, so ask for the ones the months need.
+    const { fontFamily } = getComputedStyle(document.body);
+    await document.fonts.load(`600 1rem ${fontFamily}`, shortMonths.join(""));
     await document.fonts.ready;
     return (panel: HTMLElement, onLost: () => void) =>
       startTrack(panel, onLost, setRide);
@@ -80,7 +91,7 @@ export function GoalsTrack({ goals, children }: Props) {
       })),
       months: shortMonths,
     });
-  }, [track, today, current]);
+  }, [track, today, current, shortMonths]);
 
   const nextGoals = ride?.goals.map((i) => current?.goals[i]?.title).join(", ");
 
@@ -112,7 +123,11 @@ export function GoalsTrack({ goals, children }: Props) {
               </button>
             )}
             {years.length > 1 && !ride && (
-              <div className={styles.years} role="group" aria-label={text.years}>
+              <div
+                className={styles.years}
+                role="group"
+                aria-label={text.years}
+              >
                 {years.map((item) => (
                   <button
                     key={item}
@@ -137,16 +152,14 @@ export function GoalsTrack({ goals, children }: Props) {
         >
           <h2>{text.lap.replace("{year}", String(lap.year))}</h2>
           <p className={styles.status}>
-            {today && statusOf(lap.year, lap.goals, today)}
+            {today && statusOf(text, lap.year, lap.goals, today)}
           </p>
           <ol>
             {lap.goals.map((goal) => (
               <li key={goal.date + goal.title} data-done={goal.done}>
                 <h3>{goal.title}</h3>
                 <p>
-                  <time dateTime={goal.date}>
-                    {dateLabel(goal.date, en.lang)}
-                  </time>
+                  <time dateTime={goal.date}>{dateLabel(goal.date, lang)}</time>
                   {goal.done && <strong>{text.done}</strong>}
                   {goal.private && (
                     <span className={styles.private}>{text.private}</span>

@@ -32,12 +32,16 @@ export function daysUntil(today: string, year: number): number {
 /** "January 16", or "May" for a bare month. */
 export function dateLabel(date: string, lang: string): string {
   const exact = date.length > 7;
-  return new Intl.DateTimeFormat(lang, {
+  const label = new Intl.DateTimeFormat(lang, {
     month: "long",
     day: exact ? "numeric" : undefined,
     timeZone: "UTC",
   }).format(new Date(exact ? date : `${date}-01`));
+  return capitalised(label);
 }
+
+/** French months are lowercase, but here they stand alone like a title. */
+const capitalised = (label: string) => label[0].toUpperCase() + label.slice(1);
 
 /** "Jan" to "Dec", or "January" to "December". */
 export function monthNames(lang: string, length: "short" | "long"): string[] {
@@ -46,6 +50,6 @@ export function monthNames(lang: string, length: "short" | "long"): string[] {
     timeZone: "UTC",
   });
   return Array.from({ length: 12 }, (_, month) =>
-    format.format(Date.UTC(2027, month, 1)),
+    capitalised(format.format(Date.UTC(2027, month, 1))),
   );
 }

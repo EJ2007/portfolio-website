@@ -1,18 +1,26 @@
 import Image from "next/image";
 import Link from "next/link";
-import { en } from "@/content/en";
+import { localPath } from "@/content";
+import type { SiteContent } from "@/content/types";
 import styles from "./project-list.module.css";
 
-/** Every project. On its own page the heading is an h1 and the tools show too. */
-export function ProjectList({ ownPage = false }: { ownPage?: boolean }) {
+type Props = {
+  content: SiteContent;
+  /** On its own page the heading is an h1 and the tools show too. */
+  ownPage?: boolean;
+};
+
+/** Every project. */
+export function ProjectList({ content, ownPage = false }: Props) {
+  const { lang, projectList, projects } = content;
   const Heading = ownPage ? "h1" : "h2";
   const Name = ownPage ? "h2" : "h3";
 
   return (
     <section id="projects" className={styles.section}>
-      <Heading className={styles.heading}>{en.projectList.heading}</Heading>
+      <Heading className={styles.heading}>{projectList.heading}</Heading>
       <ul className={styles.list}>
-        {en.projects.map((project) => (
+        {projects.map((project) => (
           <li key={project.slug} className={styles.project}>
             <Image
               className={styles.cover}
@@ -23,7 +31,9 @@ export function ProjectList({ ownPage = false }: { ownPage?: boolean }) {
             />
             <div>
               <Name className={styles.name}>
-                <Link href={`/projects/${project.slug}`}>{project.name}</Link>
+                <Link href={localPath(lang, `/projects/${project.slug}`)}>
+                  {project.name}
+                </Link>
               </Name>
               <p className={styles.summary}>{project.summary}</p>
               {project.result ? (

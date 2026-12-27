@@ -11,6 +11,13 @@
   color: var(--white);
   color-scheme: dark;
   --focus: var(--sky);
+  --shade: 0.5;
+}
+
+/* This text is longer, so it can reach the sun. */
+.hero:lang(fr),
+.hero:lang(ko) {
+  --shade: 0.62;
 }
 
 .sky,
@@ -65,9 +72,9 @@
   inset: -13rem -22rem -13rem calc(-1 * var(--page-margin));
   background: radial-gradient(
     farthest-side at 0 50%,
-    rgb(7 18 48 / 0.52),
-    rgb(7 18 48 / 0.48) 50%,
-    rgb(7 18 48 / 0.34) 70%,
+    rgb(7 18 48 / calc(var(--shade) + 0.02)),
+    rgb(7 18 48 / calc(var(--shade) - 0.02)) 50%,
+    rgb(7 18 48 / calc(var(--shade) - 0.16)) 70%,
     rgb(7 18 48 / 0.12) 88%,
     transparent
   );
@@ -78,8 +85,8 @@
     inset: -13rem -100vw -6rem;
     background: linear-gradient(
       rgb(7 18 48 / 0.3),
-      rgb(7 18 48 / 0.5) 40%,
-      rgb(7 18 48 / 0.5) calc(100% - 6rem),
+      rgb(7 18 48 / var(--shade)) 40%,
+      rgb(7 18 48 / var(--shade)) calc(100% - 6rem),
       rgb(7 18 48 / 0.18) calc(100% - 3.25rem),
       transparent
     );

@@ -1,25 +1,20 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GoalsTrack } from "@/components/goals-track";
-import { SiteHeader } from "@/components/site-header";
-import { en } from "@/content/en";
+import { SiteFrame } from "@/components/site-frame";
+import type { SiteContent } from "@/content/types";
 import { getGoals } from "@/lib/goals";
-import styles from "./page.module.css";
+import styles from "./goals.module.css";
 
-const text = en.goalsPage;
-
-export const metadata: Metadata = { title: text.heading };
-
-export default function GoalsPage() {
-  const { goals, examples } = getGoals();
+export function GoalsView({ content }: { content: SiteContent }) {
+  const { lang, goalsPage: text } = content;
+  const { goals, examples } = getGoals(lang);
   // The page only exists once there is a public goal.
   if (goals.length === 0) notFound();
 
   return (
-    <>
-      <SiteHeader current="/goals" />
+    <SiteFrame content={content} path="/goals">
       <main className={styles.page}>
-        <GoalsTrack goals={goals}>
+        <GoalsTrack goals={goals} text={text} lang={lang}>
           <h1>{text.heading}</h1>
           <p className={styles.intro}>{text.intro}</p>
         </GoalsTrack>
@@ -29,6 +24,6 @@ export default function GoalsPage() {
           <a href={text.mapCredit.link.href}>{text.mapCredit.link.label}</a>
         </p>
       </main>
-    </>
+    </SiteFrame>
   );
 }

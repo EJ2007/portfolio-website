@@ -1,15 +1,17 @@
-import { en } from "@/content/en";
+import type { SiteContent } from "@/content/types";
 import styles from "./contact.module.css";
 import { ParticleLogo } from "./particle-logo";
 
-export function Contact() {
+export function Contact({ content }: { content: SiteContent }) {
+  const { contact, home } = content;
+
   return (
     <section id="contact" className={styles.contact}>
       <div className={styles.text}>
-        <h2>{en.contact.heading}</h2>
-        <p>{en.home.status}</p>
+        <h2>{contact.heading}</h2>
+        <p>{home.status}</p>
         <div className={styles.links}>
-          {en.contact.links.map((link) => (
+          {contact.links.map((link) => (
             <a key={link.href} href={link.href}>
               {link.label}
             </a>

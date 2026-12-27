@@ -1,20 +1,28 @@
-import { en } from "@/content/en";
 import shared from "@/content/goals.json";
-import type { Goal } from "@/content/types";
+import type { Goal, Language, SiteContent } from "@/content/types";
 import { readMyGoals } from "./my-goals";
 
-export type ShownGoal = Goal & { private?: boolean };
+/** A goal with its title already in the page's language. */
+export type ShownGoal = Pick<Goal, "title" | "date" | "done"> & {
+  private?: boolean;
+};
 
 /**
  * The goals to show. The live site only knows the public ones. On Eunjun's own
  * computer, `npm run dev` shows the whole list, with the private ones marked.
  */
-export function getGoals(): { goals: ShownGoal[]; examples: boolean } {
-  const mine =
-    process.env.NODE_ENV === "development" ? readMyGoals() : null;
-  const goals: ShownGoal[] = mine
-    ? mine.goals.map(({ public: open, ...goal }) => ({ ...goal, private: !open }))
-    : (shared as Goal[]);
+export function getGoals(lang: Language): {
+  goals: ShownGoal[];
+  examples: boolean;
+} {
+  const mine = process.env.NODE_ENV === "development" ? readMyGoals() : null;
+  const all: (Goal & { public?: boolean })[] = mine?.goals ?? shared;
+  const goals = all.map(({ title, titles, date, done, public: open }) => ({
+    title: titles?.[lang] ?? title,
+    date,
+    done,
+    private: open === false,
+  }));
 
   return {
     goals: goals.toSorted((a, b) => a.date.localeCompare(b.date)),
@@ -23,7 +31,7 @@ export function getGoals(): { goals: ShownGoal[]; examples: boolean } {
 }
 
 /** The menu links, without Goals while there are none to show. */
-export function getMenu() {
-  const ready = getGoals().goals.length > 0;
-  return en.nav.links.filter(({ href }) => ready || href !== "/goals");
+export function getMenu({ lang, nav }: SiteContent) {
+  const ready = getGoals(lang).goals.length > 0;
+  return nav.links.filter(({ href }) => ready || href !== "/goals");
 }

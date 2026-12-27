@@ -25,6 +25,39 @@
   min-height: 2.75rem;
 }
 
+.menus {
+  display: flex;
+  align-items: center;
+}
+
+/* In very wide windows the sun and moon pass behind the menu. */
+@media (min-width: 700px) and (min-aspect-ratio: 9/5) {
+  .overlay .menus {
+    margin-right: -0.75rem;
+    padding: 0 0.75rem;
+    border-radius: 8px;
+    background: rgb(7 18 48 / 0.5);
+  }
+}
+
+/* On phones the languages are at the bottom of the page. */
+.languages {
+  display: none;
+}
+
+@media (min-width: 700px) {
+  .languages {
+    display: block;
+    margin-left: 1.25rem;
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--line);
+  }
+
+  .overlay .languages {
+    border-color: rgb(255 255 255 / 0.4);
+  }
+}
+
 .links {
   display: flex;
   flex-wrap: wrap;
@@ -53,9 +86,25 @@
   .links a {
     padding: 0 0.3rem;
   }
+
+  /* French words are longer. */
+  .header:lang(fr) {
+    gap: 0.5rem;
+  }
+
+  .links:lang(fr) {
+    flex-wrap: nowrap;
+    margin-right: -0.25rem;
+    white-space: nowrap;
+  }
+
+  .links:lang(fr) a {
+    padding: 0 0.25rem;
+    font-size: 0.9375rem;
+  }
 }
 
-.overlay .links a {
+.overlay .menus a {
   text-shadow: 0 0 0.5rem rgb(7 18 48 / 0.7);
 }
 

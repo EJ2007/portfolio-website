@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hahmlet, IBM_Plex_Sans_KR } from "next/font/google";
-import { en } from "@/content/en";
+import type { ReactNode } from "react";
+import type { Language, SiteContent } from "@/content/types";
 import { entryScript } from "@/lib/entry-script";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
@@ -20,30 +21,41 @@ const plexKr = IBM_Plex_Sans_KR({
   variable: "--font-plex-kr",
 });
 
-export const metadata: Metadata = {
-  title: { default: en.meta.title, template: `%s | ${en.meta.title}` },
-  description: en.meta.description,
-  metadataBase: siteUrl,
-  // The card people see when a link to the site is shared. Each page's own
-  // title and description are filled in automatically.
-  openGraph: {
-    type: "website",
-    siteName: en.meta.title,
-    images: {
-      url: "/share.jpg",
-      width: 1200,
-      height: 630,
-      alt: en.meta.shareImageAlt,
+/** What every page of one language shares. Pages add their own title. */
+export function siteMetadata({ lang, meta }: SiteContent): Metadata {
+  return {
+    title: { default: meta.title, template: `%s | ${meta.title}` },
+    description: meta.description,
+    metadataBase: siteUrl,
+    // The card people see when a link to the site is shared. Each page's own
+    // title and description are filled in automatically.
+    openGraph: {
+      type: "website",
+      siteName: meta.title,
+      locale: lang,
+      images: {
+        url: "/share.jpg",
+        width: 1200,
+        height: 630,
+        alt: meta.shareImageAlt,
+      },
     },
-  },
-  twitter: { card: "summary_large_image" },
-};
+    twitter: { card: "summary_large_image" },
+  };
+}
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+/** The <html> around every page, in the page's language. */
+export function SiteDocument({
+  lang,
+  children,
+}: {
+  lang: Language;
+  children: ReactNode;
+}) {
   return (
     // The script below changes <html> before React loads, which is expected.
     <html
-      lang={en.lang}
+      lang={lang}
       className={`${hahmlet.variable} ${plexKr.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning

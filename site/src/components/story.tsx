@@ -3,6 +3,7 @@ import { localPath } from "@/content";
 import type { Project, SiteContent } from "@/content/types";
 import { getGoals } from "@/lib/goals";
 import { currentLap, placeOnLap, yearOf } from "@/lib/lap";
+import buttons from "./buttons.module.css";
 import { StoryControls } from "./story-controls";
 import { StoryStage } from "./story-stage";
 import styles from "./story.module.css";
@@ -38,8 +39,8 @@ export function Story({ content }: { content: SiteContent }) {
           <div className={styles.hello}>
             <h1>{home.heading}</h1>
             <p className={styles.text}>{home.intro}</p>
-            <p className={styles.actions}>
-              <a className={styles.pill} href={`#${projects[0].slug}`}>
+            <p className={buttons.row}>
+              <a className={buttons.pill} href={`#${projects[0].slug}`}>
                 {story.seeProjects}
               </a>
             </p>
@@ -54,13 +55,15 @@ export function Story({ content }: { content: SiteContent }) {
           <div className={styles.words}>
             <h2>{story.learn}</h2>
             <p className={styles.label}>{home.status}</p>
-            <p className={styles.actions}>
+            <p className={buttons.row}>
               {about.resume && (
-                <a className={styles.pill} href={about.resume.href}>
+                <a className={buttons.pill} href={about.resume.href}>
                   {nav.resume}
                 </a>
               )}
-              <a href="#contact">{contact.heading}</a>
+              <a className={buttons.plain} href="#contact">
+                {contact.heading}
+              </a>
             </p>
           </div>
         </section>
@@ -87,8 +90,8 @@ export function Story({ content }: { content: SiteContent }) {
                 </div>
               ))}
             </dl>
-            <p className={styles.actions}>
-              <Link className={styles.pill} href={localPath(lang, "/about")}>
+            <p className={buttons.row}>
+              <Link className={buttons.pill} href={localPath(lang, "/about")}>
                 {story.journey.link}
               </Link>
             </p>
@@ -108,8 +111,8 @@ export function Story({ content }: { content: SiteContent }) {
               <h2>{story.goals.heading}</h2>
               <p className={styles.label}>{story.goals.label}</p>
               <p className={styles.text}>{story.goals.text}</p>
-              <p className={styles.actions}>
-                <Link className={styles.pill} href={localPath(lang, "/goals")}>
+              <p className={buttons.row}>
+                <Link className={buttons.pill} href={localPath(lang, "/goals")}>
                   {story.goals.link}
                 </Link>
               </p>
@@ -127,12 +130,12 @@ export function Story({ content }: { content: SiteContent }) {
           <div className={styles.words}>
             <h2>{story.contact}</h2>
             <p className={styles.label}>{home.status}</p>
-            <p className={styles.actions}>
-              <a className={styles.pill} href={email.href}>
+            <p className={buttons.row}>
+              <a className={buttons.pill} href={email.href}>
                 {email.label}
               </a>
               {profiles.map(({ href, label }) => (
-                <a key={href} href={href}>
+                <a key={href} className={buttons.plain} href={href}>
                   {label}
                 </a>
               ))}
@@ -164,16 +167,21 @@ function ProjectSection({ project, right, link, lang }: ProjectProps) {
         <h2>{pitch?.headline ?? name}</h2>
         <p className={styles.label}>{pitch?.label ?? result ?? date}</p>
         <p className={styles.text}>{pitch?.text ?? summary}</p>
-        <p className={styles.actions}>
+        <p className={buttons.row}>
           <Link
-            className={styles.pill}
+            className={buttons.pill}
             href={localPath(lang, `/projects/${slug}`)}
             aria-label={`${link}: ${name}`}
           >
             {link}
           </Link>
           {links.map(({ href, label }) => (
-            <a key={href} href={href} aria-label={`${label}, ${name}`}>
+            <a
+              key={href}
+              className={buttons.plain}
+              href={href}
+              aria-label={`${label}, ${name}`}
+            >
               {label}
             </a>
           ))}

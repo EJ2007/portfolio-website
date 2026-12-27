@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import buttons from "@/components/buttons.module.css";
 import { DemoVideo } from "@/components/demo-video";
 import { SiteFrame } from "@/components/site-frame";
 import { TitledRow } from "@/components/titled-row";
@@ -34,9 +35,13 @@ export function ProjectView({ content, slug }: Props) {
             ) : (
               <p className={styles.date}>{project.date}</p>
             )}
-            <div className={styles.links}>
-              {project.links.map((link) => (
-                <a key={link.href} href={link.href}>
+            <div className={buttons.row}>
+              {project.links.map((link, i) => (
+                <a
+                  key={link.href}
+                  className={i === 0 ? buttons.pill : buttons.plain}
+                  href={link.href}
+                >
                   {link.label}
                 </a>
               ))}

@@ -1,19 +1,8 @@
 /* The four skies of Home. <html data-sky> is set before the first paint by
-   lib/entry-script.ts. The triangle colours are in lib/story/skies.ts. */
+   lib/entry-script.ts. Night keeps the colours of the other pages, from
+   app/globals.css. The triangle colours are in lib/story/skies.ts. */
 .skies {
-  color-scheme: dark;
   color: var(--text);
-  --text: #ffffff;
-  --text-quiet: #afbedb;
-  --label: #8fb8ee;
-  --focus: #8fb8ee;
-  --line: rgb(255 255 255 / 0.25);
-  --logo-ink: var(--white);
-  --logo-red: var(--red-on-dark);
-  --logo-blue: var(--blue-on-dark);
-  --pill: var(--red);
-  --pill-hover: #b32530;
-  --pill-text: var(--white);
   /* Behind the header, and behind the words. */
   --bar: var(--deep);
   --shade: rgb(9 23 54 / 0.85);

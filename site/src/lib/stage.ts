@@ -52,7 +52,11 @@ export function clear(parent: Object3D) {
  * Puts a 3D canvas inside `panel`. `onLost` runs if the browser takes the
  * canvas away. Throws if the browser can't draw in 3D.
  */
-export function createStage(panel: HTMLElement, view: View, onLost: () => void) {
+export function createStage(
+  panel: HTMLElement,
+  view: View,
+  onLost: () => void,
+) {
   const { scene, camera } = view;
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
@@ -101,8 +105,9 @@ export function createStage(panel: HTMLElement, view: View, onLost: () => void) 
     runOrPause();
   }
 
-  const watchScreen = new IntersectionObserver(([entry]) => {
-    onScreen = entry.isIntersecting;
+  const watchScreen = new IntersectionObserver((entries) => {
+    // Several can arrive together. The last one is the newest.
+    onScreen = entries[entries.length - 1].isIntersecting;
     runOrPause();
   });
   const watchSize = new ResizeObserver(() => {

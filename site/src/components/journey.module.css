@@ -1,11 +1,9 @@
-/* Space is always dark. It runs to both edges of the page. */
+/* Space, from one edge of the page to the other. It is darker than the page,
+   and melts into it above and below. */
 .journey {
   margin: 0 calc(-1 * var(--page-margin)) clamp(2rem, 5vw, 4rem);
   background: var(--deep);
-  color: #eef3fc;
-  color-scheme: dark;
-  --text-quiet: #afbedb;
-  --focus: var(--sky);
+  box-shadow: 0 0 5rem 3rem var(--deep);
 }
 
 /* Stays put while the steps scroll over it. */
@@ -36,12 +34,14 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgb(7 18 48 / 0.92),
-    rgb(7 18 48 / 0.85) 20rem,
-    rgb(7 18 48 / 0) 36rem
-  );
+  background:
+    linear-gradient(rgb(7 18 48 / 0) 88%, var(--deep)),
+    linear-gradient(
+      90deg,
+      rgb(7 18 48 / 0.92),
+      rgb(7 18 48 / 0.85) 20rem,
+      rgb(7 18 48 / 0) 36rem
+    );
   pointer-events: none;
 }
 
@@ -71,7 +71,7 @@
 
 .step h2,
 .step h3 {
-  font-size: clamp(2.375rem, 6vw, 3.25rem);
+  font-size: clamp(2.5rem, 6vw, 4rem);
 }
 
 .city {
@@ -103,7 +103,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 3 / 4;
-  border-radius: 6px;
+  border-radius: 1rem;
   object-fit: cover;
 }
 

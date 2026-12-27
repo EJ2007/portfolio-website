@@ -1,3 +1,4 @@
+import buttons from "@/components/buttons.module.css";
 import { Journey } from "@/components/journey";
 import { Shootout } from "@/components/shootout";
 import { SiteFrame } from "@/components/site-frame";
@@ -17,7 +18,10 @@ export function AboutView({ content }: { content: SiteContent }) {
             <p className={styles.bio}>{about.bio}</p>
             <p className={styles.building}>{about.building}</p>
             {about.resume && (
-              <a className={styles.resume} href={about.resume.href}>
+              <a
+                className={`${buttons.pill} ${styles.resume}`}
+                href={about.resume.href}
+              >
                 {about.resume.label}
               </a>
             )}

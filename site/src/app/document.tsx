@@ -10,7 +10,7 @@ import "./globals.css";
 // piece on every page (1.7 MB), so it is off. The browser then downloads only
 // the pieces with letters the page uses.
 const hahmlet = Hahmlet({
-  weight: ["400", "800"],
+  weight: "400",
   preload: false,
   variable: "--font-hahmlet",
 });

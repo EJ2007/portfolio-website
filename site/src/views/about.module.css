@@ -10,37 +10,19 @@
   padding: clamp(2rem, 6vw, 5rem) 0 clamp(2rem, 5vw, 4rem);
 }
 
-.intro h1 {
-  font-size: clamp(2.25rem, 6vw, 4rem);
-}
-
 .bio {
   max-width: 44rem;
   font-size: 1.375rem;
+  line-height: 1.5;
 }
 
 .building {
   max-width: 44rem;
   margin-top: 1rem;
-  font-size: 1.0625rem;
 }
 
 .resume {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  margin-top: 1.5rem;
-  padding: 0 1.125rem;
-  border-radius: 6px;
-  background: var(--text);
-  color: var(--bg);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.resume:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.25rem;
+  margin-top: 1.75rem;
 }
 
 .entries {
@@ -55,6 +37,7 @@
 
 .entries h3 {
   font: 600 1.1875rem/1.4 var(--body);
+  letter-spacing: 0;
 }
 
 .entries .detail {
@@ -66,7 +49,6 @@
 .saying {
   margin: 0;
   padding-top: clamp(2rem, 5vw, 4rem);
-  border-top: 1px solid var(--line);
 }
 
 .saying figcaption {
@@ -74,8 +56,9 @@
 }
 
 .saying blockquote {
-  margin: 0.5rem 0 0;
-  font: 800 clamp(1.75rem, 5vw, 3.25rem) / 1.2 var(--heading);
+  margin: 0.75rem 0 0;
+  font: 400 clamp(2.25rem, 6vw, 4.5rem) / 1.12 var(--heading);
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 

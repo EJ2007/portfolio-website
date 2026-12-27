@@ -1,23 +1,25 @@
-/* A night race is always dark. It runs to both edges of the page. */
+/* A night race, from one edge of the page to the other. */
 .circuit {
   position: relative;
   height: clamp(32rem, 82svh, 48rem);
   margin: 0 calc(-1 * var(--page-margin));
   overflow: hidden;
-  background: var(--deep);
-  color: #eef3fc;
-  color-scheme: dark;
-  --text-quiet: #afbedb;
-  --focus: var(--sky);
 }
 
 .track {
   position: absolute;
   inset: 0;
+  /* Melts into the page above and below. */
+  mask-image: linear-gradient(
+    transparent,
+    #000 5rem,
+    #000 calc(100% - 5rem),
+    transparent
+  );
   /* Room for the text and the buttons. Read by lib/track.ts. */
   --space-above: 84px;
   --space-above-turned: 190px;
-  --space-below: 40px;
+  --space-below: 76px;
 }
 
 .track canvas {
@@ -76,13 +78,13 @@
   max-width: 30rem;
   order: 2;
   padding: 0.75rem 1rem;
-  border-radius: 8px;
+  border-radius: 1rem;
   background: rgb(7 18 48 / 0.88);
 }
 
 .passing strong {
   display: block;
-  font: 800 1.75rem/1.2 var(--heading);
+  font: 400 1.75rem/1.2 var(--heading);
 }
 
 .buttons,
@@ -96,8 +98,8 @@
   min-width: 4.5rem;
   min-height: 2.75rem;
   padding: 0 1rem;
-  border: 1px solid currentColor;
-  border-radius: 6px;
+  border: 0;
+  border-radius: 1.5rem;
   background: rgb(7 18 48 / 0.88);
   color: inherit;
   font: inherit;
@@ -106,15 +108,17 @@
 }
 
 .buttons .ride {
-  border-color: var(--red);
-  background: var(--red);
-  color: #ffffff;
+  padding: 0 1.375rem;
+  background: var(--pill);
   font-weight: 600;
 }
 
+.buttons .ride:hover {
+  background: var(--pill-hover);
+}
+
 .years button[aria-pressed="true"] {
-  border-color: #ffffff;
-  background: #ffffff;
+  background: var(--white);
   color: var(--night);
   font-weight: 600;
 }
@@ -128,7 +132,7 @@
 }
 
 .lap h2 {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-size: clamp(2.25rem, 5vw, 4rem);
 }
 
 .status {
@@ -152,7 +156,6 @@
 .lap li {
   position: relative;
   padding: 0.875rem 0 0.875rem 3.25rem;
-  border-top: 1px solid var(--line);
   counter-increment: goal;
 }
 
@@ -177,6 +180,7 @@
 
 .lap h3 {
   font: 600 1.0625rem/1.4 var(--body);
+  letter-spacing: 0;
 }
 
 .lap li p {

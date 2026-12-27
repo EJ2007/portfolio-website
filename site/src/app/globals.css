@@ -1,6 +1,5 @@
 /* Colours and type from DESIGN.md. */
 :root {
-  /* Palette: the same in light and dark mode. */
   --night: #0b1b3d;
   --deep: #071230;
   --white: #ffffff;
@@ -13,18 +12,21 @@
   --wood: #7a332c;
   --dancheong: #1f6f63;
 
-  /* Roles: these follow the device setting. */
-  color-scheme: light dark;
-  --bg: var(--white);
-  --text: #0b1b3d;
-  --text-quiet: #4a5876;
-  --focus: var(--blue);
-  --accent: var(--red);
-  --line: #cfd8e8;
+  /* Roles. Home changes these with the hour, in skies.module.css. */
+  color-scheme: dark;
+  --text: #ffffff;
+  --text-quiet: #afbedb;
+  --label: var(--sky);
+  --focus: var(--sky);
+  --accent: var(--red-on-dark);
+  --line: rgb(255 255 255 / 0.25);
+  --pill: var(--red);
+  --pill-hover: #b32530;
+  --pill-text: var(--white);
 
-  --logo-ink: var(--black);
-  --logo-red: var(--red);
-  --logo-blue: var(--blue);
+  --logo-ink: var(--white);
+  --logo-red: var(--red-on-dark);
+  --logo-blue: var(--blue-on-dark);
 
   --page-margin: max(4vw, 1rem);
 
@@ -35,20 +37,6 @@
   /* The two --font-* names come from next/font in app/document.tsx. */
   --heading: var(--font-hahmlet), "Nanum Myeongjo", Georgia, serif;
   --body: var(--font-plex-kr), system-ui, sans-serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: var(--night);
-    --text: #eef3fc;
-    --text-quiet: #afbedb;
-    --focus: var(--sky);
-    --accent: var(--red-on-dark);
-    --line: #2b3f6c;
-    --logo-ink: var(--white);
-    --logo-red: var(--red-on-dark);
-    --logo-blue: var(--blue-on-dark);
-  }
 }
 
 *,
@@ -66,9 +54,27 @@
 body {
   position: relative;
   margin: 0;
-  background: var(--bg);
   color: var(--text);
-  font: 400 1rem/1.55 var(--body);
+  font: 400 1.0625rem/1.55 var(--body);
+}
+
+html {
+  background: var(--deep);
+}
+
+/* A soft light in the navy, which stays put while the page scrolls. */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 100lvh;
+  background: radial-gradient(
+    75% 85% at 74% 40%,
+    #12285a,
+    var(--night) 45%,
+    var(--deep) 100%
+  );
 }
 
 h1,
@@ -76,9 +82,17 @@ h2,
 h3 {
   margin: 0;
   font-family: var(--heading);
-  font-weight: 800;
+  font-weight: 400;
   line-height: 1.08;
+  letter-spacing: -0.035em;
   text-wrap: balance;
+}
+
+/* The title at the top of a page. */
+main h1 {
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
 }
 
 p {

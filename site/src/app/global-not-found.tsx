@@ -1,4 +1,5 @@
 import Link from "next/link";
+import buttons from "@/components/buttons.module.css";
 import { SiteFrame } from "@/components/site-frame";
 import { en } from "@/content/en";
 import { SiteDocument, siteMetadata } from "@/app/document";
@@ -17,9 +18,13 @@ export default function NotFound() {
         <main className={styles.page}>
           <h1>{heading}</h1>
           <p>{text}</p>
-          <div className={styles.links}>
-            {links.map((link) => (
-              <Link key={link.href} href={link.href}>
+          <div className={buttons.row}>
+            {links.map((link, i) => (
+              <Link
+                key={link.href}
+                className={i === 0 ? buttons.pill : buttons.plain}
+                href={link.href}
+              >
                 {link.label}
               </Link>
             ))}

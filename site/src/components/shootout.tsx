@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { SiteContent } from "@/content/types";
+import buttons from "./buttons.module.css";
 import styles from "./shootout.module.css";
 
 const SHOTS = 5;
@@ -121,7 +122,12 @@ export function Shootout({ text }: { text: SiteContent["shootout"] }) {
             : fill(over ? text.result : text.score)}
         </p>
         {over && (
-          <button ref={again} type="button" onClick={restart}>
+          <button
+            ref={again}
+            type="button"
+            className={buttons.pill}
+            onClick={restart}
+          >
             {text.again}
           </button>
         )}

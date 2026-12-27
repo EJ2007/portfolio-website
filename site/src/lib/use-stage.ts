@@ -42,8 +42,8 @@ export function useStage<T extends { stop: () => void }>(
     }
 
     const nearby = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
         nearby.disconnect();
         begin(holder);
       },

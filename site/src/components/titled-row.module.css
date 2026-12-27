@@ -1,20 +1,18 @@
 .row {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: 0.75rem clamp(1.5rem, 4vw, 3.5rem);
-  padding: 1.75rem 0;
-  border-top: 1px solid var(--line);
+  gap: 1rem clamp(1.5rem, 4vw, 3.5rem);
+  padding: clamp(1.75rem, 4vw, 3rem) 0;
 }
 
 .row h2 {
-  font-size: 1.5rem;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
 }
 
 .row p,
 .row ul {
   max-width: 65ch;
   margin: 0;
-  font-size: 1.0625rem;
 }
 
 .row ul {

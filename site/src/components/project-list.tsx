@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { localPath } from "@/content";
 import type { SiteContent } from "@/content/types";
+import buttons from "./buttons.module.css";
 import styles from "./project-list.module.css";
 
 type Props = {
@@ -20,7 +21,7 @@ export function ProjectList({ content, ownPage = false }: Props) {
     <section id="projects" className={styles.section}>
       <Heading className={styles.heading}>{projectList.heading}</Heading>
       <ul className={styles.list}>
-        {projects.map((project) => (
+        {projects.map((project, i) => (
           <li key={project.slug} className={styles.project}>
             <Image
               className={styles.cover}
@@ -28,6 +29,7 @@ export function ProjectList({ content, ownPage = false }: Props) {
               alt=""
               width={400}
               height={190}
+              preload={i === 0}
             />
             <div>
               <Name className={styles.name}>
@@ -44,10 +46,11 @@ export function ProjectList({ content, ownPage = false }: Props) {
               {ownPage && (
                 <p className={styles.detail}>{project.builtWith.join(", ")}</p>
               )}
-              <div className={styles.links}>
+              <div className={`${buttons.row} ${styles.links}`}>
                 {project.links.map((link) => (
                   <a
                     key={link.href}
+                    className={buttons.plain}
                     href={link.href}
                     aria-label={`${link.label}, ${project.name}`}
                   >

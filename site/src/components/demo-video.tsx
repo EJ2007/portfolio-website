@@ -27,8 +27,8 @@ export function DemoVideo({ src, still, label, ...rest }: Props) {
     let onScreen = false;
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        onScreen = entry.isIntersecting;
+      (entries) => {
+        onScreen = entries[entries.length - 1].isIntersecting;
         if (!onScreen) video.pause();
         else if (!calm.matches && !pausedByVisitor) {
           // Some browsers refuse to autoplay. The still and controls remain.

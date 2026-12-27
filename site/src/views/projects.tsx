@@ -6,7 +6,7 @@ export function ProjectsView({ content }: { content: SiteContent }) {
   return (
     <SiteFrame content={content} path="/projects">
       <main>
-        <ProjectList content={content} ownPage />
+        <ProjectList content={content} />
       </main>
     </SiteFrame>
   );

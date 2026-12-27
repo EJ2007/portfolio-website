@@ -12,7 +12,7 @@ export const en: SiteContent = {
     description:
       "I'm Eunjun Ko, a first-year Software Engineering co-op student at McGill.",
     shareImageAlt:
-      "A Korean hanok village at dusk, with the words: Hi, I'm EJ.",
+      "A Korean hanok in a mountain valley at dusk, with the words: Hi, I'm EJ.",
   },
 
   // Only link to a page or section once it is ready. The Goals link shows by
@@ -63,7 +63,6 @@ export const en: SiteContent = {
     label: "Scene",
     korea: "Korea",
     canada: "Canada",
-    trail: "Trail",
     replayGate: "Replay gate",
   },
 

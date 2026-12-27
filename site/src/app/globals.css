@@ -3,13 +3,11 @@
   --night: #0b1b3d;
   --deep: #071230;
   --white: #ffffff;
-  --black: #111111;
   --red: #cd2e3a;
   --red-on-dark: #e8404c;
   --blue: #0047a0;
   --blue-on-dark: #4a90e8;
   --sky: #8fb8ee;
-  --wood: #7a332c;
   --dancheong: #1f6f63;
 
   /* Roles. Home changes these with the hour, in skies.module.css. */
@@ -29,10 +27,6 @@
   --logo-blue: var(--blue-on-dark);
 
   --page-margin: max(4vw, 1rem);
-
-  /* The gate stays shut for a moment, then opens. Change its speed here. */
-  --gate-wait: 0.35s;
-  --gate-open: 1.4s;
 
   /* The two --font-* names come from next/font in app/document.tsx. */
   --heading: var(--font-hahmlet), "Nanum Myeongjo", Georgia, serif;

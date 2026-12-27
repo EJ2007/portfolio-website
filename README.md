@@ -4,11 +4,11 @@ My personal site: https://eunjunko.vercel.app
 
 > **Still being built.** Some information on the site and in this repository may be missing or incorrect.
 
-Visitors walk in through a hanok gate, see a Korean or Canadian scene under their own local sky, then find my projects. It comes in English, French and Korean.
+Visitors walk in through a hanok gate to a 3D valley in Korea or Canada, under their own local sky. As they scroll, it breaks into triangles that take a shape for each part of my story. It comes in English, French and Korean.
 
 ## Built with
 
-Next.js, TypeScript, plain CSS and three.js. Hosted on Vercel.
+Next.js, TypeScript, plain CSS, WebGL and three.js. Hosted on Vercel.
 
 ## Run it
 

@@ -88,8 +88,27 @@ The circuit is the real Circuit Gilles Villeneuve in Montréal. See `DESIGN.md`.
 
 How the pages are arranged: `src/views/` has one file per page. The files in `src/app/(en)` and `src/app/(translated)/[lang]` only pick the language and show a view.
 
+## Phase 7: Redesign
+
+Eunjun chose the direction on December 27, 2026. The decisions are in `DESIGN.md`. This replaced the wooden gate, flat scenes, cursor trails and red contact section from phases 1 and 3.
+
+1. Compare a clear and a dense look for the triangles. Clear won.
+2. The new Home: valley, triangles and four skies.
+3. Make it work on slow phones, with reduced motion, and without 3D or JavaScript.
+4. Give Projects, About, Goals and "not found" the same look, in navy.
+5. Remove old code, update these documents and remake the sharing card.
+
+**Done when:** it feels smooth on a real phone, Lighthouse scores 90 or more for performance and accessibility on Home, and Eunjun has said to put it online.
+
+How Home is built: `site/src/components/story.tsx` has the sections as ordinary HTML. `site/src/lib/story/field.ts` draws one canvas behind them and reads each section's `data-shape`. The shapes are in `shapes.ts` and the valley in `valley*.ts`.
+
 ## Later
 
-- A better hero background, with texture or a more realistic look. Eunjun is collecting inspiration first.
-- Redesigned gate doors. Keep the current opening speed, which Eunjun likes. The doors are in `site/src/components/gate.tsx` and `gate.module.css`.
+- **Next up: better graphics for the goals track.** Eunjun's vision is something like a racing video game.
+  - Compare two looks, then Eunjun picks: very realistic with nice rendering, or 3D modelled like now but much more detailed.
+  - Maybe a switch between first person and third person.
+  - Maybe let visitors drive the car.
+  - The track is in `site/src/lib/track.ts`, `circuit.ts`, `island.ts` and `race-car.ts`.
+- Use 건곤감리 for something new. The old cursor trail is in `prototypes/cursor.html` and `prototypes/shared.js`.
+- The four skies on the other pages, if Eunjun wants them there too.
 - Lab tab, with the wind tunnel Eunjun builds. `prototypes/later/wind-tunnel.html` is a reference for how it could look.

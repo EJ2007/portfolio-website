@@ -109,7 +109,6 @@ export type SiteContent = {
     label: string;
     korea: string;
     canada: string;
-    trail: string;
     replayGate: string;
   };
   projectList: { heading: string };

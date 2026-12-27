@@ -16,7 +16,8 @@ A personal portfolio site for Eunjun Ko (EJ), a first-year Software Engineering 
 - Next.js (App Router) with TypeScript, hosted on Vercel
 - The app lives in `site/`. Run every npm command from there.
 - Plain CSS with custom properties. No Tailwind or component library.
-- three.js only where 3D is needed (particle logo, globe, goals track), loaded when it scrolls into view
+- Home draws with WebGL directly, in `site/src/lib/story/`
+- three.js only for the globe and the goals track, loaded when they scroll into view
 
 Next.js changes often. Before writing Next.js code, read the matching guide in `site/node_modules/next/dist/docs/`.
 

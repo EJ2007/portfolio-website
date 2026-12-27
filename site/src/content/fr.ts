@@ -15,7 +15,7 @@ export const fr: SiteContent = {
     description:
       "Je m'appelle Eunjun Ko et je suis en première année de génie logiciel, en programme coop, à McGill.",
     shareImageAlt:
-      "Un village coréen de hanoks au crépuscule, avec les mots : Hi, I'm EJ.",
+      "Un hanok coréen dans une vallée de montagnes au crépuscule, avec les mots : Hi, I'm EJ.",
   },
 
   nav: {
@@ -65,7 +65,6 @@ export const fr: SiteContent = {
     label: "Décor",
     korea: "Corée",
     canada: "Canada",
-    trail: "Traînée",
     replayGate: "Revoir la porte",
   },
 

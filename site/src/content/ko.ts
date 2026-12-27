@@ -14,7 +14,7 @@ export const ko: SiteContent = {
     title: "Eunjun Ko",
     description:
       "맥길 대학교 소프트웨어 공학과(코업) 1학년 Eunjun Ko의 포트폴리오입니다.",
-    shareImageAlt: "해 질 녘의 한옥 마을과 Hi, I'm EJ.라는 문구",
+    shareImageAlt: "해 질 녘 산골짜기의 한옥과 Hi, I'm EJ.라는 문구",
   },
 
   nav: {
@@ -62,7 +62,6 @@ export const ko: SiteContent = {
     label: "풍경",
     korea: "한국",
     canada: "캐나다",
-    trail: "커서 효과",
     replayGate: "대문 다시 열기",
   },
 

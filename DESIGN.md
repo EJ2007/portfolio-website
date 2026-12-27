@@ -1,17 +1,19 @@
 # Portfolio design decisions
 
-Last updated December 27, 2026. Open `prototypes/index.html` in a browser to see everything. `PLAN.md` has the build order and `CONTENT.md` has the text.
+Last updated December 28, 2026. Open `prototypes/index.html` in a browser to see everything. `PLAN.md` has the build order and `CONTENT.md` has the text.
 
 ## Decided
 
 | Topic | Decision |
 |---|---|
-| Home | Hanok gate opens on load, then the hero scene, then projects |
-| Scenes | Korea (hanok village) and Canada (snow, pines, cabin), with a switch |
-| Sky | Follows the visitor's clock. No slider |
+| Home | One long story. A triangle gate opens onto a 3D valley, which breaks into triangles as you scroll. They take a new shape for each section: the hanok or cabin, a hand (ECHØ), a form (AutoApply), a dumbbell (Gym Tracker), a globe, a soccer ball, the circuit and the EJ logo |
+| Other pages | Projects, About and Goals keep their own pages, in navy only for now |
+| Scenes | Korea (a hanok) and Canada (a log cabin in snow), with a switch |
+| Four skies | Home follows the visitor's clock. Sunrise from 5:00, day from 8:00, sunset from 17:00, night from 20:30. No slider |
+| Triangles | The clear look: outlined triangles with space between them, not a dense cloud |
 | Globe journey | Keep. Stops: space, Seongnam, Chongqing, Montréal |
-| Particle logo | Keep, EJ logo only. No flag, tiger or soccer ball for now. It is in the contact section |
-| Cursor trails | Snow in Canada, 건곤감리 in Korea. Small, and easy to turn off |
+| EJ logo in triangles | The last shape on Home, in the contact section. It bursts on a click or tap |
+| Cursor trails | Dropped from the site. Eunjun wants to use 건곤감리 for something else, so the idea stays in `prototypes/cursor.html` and `prototypes/shared.js` |
 | Goals track | Circuit Gilles Villeneuve in 3D with a car and flags. Eunjun edits a list in the code and picks which goals are public. Visitors can only look |
 | Wind tunnel | Later, in the Lab, after Eunjun builds a version as a real project |
 | Globe placement | Inside About, right after the bio, moving as you scroll through the story |
@@ -23,30 +25,35 @@ Last updated December 27, 2026. Open `prototypes/index.html` in a browser to see
 | Brick race car | Dropped. The code is in `prototypes/dropped/` in case the car is useful on the goals track |
 | Brush ink and twin ribbon trails | Dropped |
 | Favourite logos | 1, 3, 4 and 8, with 8 liked most |
-| Logo colours | Black, red, blue on light. White, red, blue on dark. Logo 8 is all black or all white with a coloured taegeuk |
+| Logo colours | Navy or black, red, blue on light. White, red, blue on dark. Logo 8 is all black or all white with a coloured taegeuk |
 | Taegeuk spin | Counterclockwise |
 
 ## Colours
 
 | Name | Hex | Use |
 |---|---|---|
-| Night navy | `#0b1b3d` | Main dark background |
-| Deep navy | `#071230` | Space, control bars |
-| White | `#ffffff` | Light background, ink on dark |
-| Ink black | `#111111` | Logo on light |
-| Taegeuk red | `#cd2e3a` | Accent. On dark in the logo: `#e8404c` |
-| Taegeuk blue | `#0047a0` | Support, and focus rings on light. On dark in the logo: `#4a90e8` |
-| Sky blue | `#8fb8ee` | Focus rings on dark, map dots |
-| Gate wood | `#7a332c` | Doors only |
-| Dancheong green | `#1f6f63` | Eaves only |
+| Night navy | `#0b1b3d` | Main background, and text on a light sky |
+| Deep navy | `#071230` | Edges of the background, space, control bars |
+| Glow | `#12285a` | The soft light in the navy background |
+| White | `#ffffff` | Text and logo on dark |
+| Taegeuk red | `#cd2e3a` | Main buttons and flags. On dark in the logo: `#e8404c` |
+| Taegeuk blue | `#0047a0` | Labels and focus rings on a light sky. On dark in the logo: `#4a90e8` |
+| Sky blue | `#8fb8ee` | Labels, results and focus rings on dark, map dots |
+| Quiet text | `#afbedb` | Dates and details on dark |
+| Dancheong green | `#1f6f63` | The pitch in the penalty shootout |
 
-Body text on light is `#0b1b3d`, with `#4a5876` for quieter text. On dark it is `#eef3fc` and `#afbedb`. Thin divider lines are `#cfd8e8` on light and `#2b3f6c` on dark.
+The base colours are in `site/src/app/globals.css`. Home's four skies change them in `site/src/components/skies.module.css`, and the triangle colours for each sky are in `site/src/lib/story/skies.ts`. At night and sunset the triangles glow. By day and at sunrise they look like ink on paper. The hanok and dumbbell have extra dark triangles and a little less white, so their thin parts show.
 
 ## Type
 
-- Headings: Hahmlet 800 (has Korean letters)
+- Headings: Hahmlet 400, large, with tight letter spacing (has Korean letters)
 - Body: IBM Plex Sans KR 400, 500, 600
-- Both are free on Google Fonts. Body is 16px or larger.
+- Both are free on Google Fonts. Body is 17px, or 18px on Home.
+
+## Buttons and lines
+
+- One red pill for the main action. Everything else is plain underlined text. Both are in `site/src/components/buttons.module.css`. At sunset the pill is white.
+- Few lines and boxes. Space separates things instead. Pictures have 16px corners.
 
 ## Logo
 
@@ -56,15 +63,15 @@ Body text on light is `#0b1b3d`, with `#4a5876` for quieter text. On dark it is 
 
 ## Behaviour
 
-- **Gate:** under 2 seconds. It plays when Home is opened or refreshed, but not when someone comes back to Home from another page or with the back button. A click or key press skips it, with no hint on screen. A button replays it. The speed is set by `--gate-wait` and `--gate-open` in `globals.css`.
-- **Sky:** colours are set for key hours in `home.html` (`KEY`) and blended between them. It updates every five minutes. To preview an hour on the site, add `?hour=21` to the address. In the prototype, run `previewHour(21)` in the browser console.
-- **Hero text:** a soft navy shade behind the text and header keeps white text at 4.5 to 1 or better at every hour. The sun and moon keep clear of the text and the menu.
+- **Gate:** made of triangles with the taegeuk on its doors, and under 2 seconds. It plays when the top of Home is opened or refreshed, but not when someone comes back from another page, uses the back button, or opens a link to a section. A click or key press skips it, with no hint on screen. A button replays it. The words never depend on it: they appear by themselves after 1.2 seconds, and if the 3D isn't ready by then the gate is skipped. Its speed is `GATE` in `site/src/lib/story/field.ts`.
+- **Sky:** the valley's colours blend through the day and update every five minutes. The background below it is one of the four skies. To preview an hour, add `?hour=21` to the address.
+- **Text over the picture:** a soft shade behind the words keeps them readable over the triangles, at about 4.5 to 1 or better. The sun stays behind the ridges or above the frame, and the moon keeps to the right.
+- **Slow devices:** the valley and shapes are worked out in the background, away from the page. Phones get fewer triangles, and any device that can't keep up draws fewer pixels.
 - **Languages:** each has one text file, `en.ts`, `fr.ts` or `ko.ts`. English is the original, so change a fact there first. The header links to the same page in the other two languages. On phones those links are at the bottom of the page, because the menu fills the header. Changing language doesn't replay the gate. French follows Québec usage and Korean uses the formal 합니다 style. The résumé, sharing card and "not found" page are in English only.
-- **Notice:** under the Home text, one line says the site is still being built. Remove `notice` from `en.ts`, `fr.ts` and `ko.ts`, and the note in `README.md` when it is finished.
-- **Trails:** about 60% of the first size and faster to fade. They run only over the hero, stop when the mouse stops, never run on touch, and have an on/off button that the site remembers. The button is hidden where trails can't run.
-- **Project pages:** one layout for every project, filled from `en.ts`: name, summary, result, links, pictures, then short titled sections. A win or result is bold, a plain date is quiet. Demo clips are silent videos that play only while on screen and can be paused.
-- **Contact section:** two halves, like the taegeuk: text on red, and logo 8 on navy, because the red half of the taegeuk would vanish on red. The halves stack on phones.
-- **Particle logo:** points fly in, move away from the pointer and burst on a click or tap. It loads just before it scrolls into view and pauses off screen. The plain logo shows until then, and stays with reduced motion or when the browser can't draw in 3D.
+- **Notice:** under the Korea and Canada buttons on Home, one line says the site is still being built. Remove `notice` from `en.ts`, `fr.ts` and `ko.ts`, and the note in `README.md` when it is finished.
+- **Project pages:** one layout for every project, filled from `en.ts`: name, summary, result, links, pictures, then short titled sections. A win or result is sky blue, a plain date is quiet. On Home, each project can have a `pitch` with its own headline and shape. Without one, its name, summary and the hanok or cabin show. Demo clips are silent videos that play only while on screen and can be paused.
+- **Header:** on Home it stays in view, white over the valley and in the colours of the sky below it. Wide screens also get a résumé button.
+- **Contact:** the last section of Home, with the email, GitHub and LinkedIn.
 - **Globe:** it stays in view while the story scrolls past, and flies to each country in about 2.4 seconds. A pin marks each city. It spins slowly in space, rests at each stop, and can be dragged. On phones and tall screens it sits above the text. A dark shade keeps the text readable over the map. Without 3D, only the text shows. Each stop has room for a story and one or two photos under the city. Empty spots show as dashed boxes with `npm run dev` and never on the live site.
 - **Goals track:** Circuit Gilles Villeneuve in Montréal at night, always dark like the globe. The circuit, islands, lakes, Casino, paddock and Biosphère use real outlines from OpenStreetMap, so its credit has to stay on the page. The road is about twice its real width, and building heights, trees, crowds and the skyline are made up.
   - One lap is one year, each month is a twelfth of it, and January 1 is the start line. The car drives to today's date, leaving a red line. Before the year starts it waits at the line under five red lights.
@@ -73,19 +80,18 @@ Body text on light is `#0b1b3d`, with `#4a5876` for quieter text. On dark it is 
   - With reduced motion the car is already in place and there is no ride. Without 3D, only the text and the list show. To preview a date, add `?date=2027-06-10` to the address.
 - **Goals list:** edit `site/my-goals.json`. It stays on Eunjun's computer and is never on GitHub. Only goals with `"public": true` are copied into the site, by `npm run dev` or `npm run build`. The page and its menu link appear once there is a public goal and `"examples": true` is removed. With `npm run dev`, the whole list shows and private goals are labelled. `"titles"` holds the French and Korean names. A goal without them shows its English title.
 - **Penalty shootout:** a small hidden game. A soccer ball under the Soccer text on About opens it. There are five shots at six spots, and the keeper guesses left, middle or right. With reduced motion the ball and keeper change place at once.
-- **Sharing card:** links to the site show `site/public/share.jpg`, a picture of the Korea scene at dusk with the Home text. Remake it when the hero or that text changes.
-- **Reduced motion:** the gate opens at once, trails are off, demo clips show a still, the globe jumps instead of flying, and the car is already in place.
-- **Dark and light:** scenes keep their own colours. Reading sections follow the device setting.
+- **Sharing card:** links to the site show `site/public/share.jpg`, a picture of the Korean valley at 19:42 with the Home text. Remake it when the valley or that text changes.
+- **Reduced motion:** there is no gate, nothing drifts, and shapes change without flying. Demo clips show a still, the globe jumps instead of flying, and the car is already in place.
+- **Without 3D:** Home shows the flat drawing of the hanok village or cabin from `site/src/lib/scene.ts`. **Without JavaScript:** all the text shows on navy.
 - **Phones:** everything works from 360px wide.
 
 ## Which prototype to follow
 
 | Part of the site | File |
 |---|---|
-| Gate, scenes, sky, header | `prototypes/home.html` |
-| Trails, flag shapes, logo 8 | `prototypes/shared.js` |
-| Trails on their own | `prototypes/cursor.html` |
-| Particle logo | `prototypes/particles.html` |
+| Home: gate, valley, triangles, four skies | `prototypes/constellation.html` and its three scripts |
+| The flat drawing, used without 3D | `prototypes/home.html` |
+| 건곤감리 trail, for later | `prototypes/cursor.html`, `prototypes/shared.js` |
 | Globe | `prototypes/journey.html`, `prototypes/land.js` |
 | Goals circuit | None now. `prototypes/goals.html` was the first idea, replaced by the real Montréal circuit |
 
@@ -105,5 +111,5 @@ Only show a tab once its page is ready.
 - [Thai Tran](https://thaimtl.github.io/): one personal scene carries the site
 - [Yahya Hallani](https://yahya-hallani.dev/achievements/): results first, large type
 - [Ian Wilson](https://ianwilson.dev/): one drawing that builds itself
-- [McGill Physics Hackathon](https://www.hackathon.physics.mcgill.ca/): the grid trail that inspired the 건곤감리 trail
+- [McGill Physics Hackathon](https://www.hackathon.physics.mcgill.ca/): the grid trail that inspired the 건곤감리 idea
 - [McHacks](https://mchacks.ca/): objects in the scene work as links

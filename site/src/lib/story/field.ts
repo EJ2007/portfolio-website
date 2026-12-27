@@ -5,12 +5,20 @@
 // data-shape, and the first section is the valley.
 
 import { readHour } from "../browser-state";
-import { build, getArt, getValley } from "./builder";
+import {
+  amounts,
+  build,
+  getArt,
+  getOpening,
+  getValley,
+  homeOf,
+  isSmall,
+} from "./builder";
 import { TRIANGLES } from "./field-shaders";
 import { compile, upload } from "./gl";
 import { clamp, smooth } from "./maths";
 import { STRIDE, type Shape, type ShapeName } from "./shapes";
-import { isLight, skyName, type SkyName } from "./skies";
+import { isBright, isLight, skyName, type SkyName } from "./skies";
 import { camera, createValley, ZOOM, type View } from "./valley";
 import type { Place } from "./valley-build";
 import { COMMON, PROGRAMS } from "./valley-shaders";
@@ -35,15 +43,10 @@ type Move = {
 
 const { sin, cos, exp, min, max, round, floor } = Math;
 
-/** The skies whose windows are dark: by day nobody has the lights on. */
-const isBright = (hour: number) => hour > 7 && hour < 18;
-
 const shapeAt = (section: HTMLElement, place: Place): ShapeName => {
   const name = section.dataset.shape;
   return name === "place" || name === "valley" || !name
-    ? place === "kr"
-      ? "korea"
-      : "canada"
+    ? homeOf(place)
     : (name as ShapeName);
 };
 
@@ -70,9 +73,8 @@ export function startStory(panel: HTMLElement, onLost: () => void) {
   if (!context) throw new Error("No WebGL 2");
   const gl = context;
   const calmly = matchMedia("(prefers-reduced-motion: reduce)");
-  const small = matchMedia("(max-width: 799px)").matches;
-  const count = small ? 7600 : 13500;
-  const looseCount = small ? 80 : 190;
+  const small = isSmall();
+  const { count, loose: looseCount } = amounts(small);
   const flags = JSON.parse(panel.dataset.flags ?? "[]") as number[];
   panel.append(canvas);
 
@@ -83,7 +85,7 @@ export function startStory(panel: HTMLElement, onLost: () => void) {
   let sky: SkyName = skyName(hour);
   /** The valley's triangles have to be worked out again. */
   let stale = true;
-  let shapes: Record<ShapeName, Drawn> | undefined;
+  const shapes: Partial<Record<ShapeName, Drawn>> = {};
   let loose: { triangles: WebGLBuffer; seeds: WebGLBuffer } | undefined;
   let tiles: WebGLBuffer | undefined;
 
@@ -222,44 +224,57 @@ export function startStory(panel: HTMLElement, onLost: () => void) {
   }
 
   // ---- Shapes for the current sky ----
-  let wantedSky = 0;
-  async function loadShapes() {
-    const turn = ++wantedSky;
+  let request = 0;
+  /** The sky and light that the current shapes were made for. */
+  let madeFor = "";
+  const look = () => `${sky} ${isBright(hour)}`;
+
+  /** Keeps what a worker made, unless something newer was asked for. */
+  async function keepShapes(work: ReturnType<typeof getOpening>) {
+    const turn = ++request;
+    const wanted = look();
+    const made = await work;
+    if (stopped || turn !== request) return;
+    for (const [name, { triangles, ...rest }] of Object.entries(made.shapes)) {
+      const old = shapes[name as ShapeName];
+      if (old) gl.deleteBuffer(old.buffer);
+      shapes[name as ShapeName] = { ...rest, buffer: upload(gl, triangles) };
+    }
+    if (made.loose.triangles.length > 0) {
+      if (loose) {
+        gl.deleteBuffer(loose.triangles);
+        gl.deleteBuffer(loose.seeds);
+      }
+      loose = {
+        triangles: upload(gl, made.loose.triangles),
+        seeds: upload(gl, made.loose.seeds),
+      };
+    }
+    madeFor = wanted;
+    lastKey = "";
+  }
+
+  /** Makes every shape of the page that isn't there yet for this sky. */
+  function loadShapes() {
     const used = sections
       .slice(1)
       .filter((section) => section.dataset.shape !== "place")
       .map((section) => shapeAt(section, place));
-    const names = [
+    const all = [
       ...new Set<ShapeName>(["closed", "opened", "korea", "canada", ...used]),
     ];
-    const made = await build("shapes", {
-      names,
-      loose: looseCount,
-      sky,
-      bright: isBright(hour),
-      count,
-      small,
-      flags,
-    });
-    // Another sky was asked for in the meantime, or the page has gone.
-    if (stopped || turn !== wantedSky) return;
-    for (const { buffer } of Object.values(shapes ?? {}))
-      gl.deleteBuffer(buffer);
-    if (loose) {
-      gl.deleteBuffer(loose.triangles);
-      gl.deleteBuffer(loose.seeds);
-    }
-    shapes = Object.fromEntries(
-      Object.entries(made.shapes).map(([name, { triangles, ...rest }]) => [
-        name,
-        { ...rest, buffer: upload(gl, triangles) },
-      ]),
-    ) as Record<ShapeName, Drawn>;
-    loose = {
-      triangles: upload(gl, made.loose.triangles),
-      seeds: upload(gl, made.loose.seeds),
-    };
-    lastKey = "";
+    const fresh = madeFor === look();
+    return keepShapes(
+      build("shapes", {
+        names: fresh ? all.filter((name) => !shapes[name]) : all,
+        loose: fresh ? 0 : looseCount,
+        sky,
+        bright: isBright(hour),
+        count,
+        small,
+        flags,
+      }),
+    );
   }
 
   // ---- Every frame ----
@@ -284,7 +299,7 @@ export function startStory(panel: HTMLElement, onLost: () => void) {
       compile(gl, { ...valleyShaders, triangles: TRIANGLES }),
       getArt(),
       getValley(place, small),
-      loadShapes(),
+      keepShapes(getOpening(place, hour, small)),
     ]);
     if (stopped) return;
     const valley = createValley(gl, programs, art);
@@ -409,7 +424,7 @@ export function startStory(panel: HTMLElement, onLost: () => void) {
       const calm = calmly.matches;
       before = now;
       clock = calm ? 6 : clock + step;
-      if (!shapes || !loose) return;
+      if (!loose) return;
       keepUp(gap);
 
       const want = whereAt();
@@ -563,14 +578,15 @@ export function startStory(panel: HTMLElement, onLost: () => void) {
         );
       }
 
-      if (gate !== null) {
-        const doors = matrix(shapes.opened, sections[0]);
+      const { closed, opened } = shapes;
+      if (gate !== null && closed && opened) {
+        const doors = matrix(opened, sections[0]);
         const closer = 1 + passing * passing * 3.2;
         for (const i of [0, 1, 2, 4, 5, 6, 8, 9, 10]) doors.values[i] *= closer;
         paint(
-          shapes.closed.buffer,
-          shapes.opened.buffer,
-          matrix(shapes.closed, sections[0]),
+          closed.buffer,
+          opened.buffer,
+          matrix(closed, sections[0]),
           doors,
           {
             mixed: opening,
@@ -578,12 +594,12 @@ export function startStory(panel: HTMLElement, onLost: () => void) {
           },
         );
       } else if (atValley) {
-        if (arrived > 0 && tiles) {
+        const shape = shapes[shapeAt(sections[1], place)];
+        if (arrived > 0 && tiles && shape) {
           const from = {
             values: camera(push, width / height, mouse.lookX, mouse.lookY).view,
             grow: 1,
           };
-          const shape = shapes[shapeAt(sections[1], place)];
           from.values[14] += 6;
           paint(tiles, shape.buffer, from, matrix(shape, sections[1]), {
             mixed: smooth(0.6, 1, f),
@@ -595,20 +611,24 @@ export function startStory(panel: HTMLElement, onLost: () => void) {
         }
       } else {
         const i = min(floor(shown), sections.length - 2);
-        const a = shapes[shapeAt(sections[i], place)];
-        const b = shapes[shapeAt(sections[i + 1], place)];
-        paint(
-          a.buffer,
-          b.buffer,
-          matrix(a, sections[i]),
-          matrix(b, sections[i + 1]),
-          {
-            mixed: shown - i,
-            burst: 0.34,
-            rush: 0.25,
-            fade: i === 1 ? dip : 1,
-          },
-        );
+        const first = shapes[shapeAt(sections[i], place)];
+        const second = shapes[shapeAt(sections[i + 1], place)];
+        // Someone who scrolls very fast can get here before a shape is made.
+        const a = first ?? second;
+        const b = second ?? first;
+        if (a && b)
+          paint(
+            a.buffer,
+            b.buffer,
+            matrix(a, sections[i]),
+            matrix(b, sections[i + 1]),
+            {
+              mixed: shown - i,
+              burst: 0.34,
+              rush: 0.25,
+              fade: i === 1 ? dip : 1,
+            },
+          );
       }
       gl.bindVertexArray(null);
       story.style.setProperty(
@@ -636,6 +656,8 @@ export function startStory(panel: HTMLElement, onLost: () => void) {
     };
     if (panel.dataset.place !== place) setPlace(panel.dataset.place as Place);
     runOrPause();
+    // The opening is on screen, so there is time for the other shapes.
+    loadShapes().catch(fail);
   }
   let pause: (() => void) | undefined;
   let addPlace: ((wanted: Place) => Promise<void>) | undefined;

@@ -14,6 +14,9 @@ export const SKY_STARTS: [number, SkyName][] = [
 export const skyName = (hour: number): SkyName =>
   SKY_STARTS.findLast(([start]) => hour >= start)?.[1] ?? "night";
 
+/** By day nobody has the lights on, so the paper windows are plain. */
+export const isBright = (hour: number) => hour > 7 && hour < 18;
+
 /** On a light sky the triangles are dark, like ink on paper. */
 export const isLight = (sky: SkyName) => sky === "day" || sky === "sunrise";
 

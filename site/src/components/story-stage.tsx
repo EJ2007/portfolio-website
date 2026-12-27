@@ -2,12 +2,21 @@
 
 import { useEffect, useId, useState } from "react";
 import { useHour, useMediaQuery, useRemembered } from "@/lib/browser-state";
+import { startEarly } from "@/lib/story/builder";
 import { skyName } from "@/lib/story/skies";
 import { useStage } from "@/lib/use-stage";
 import styles from "./story.module.css";
 
 const load = () =>
   import("@/lib/story/field").then((module) => module.startStory);
+
+// Runs as soon as this file arrives, without waiting for React. The gate only
+// plays if the 3D is ready in time. Other pages may load this file early, so
+// check that Home is really open.
+if (typeof document !== "undefined" && document.querySelector("[data-shape]")) {
+  load().catch(() => {});
+  startEarly();
+}
 
 /** The moving picture behind Home. The sections in story.tsx sit on top of it. */
 export function StoryStage({ flags }: { flags: number[] }) {

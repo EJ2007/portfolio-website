@@ -84,6 +84,14 @@ function readChoice(key: string): string | null {
   }
 }
 
+/** The remembered choice right now. The first option is the default. */
+export function readRemembered<T extends string>(
+  key: string,
+  options: readonly [T, ...T[]],
+): T {
+  return options.find((option) => option === readChoice(key)) ?? options[0];
+}
+
 /** A choice the site remembers on this device. The first option is the default. */
 export function useRemembered<T extends string>(
   key: string,
@@ -91,7 +99,7 @@ export function useRemembered<T extends string>(
 ): [T, (value: T) => void] {
   const value = useSyncExternalStore<T>(
     watchChoices,
-    () => options.find((option) => option === readChoice(key)) ?? options[0],
+    () => readRemembered(key, options),
     () => options[0],
   );
   const choose = (next: T) => {

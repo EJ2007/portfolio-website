@@ -57,6 +57,14 @@ export type JourneyStop = {
   placeholder: { story: string; photos: string[] };
 };
 
+/** A goal anyone can see. See lib/my-goals.ts for where they come from. */
+export type Goal = {
+  title: string;
+  /** "2027-01-16", or just "2027-05" when only the month is known. */
+  date: string;
+  done: boolean;
+};
+
 export type SiteContent = {
   lang: string;
   meta: { title: string; description: string; shareImageAlt: string };
@@ -110,6 +118,26 @@ export type SiteContent = {
     tools: string[];
   };
   journey: { heading: string; stops: JourneyStop[] };
+  goalsPage: {
+    heading: string;
+    intro: string;
+    /** {year}, {count}, {done} and {total} are filled in by the page. */
+    lap: string;
+    oneDayToStart: string;
+    daysToStart: string;
+    progress: string;
+    ride: string;
+    stopRide: string;
+    /** {goal} is filled in by the page. */
+    nextGoal: string;
+    noMoreGoals: string;
+    years: string;
+    done: string;
+    /** These two only show on Eunjun's own computer. */
+    private: string;
+    examples: string;
+    mapCredit: { before: string; link: Link };
+  };
   contact: { heading: string; links: Link[] };
   notFound: { heading: string; text: string; links: Link[] };
 };

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { en } from "@/content/en";
+import { getMenu } from "@/lib/goals";
 import { EjLogo } from "./ej-logo";
 import styles from "./site-header.module.css";
 
@@ -22,7 +23,7 @@ export function SiteHeader({ overlay = false, current }: Props) {
       </Link>
       <nav aria-label={nav.label}>
         <ul className={styles.links}>
-          {nav.links.map((link) => (
+          {getMenu().map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}

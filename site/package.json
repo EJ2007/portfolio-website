@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "goals": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/publish-goals.ts",
+    "predev": "npm run goals",
     "dev": "next dev",
+    "prebuild": "npm run goals",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

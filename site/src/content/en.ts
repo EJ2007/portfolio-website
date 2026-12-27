@@ -15,13 +15,15 @@ export const en: SiteContent = {
       "A Korean hanok village at dusk, with the words: Hi, I'm EJ.",
   },
 
-  // Only link to a page or section once it is ready.
+  // Only link to a page or section once it is ready. The Goals link shows by
+  // itself once there are public goals.
   nav: {
     label: "Main",
     home: "Home",
     links: [
       { label: "Projects", href: "/projects" },
       { label: "About", href: "/about" },
+      { label: "Goals", href: "/goals" },
       { label: "Contact", href: "/#contact" },
     ],
   },
@@ -383,6 +385,33 @@ export const en: SiteContent = {
         },
       },
     ],
+  },
+
+  // The goals themselves are in site/my-goals.json. See lib/my-goals.ts.
+  goalsPage: {
+    heading: "Goals",
+    intro:
+      "One lap of Montréal's Circuit Gilles Villeneuve is one year. The car is at today's date, and every flag is a goal.",
+    lap: "The {year} lap",
+    oneDayToStart: "1 day to lights out",
+    daysToStart: "{count} days to lights out",
+    progress: "{done} of {total} goals done",
+    ride: "Ride a lap",
+    stopRide: "Stop",
+    nextGoal: "Next: {goal}",
+    noMoreGoals: "On to the finish line",
+    years: "Year",
+    done: "Done",
+    private: "Private, only on this computer",
+    examples:
+      "These are example goals. This page stays off the live site until you replace them.",
+    mapCredit: {
+      before: "Map data ©",
+      link: {
+        label: "OpenStreetMap contributors",
+        href: "https://www.openstreetmap.org/copyright",
+      },
+    },
   },
 
   contact: {

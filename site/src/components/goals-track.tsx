@@ -1,0 +1,162 @@
+"use client";
+
+import { useLayoutEffect, useMemo, useState, type ReactNode } from "react";
+import { en } from "@/content/en";
+import { useMediaQuery, useToday } from "@/lib/browser-state";
+import type { ShownGoal } from "@/lib/goals";
+import {
+  carOnLap,
+  currentLap,
+  dateLabel,
+  daysUntil,
+  monthNames,
+  placeOnLap,
+  yearOf,
+} from "@/lib/lap";
+import type { Ride } from "@/lib/track";
+import { useStage } from "@/lib/use-stage";
+import styles from "./goals-track.module.css";
+
+const text = en.goalsPage;
+const shortMonths = monthNames(en.lang, "short");
+const longMonths = monthNames(en.lang, "long");
+
+function statusOf(year: number, goals: ShownGoal[], today: string): string {
+  const days = daysUntil(today, year);
+  if (days === 1) return text.oneDayToStart;
+  if (days > 1) return text.daysToStart.replace("{count}", String(days));
+  return text.progress
+    .replace("{done}", String(goals.filter((goal) => goal.done).length))
+    .replace("{total}", String(goals.length));
+}
+
+type Props = {
+  goals: ShownGoal[];
+  /** The heading and introduction, shown over the circuit. */
+  children: ReactNode;
+};
+
+/**
+ * A race circuit that shows one year of goals, with the same goals as a list
+ * below it. Without 3D only the text shows, and without JavaScript the list has
+ * every year.
+ */
+export function GoalsTrack({ goals, children }: Props) {
+  const today = useToday();
+  const calm = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const [picked, setPicked] = useState<number | null>(null);
+  const [ride, setRide] = useState<Ride | null>(null);
+
+  // useStage needs one function that stays the same.
+  const [load] = useState(() => async () => {
+    const { startTrack } = await import("@/lib/track");
+    // The flags and month names are drawn with the site's own font.
+    await document.fonts.ready;
+    return (panel: HTMLElement, onLost: () => void) =>
+      startTrack(panel, onLost, setRide);
+  });
+  const { panel, stage: track, failed } = useStage(load);
+
+  const laps = useMemo(() => {
+    const years = [...new Set(goals.map((goal) => yearOf(goal.date)))];
+    return years.map((year) => ({
+      year,
+      goals: goals.filter((goal) => yearOf(goal.date) === year),
+    }));
+  }, [goals]);
+  const years = laps.map((lap) => lap.year);
+  const year = picked ?? (today ? currentLap(years, today) : years[0]);
+  const current = laps.find((lap) => lap.year === year);
+
+  // Before the browser paints, so the ride button never works without a lap.
+  useLayoutEffect(() => {
+    if (!track || !today || !current) return;
+    track.show({
+      year: current.year,
+      car: carOnLap(today, current.year),
+      flags: current.goals.map(({ date, done }) => ({
+        place: placeOnLap(date),
+        done,
+      })),
+      months: shortMonths,
+    });
+  }, [track, today, current]);
+
+  const nextGoals = ride?.goals.map((i) => current?.goals[i]?.title).join(", ");
+
+  return (
+    <>
+      <section className={styles.circuit} data-plain={failed}>
+        <div ref={panel} className={styles.track} />
+        <div className={styles.intro} data-hidden={ride !== null}>
+          {children}
+        </div>
+        <div className={styles.bar}>
+          {/* The list below has the same facts, so this stays visual only. */}
+          {ride && (
+            <p className={styles.passing} aria-hidden="true">
+              <strong>{longMonths[ride.month]}</strong>
+              {nextGoals
+                ? text.nextGoal.replace("{goal}", nextGoals)
+                : text.noMoreGoals}
+            </p>
+          )}
+          <div className={styles.buttons}>
+            {track && !calm && (
+              <button
+                type="button"
+                className={styles.ride}
+                onClick={ride ? track.leaveRide : track.startRide}
+              >
+                {ride ? text.stopRide : text.ride}
+              </button>
+            )}
+            {years.length > 1 && !ride && (
+              <div className={styles.years} role="group" aria-label={text.years}>
+                {years.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    aria-pressed={item === year}
+                    onClick={() => setPicked(item)}
+                  >
+                    {item}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {laps.map((lap) => (
+        <section
+          key={lap.year}
+          className={styles.lap}
+          data-shown={lap.year === year}
+        >
+          <h2>{text.lap.replace("{year}", String(lap.year))}</h2>
+          <p className={styles.status}>
+            {today && statusOf(lap.year, lap.goals, today)}
+          </p>
+          <ol>
+            {lap.goals.map((goal) => (
+              <li key={goal.date + goal.title} data-done={goal.done}>
+                <h3>{goal.title}</h3>
+                <p>
+                  <time dateTime={goal.date}>
+                    {dateLabel(goal.date, en.lang)}
+                  </time>
+                  {goal.done && <strong>{text.done}</strong>}
+                  {goal.private && (
+                    <span className={styles.private}>{text.private}</span>
+                  )}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </>
+  );
+}

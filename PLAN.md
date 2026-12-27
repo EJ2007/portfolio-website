@@ -70,11 +70,11 @@ The cities are in `CONTENT.md`: Seongnam, Chongqing and Montréal.
 
 ## Phase 5: Goals track in 3D
 
-Start from the circuit shape in `prototypes/goals.html`.
+The circuit is the real Circuit Gilles Villeneuve in Montréal. See `DESIGN.md`.
 
 1. A small 3D circuit with 12 months, a car at today's date and a flag for each goal.
 2. Goals live in one list, each with a title, a date, done or not, and public or not. Goals that aren't public must be left out of the build, not just hidden on the page.
-3. Visitors can look but not edit. A plain text list sits beside the track.
+3. Visitors can look but not edit. A plain text list sits below the track.
 
 `prototypes/dropped/brick-car.html` has a 3D car that could be simplified for this.
 

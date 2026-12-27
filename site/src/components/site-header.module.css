@@ -44,6 +44,17 @@
   text-decoration: none;
 }
 
+/* Four links have to fit beside the logo on a small phone. */
+@media (max-width: 399px) {
+  .links {
+    gap: 0;
+  }
+
+  .links a {
+    padding: 0 0.3rem;
+  }
+}
+
 .overlay .links a {
   text-shadow: 0 0 0.5rem rgb(7 18 48 / 0.7);
 }

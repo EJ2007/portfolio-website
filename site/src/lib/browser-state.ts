@@ -31,6 +31,22 @@ export function useHour(): number | null {
   return useSyncExternalStore<number | null>(watchClock, readHour, () => null);
 }
 
+/** `?date=2027-05-20` in the address overrides the calendar, for testing. */
+function readToday(): string {
+  const asked = new URLSearchParams(window.location.search).get("date");
+  if (asked && !Number.isNaN(Date.parse(asked)) && asked.length === 10) {
+    return asked;
+  }
+  const now = new Date();
+  const two = (value: number) => String(value).padStart(2, "0");
+  return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+}
+
+/** The visitor's date as "2027-05-20", or null before the browser takes over. */
+export function useToday(): string | null {
+  return useSyncExternalStore<string | null>(watchClock, readToday, () => null);
+}
+
 export function useMediaQuery(query: string): boolean {
   const watch = useCallback(
     (onChange: () => void) => {

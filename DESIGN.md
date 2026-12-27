@@ -12,7 +12,7 @@ Last updated December 26, 2026. Open `prototypes/index.html` in a browser to see
 | Globe journey | Keep. Stops: space, Seongnam, Chongqing, Montréal |
 | Particle logo | Keep, EJ logo only. No flag, tiger or soccer ball for now. It is in the contact section |
 | Cursor trails | Snow in Canada, 건곤감리 in Korea. Small, and easy to turn off |
-| Goals track | 3D circuit with a car and flags. Eunjun edits a list in the code and picks which goals are public. Visitors can only look |
+| Goals track | Circuit Gilles Villeneuve in 3D with a car and flags. Eunjun edits a list in the code and picks which goals are public. Visitors can only look |
 | Wind tunnel | Later, in the Lab, after Eunjun builds a version as a real project |
 | Globe placement | Inside About, right after the bio, moving as you scroll through the story |
 | Logo use | 8 in the header, 3 as the browser tab icon |
@@ -65,8 +65,14 @@ Body text on light is `#0b1b3d`, with `#4a5876` for quieter text. On dark it is 
 - **Contact section:** two halves, like the taegeuk: text on red, and logo 8 on navy, because the red half of the taegeuk would vanish on red. The halves stack on phones.
 - **Particle logo:** points fly in, move away from the pointer and burst on a click or tap. It loads just before it scrolls into view and pauses off screen. The plain logo shows until then, and stays with reduced motion or when the browser can't draw in 3D.
 - **Globe:** it stays in view while the story scrolls past, and flies to each country in about 2.4 seconds. A pin marks each city. It spins slowly in space, rests at each stop, and can be dragged. On phones and tall screens it sits above the text. A dark shade keeps the text readable over the map. Without 3D, only the text shows. Each stop has room for a story and one or two photos under the city. Empty spots show as dashed boxes with `npm run dev` and never on the live site.
+- **Goals track:** Circuit Gilles Villeneuve in Montréal at night, always dark like the globe. The circuit, islands, lakes, Casino, paddock and Biosphère use real outlines from OpenStreetMap, so its credit has to stay on the page. The road is about twice its real width, and building heights, trees, crowds and the skyline are made up.
+  - One lap is one year, each month is a twelfth of it, and January 1 is the start line. The car drives to today's date, leaving a red line. Before the year starts it waits at the line under five red lights.
+  - Red flags are to do and blue flags are done, with the same numbers as the list below the track. A month without a day puts the flag mid-month.
+  - "Ride a lap" follows the car around the whole circuit in about 35 seconds, slower in corners, and names each month and the next goal. Dragging turns the island. Buttons switch years when there is more than one.
+  - With reduced motion the car is already in place and there is no ride. Without 3D, only the text and the list show. To preview a date, add `?date=2027-06-10` to the address.
+- **Goals list:** edit `site/my-goals.json`. It stays on Eunjun's computer and is never on GitHub. Only goals with `"public": true` are copied into the site, by `npm run dev` or `npm run build`. The page and its menu link appear once there is a public goal and `"examples": true` is removed. With `npm run dev`, the whole list shows and private goals are labelled.
 - **Sharing card:** links to the site show `site/public/share.jpg`, a picture of the Korea scene at dusk with the Home text. Remake it when the hero or that text changes.
-- **Reduced motion:** the gate opens at once, trails are off, demo clips show a still, the globe jumps instead of flying.
+- **Reduced motion:** the gate opens at once, trails are off, demo clips show a still, the globe jumps instead of flying, and the car is already in place.
 - **Dark and light:** scenes keep their own colours. Reading sections follow the device setting.
 - **Phones:** everything works from 360px wide.
 
@@ -79,7 +85,7 @@ Body text on light is `#0b1b3d`, with `#4a5876` for quieter text. On dark it is 
 | Trails on their own | `prototypes/cursor.html` |
 | Particle logo | `prototypes/particles.html` |
 | Globe | `prototypes/journey.html`, `prototypes/land.js` |
-| Goals circuit | `prototypes/goals.html` (2D, to be rebuilt in 3D) |
+| Goals circuit | None now. `prototypes/goals.html` was the first idea, replaced by the real Montréal circuit |
 
 ## Tabs
 

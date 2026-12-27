@@ -52,8 +52,8 @@
   inset: 0 0 auto;
   height: 5rem;
   background: linear-gradient(
-    rgb(7 18 48 / 0.4),
-    rgb(7 18 48 / 0.32) 50%,
+    rgb(7 18 48 / 0.48),
+    rgb(7 18 48 / 0.42) 50%,
     transparent
   );
 }

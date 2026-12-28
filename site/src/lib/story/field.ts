@@ -19,6 +19,7 @@ import { compile, upload } from "./gl";
 import { clamp, smooth } from "./maths";
 import { STRIDE, type Shape, type ShapeName } from "./shapes";
 import { isBright, isLight, skyName, type SkyName } from "./skies";
+import { guideSwipes } from "./swipe";
 import { camera, createValley, ZOOM, type View } from "./valley";
 import type { Place } from "./valley-build";
 import { COMMON, PROGRAMS } from "./valley-shaders";
@@ -676,8 +677,10 @@ export function startStory(panel: HTMLElement, onLost: () => void) {
     loadShapes().catch(fail);
   }
 
+  const letGo = guideSwipes(sections, () => stops);
   function stop() {
     stopped = true;
+    letGo();
     cancelAnimationFrame(frame);
     watchSize.disconnect();
     if (pause) document.removeEventListener("visibilitychange", pause);

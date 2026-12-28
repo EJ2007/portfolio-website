@@ -85,6 +85,23 @@
   margin-bottom: 0;
 }
 
+/* With a finger, a swipe settles on the next section. For a mouse or trackpad
+   lib/story/swipe.ts does it, because this would pull gentle scrolls back. */
+@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  html:has(.story) {
+    scroll-snap-type: y proximity;
+  }
+
+  .main section {
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  .main .opening {
+    scroll-snap-align: start;
+  }
+}
+
 .words {
   position: relative;
   width: min(100%, 38vw);
@@ -298,6 +315,10 @@ h2 + .text {
     align-items: end;
     margin-bottom: 30svh;
     padding: 48svh 1.25rem 2rem;
+  }
+
+  .main section:not(.opening) {
+    scroll-snap-align: end;
   }
 
   .main .opening {

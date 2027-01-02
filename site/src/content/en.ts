@@ -454,8 +454,13 @@ export const en: SiteContent = {
     oneDayToStart: "1 day to lights out",
     daysToStart: "{count} days to lights out",
     progress: "{done} of {total} goals done",
-    ride: "Ride a lap",
-    stopRide: "Stop",
+    film: {
+      watch: "Watch a lap",
+      label: "One lap of the circuit, filmed in the race sim",
+      pause: "Pause",
+      play: "Play",
+      failed: "The video couldn't play on this device. The map and the list still work.",
+    },
     nextGoal: "Next: {goal}",
     noMoreGoals: "On to the finish line",
     years: "Year",
@@ -463,6 +468,58 @@ export const en: SiteContent = {
     private: "Private, only on this computer",
     examples:
       "These are example goals. This page stays off the live site until you replace them.",
+    race: {
+      drive: "Drive it",
+      exit: "Back to the map",
+      loading: "Getting the track ready: {percent}%",
+      failed:
+        "The race couldn't start on this device. The map and the list still work.",
+      again: "Race again",
+      camera: "Camera",
+      cameras: {
+        chase: "Behind",
+        onboard: "Driver's seat",
+        trackside: "Trackside",
+        cinema: "TV",
+      },
+      car: "Car",
+      cars: { mfe: "MFE 26", f1: "F1-style" },
+      assists: {
+        on: "Assists: on",
+        off: "Assists: off",
+        about:
+          "Assists brake for corners and help you steer. Turn them off to do it all yourself.",
+      },
+      rain: "Rain",
+      sound: "Sound",
+      full: "Full screen",
+      keys: "Arrow keys or WASD to drive, Space to brake, C to change camera, Esc to leave.",
+      touch: "The car speeds up by itself. Steer and brake with the buttons.",
+      left: "Left",
+      right: "Right",
+      brake: "Brake",
+      place: "P{place} of 6",
+      speed: "{speed} km/h",
+      go: "Go!",
+      result: "You finished P{place} of 6 in {time}.",
+      credits: [
+        {
+          before: "The race: circuit data from the",
+          link: {
+            label: "TUM racetrack database",
+            href: "https://github.com/TUMFTM/racetrack-database",
+          },
+        },
+        {
+          before: "trees made with",
+          link: {
+            label: "EZ-Tree",
+            href: "https://github.com/dgreenheck/ez-tree",
+          },
+        },
+      ],
+      notice: "Not affiliated with Formula 1.",
+    },
     mapCredit: {
       before: "Map data ©",
       link: {

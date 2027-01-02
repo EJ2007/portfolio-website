@@ -102,13 +102,21 @@ Eunjun chose the direction on December 27, 2026. The decisions are in `DESIGN.md
 
 How Home is built: `site/src/components/story.tsx` has the sections as ordinary HTML. `site/src/lib/story/field.ts` draws one canvas behind them and reads each section's `data-shape`. The shapes are in `shapes.ts` and the valley in `valley*.ts`.
 
+## Phase 8: Race on the goals track
+
+Eunjun built the race sim himself and handed it over on December 29, 2026. The decisions are in `DESIGN.md`.
+
+1. Open it from the map with "Drive it", with goal signs and month boards beside the road.
+2. Text in all three languages, credits, and buttons for phones.
+3. Load it in small steps so the page doesn't freeze, and lower the quality quickly on slower computers.
+4. Make the map match the sim, and add a filmed lap, a small map and a switch for the driving assists.
+
+**Done when:** it feels smooth on Eunjun's Mac and on a real phone, the MFE team is happy to have MFE 26 on a public site, and Eunjun has said to put it online.
+
+How it is built: `site/src/components/goals-map.tsx` is the map and `goals-film.tsx` the filmed lap. `site/scripts/film/` has the tools that made their files. The old night map (`track.ts`, `circuit.ts`, `island.ts` and `race-car.ts` in `site/src/lib/`) isn't used any more, and can go once Eunjun is happy with the new one. `site/src/components/goals-race.tsx` has the buttons and text. The sim is in `site/src/lib/race/`, and `race.d.ts` lists everything the page can ask it for. After updating three.js, check that its shadows still show, because `gfx.js` replaces part of three.js's light code.
+
 ## Later
 
-- **Next up: better graphics for the goals track.** Eunjun's vision is something like a racing video game.
-  - Compare two looks, then Eunjun picks: very realistic with nice rendering, or 3D modelled like now but much more detailed.
-  - Maybe a switch between first person and third person.
-  - Maybe let visitors drive the car.
-  - The track is in `site/src/lib/track.ts`, `circuit.ts`, `island.ts` and `race-car.ts`.
 - Use 건곤감리 for something new. The old cursor trail is in `prototypes/cursor.html` and `prototypes/shared.js`.
 - The four skies on the other pages, if Eunjun wants them there too.
 - Lab tab, with the wind tunnel Eunjun builds. `prototypes/later/wind-tunnel.html` is a reference for how it could look.

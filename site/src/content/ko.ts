@@ -370,8 +370,13 @@ export const ko: SiteContent = {
     oneDayToStart: "출발까지 1일",
     daysToStart: "출발까지 {count}일",
     progress: "목표 {total}개 중 {done}개 달성",
-    ride: "한 바퀴 달리기",
-    stopRide: "그만하기",
+    film: {
+      watch: "한 바퀴 보기",
+      label: "레이스 시뮬레이터로 찍은 서킷 한 바퀴",
+      pause: "일시정지",
+      play: "재생",
+      failed: "이 기기에서는 영상을 재생할 수 없어요. 지도와 목록은 그대로 볼 수 있어요.",
+    },
     nextGoal: "다음 목표: {goal}",
     noMoreGoals: "이제 결승선까지",
     years: "연도",
@@ -379,6 +384,59 @@ export const ko: SiteContent = {
     private: "비공개, 이 컴퓨터에서만 보임",
     examples:
       "예시 목표입니다. 진짜 목표로 바꾸기 전까지 이 페이지는 공개되지 않습니다.",
+    race: {
+      drive: "직접 운전하기",
+      exit: "지도로 돌아가기",
+      loading: "트랙 준비 중: {percent}%",
+      failed:
+        "이 기기에서는 레이스를 시작할 수 없어요. 지도와 목록은 그대로 볼 수 있어요.",
+      again: "다시 달리기",
+      camera: "카메라",
+      cameras: {
+        chase: "뒤에서",
+        onboard: "운전석",
+        trackside: "트랙 옆",
+        cinema: "중계 화면",
+      },
+      car: "차",
+      cars: { mfe: "MFE 26", f1: "F1 스타일" },
+      assists: {
+        on: "주행 보조: 켜짐",
+        off: "주행 보조: 꺼짐",
+        about:
+          "주행 보조는 코너 앞에서 브레이크를 밟고 핸들 조작을 도와줘요. 끄면 모두 직접 해야 해요.",
+      },
+      rain: "비",
+      sound: "소리",
+      full: "전체 화면",
+      keys: "방향키나 WASD로 운전하고, 스페이스로 브레이크, C로 카메라 전환, Esc로 나가요.",
+      touch:
+        "차는 저절로 속도를 내요. 버튼으로 방향을 잡고 브레이크를 밟으세요.",
+      left: "왼쪽",
+      right: "오른쪽",
+      brake: "브레이크",
+      place: "6대 중 {place}위",
+      speed: "{speed} km/h",
+      go: "출발!",
+      result: "6대 중 {place}위, 기록은 {time}이에요.",
+      credits: [
+        {
+          before: "레이스: 서킷 데이터 출처",
+          link: {
+            label: "TUM racetrack database",
+            href: "https://github.com/TUMFTM/racetrack-database",
+          },
+        },
+        {
+          before: "나무 제작",
+          link: {
+            label: "EZ-Tree",
+            href: "https://github.com/dgreenheck/ez-tree",
+          },
+        },
+      ],
+      notice: "Formula 1과 관련이 없습니다.",
+    },
     mapCredit: {
       before: "지도 데이터 ©",
       link: {

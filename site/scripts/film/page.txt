@@ -1,0 +1,208 @@
+// @ts-nocheck
+"use client";
+// Draws the pictures and the film of the circuit. See README.md next to this file.
+import { useEffect, useRef } from "react";
+
+const SAVE = "http://127.0.0.1:9137/";
+
+export default function Shots() {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let race: any;
+    let gone = false;
+    const w = window as any;
+    import("@/lib/race/race").then(({ startRace }) => {
+      if (!box.current || gone) return;
+      race = startRace(
+        box.current,
+        () => (w.lost = true),
+        (news) => (w.news = news),
+        { quality: "ultra", test: true },
+      );
+      w.race = race;
+      w.size = async (width: number, height: number) => {
+        const t = race.test();
+        const ratio = t.renderer.getPixelRatio();
+        Object.assign(box.current!.style, {
+          inset: "0 auto auto 0",
+          width: width / ratio + "px",
+          height: height / ratio + "px",
+        });
+        await new Promise((r) => setTimeout(r, 600));
+        return [t.renderer.domElement.width, t.renderer.domElement.height];
+      };
+      w.save = async (canvas: any, name: string, type = "image/jpeg", q = 0.95) => {
+        const blob = canvas.convertToBlob
+          ? await canvas.convertToBlob({ type, quality: q })
+          : await new Promise((r) => canvas.toBlob(r, type, q));
+        await fetch(SAVE + name, { method: "POST", body: blob });
+      };
+      // Films by itself. Frames before `from` are only worked out, small and
+      // fast, so that everything is where it was.
+      w.film = async (o: any) => {
+        const code = `onmessage=async e=>{const {bmp,url}=e.data;const c=new OffscreenCanvas(1920,1080);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(bmp,0,0,1920,1080);bmp.close();const b=await c.convertToBlob({type:'image/jpeg',quality:.96});const r=await fetch(url,{method:'POST',body:b});postMessage(r.status)}`;
+        const pool: any[] = [1, 2, 3].map(() => {
+          const k: any = new Worker(URL.createObjectURL(new Blob([code], { type: "text/javascript" })));
+          k.free = Promise.resolve();
+          return k;
+        });
+        const t = race.test();
+        await w.size(480, 270);
+        while (t.state().cam !== 3) t.nextCam();
+        const L = t.T.LEN;
+        t.jump(L - 45);
+        t.shot.k = 5;
+        t.shot.t = 0;
+        const first = t.me().lap;
+        const places: number[] = [];
+        const cuts: number[] = [];
+        let shot = -1;
+        for (let n = 0; n < o.max; n++) {
+          if (n === o.from) await w.size(2880, 1620);
+          t.film(1 / 60);
+          if (t.shot.k !== shot) cuts.push(n);
+          shot = t.shot.k;
+          const along = t.me().lap - first - 1 + t.me().s / L;
+          if (n % 60 === 0) places.push(+along.toFixed(4));
+          if (n >= o.from) {
+            const bmp = await createImageBitmap(t.renderer.domElement);
+            const k = pool[n % 3];
+            await k.free;
+            k.free = new Promise((r) => (k.onmessage = r));
+            k.postMessage({ bmp, url: SAVE + o.name + "/" + String(n).padStart(5, "0") + ".jpg" }, [bmp]);
+          } else if (n % 20 === 0) {
+            const gl = t.renderer.getContext();
+            gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+            await new Promise((r) => setTimeout(r));
+          }
+          if (along > 1.012) break;
+        }
+        await Promise.all(pool.map((k) => k.free));
+        await fetch(SAVE + o.name + "-info.json", { method: "POST", body: JSON.stringify({ cuts }) });
+        await fetch(SAVE + o.name + ".json", { method: "POST", body: JSON.stringify(places) });
+      };
+      if (location.hash) {
+        const [name, from, max] = location.hash.slice(1).split(",");
+        const wait = setInterval(() => {
+          if (!w.news?.ready) return;
+          clearInterval(wait);
+          w.film({ name, from: +from, max: +max }).catch((e: any) =>
+            fetch(SAVE + "error.json", { method: "POST", body: String(e.stack) }),
+          );
+        }, 300);
+      }
+      // The sim only works out shadows near the car. From above, draw the same
+      // picture once for each part of the island and keep the darkest of each
+      // pixel, which gives the whole island its shadows.
+      w.aerial = async (o: any) => {
+        const t = race.test();
+        const V = t.THREE.Vector3;
+        await w.size(o.width, o.height);
+        t.views.forEach((v: any) => (v.g.visible = false));
+        t.camera.near = 20;
+        const src = t.renderer.domElement;
+        const out = new OffscreenCanvas(src.width, src.height);
+        const ctx = out.getContext("2d")!;
+        t.free = [new V(...o.from), new V(...o.at), o.angle];
+        t.post.hard = true;
+        const draw = (passes: number) => {
+          t.ease(0, true);
+          for (let i = 0; i < passes; i++) t.still(o.fog);
+        };
+        t.shade = [9000, 9000];
+        draw(o.passes);
+        ctx.drawImage(src, 0, 0);
+        // Along the ground towards the sun, and across it.
+        const [ux, uz] = [-0.9203, 0.3913];
+        const H = o.half ?? 130;
+        let n = 0;
+        if (o.shadows)
+          for (let u = -900; u <= 1300; u += H * 2)
+            for (let v = -2100; v <= 1000; v += H * 2) {
+              const spot = (du: number, dv: number) => {
+                const a = u + du;
+                const b = v + dv;
+                return new V(a * ux - b * uz, 0, a * uz + b * ux).applyMatrix4(
+                  t.camera.matrixWorldInverse,
+                );
+              };
+              const g = H + 8;
+              const corners = [spot(-g, -g), spot(g, -g), spot(g, g), spot(-g, g)];
+              if (corners.some((p) => p.z > -25)) continue;
+              const on = corners.map((p) => {
+                p.applyMatrix4(t.camera.projectionMatrix);
+                return [((p.x + 1) / 2) * src.width, ((1 - p.y) / 2) * src.height];
+              });
+              const xs = on.map((p) => p[0]);
+              const ys = on.map((p) => p[1]);
+              if (Math.max(...xs) < 0 || Math.min(...xs) > src.width) continue;
+              if (Math.max(...ys) < 0 || Math.min(...ys) > src.height) continue;
+              t.shade = [u * ux - v * uz, u * uz + v * ux];
+              draw(o.passes);
+              ctx.save();
+              ctx.beginPath();
+              on.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+              ctx.clip();
+              ctx.globalCompositeOperation = "darken";
+              ctx.drawImage(src, 0, 0);
+              ctx.restore();
+              w.progress = ++n;
+              await new Promise((r) => setTimeout(r));
+            }
+        ctx.globalCompositeOperation = "source-over";
+        // Fade what is far from the circuit into the page's navy.
+        const W = o.out ?? src.width;
+        const hh = Math.round((W * src.height) / src.width);
+        const fin = new OffscreenCanvas(W, hh);
+        const fx = fin.getContext("2d")!;
+        fx.imageSmoothingQuality = "high";
+        fx.filter = o.grade ?? "contrast(1.1) saturate(1.12)";
+        fx.drawImage(out, 0, 0, W, hh);
+        fx.filter = "none";
+        const veil = new OffscreenCanvas(W, hh);
+        const vx = veil.getContext("2d")!;
+        vx.fillStyle = `rgb(7 18 48 / ${o.veil ?? 0.72})`;
+        vx.fillRect(0, 0, W, hh);
+        vx.globalCompositeOperation = "destination-out";
+        vx.filter = `blur(${W * (o.soft ?? 0.05)}px)`;
+        vx.lineWidth = W * (o.clear ?? 0.1);
+        vx.lineJoin = "round";
+        vx.beginPath();
+        for (let i = 0; i < 365; i += 3) {
+          const p = t.T.place((i / 365) * t.T.LEN, 0);
+          const v = new V(p.x, 0, p.z).project(t.camera);
+          vx.lineTo(((v.x + 1) / 2) * W, ((1 - v.y) / 2) * hh);
+        }
+        vx.closePath();
+        vx.fillStyle = vx.strokeStyle = "#000";
+        vx.fill();
+        vx.stroke();
+        fx.drawImage(veil, 0, 0);
+        await w.save(fin, o.name + ".jpg", "image/jpeg", 0.92);
+        // Where the lap is in the picture, from 0 to 1 each way.
+        const lap = [];
+        for (let i = 0; i < 365; i++) {
+          const p = t.T.place((i / 365) * t.T.LEN, 0);
+          const v = new V(p.x, 0, p.z).project(t.camera);
+          lap.push([(v.x + 1) / 2, (1 - v.y) / 2]);
+        }
+        await fetch(SAVE + o.name + ".json", { method: "POST", body: JSON.stringify(lap) });
+        t.shade = null;
+        t.free = null;
+        t.camera.near = 0.25;
+        t.views.forEach((v: any) => (v.g.visible = true));
+        w.progress = "done " + o.name;
+      };
+    });
+    return () => {
+      gone = true;
+      race?.stop();
+    };
+  }, []);
+  return (
+    <div
+      ref={box}
+      style={{ position: "fixed", inset: 0, zIndex: 9999, background: "#000" }}
+    />
+  );
+}

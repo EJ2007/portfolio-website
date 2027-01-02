@@ -1,0 +1,96 @@
+/* A flag pole that stands on the road. */
+.pole {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: 2px;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0 1.25rem;
+  border: 0;
+  border-left: 2px solid var(--white);
+  background: none;
+  color: #ffffff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  translate: -1px -100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* In front of the other flags. */
+.pole[data-open="true"] {
+  z-index: 1;
+}
+
+.flag {
+  display: flex;
+  overflow: hidden;
+  width: 2.25rem;
+  max-height: 1.5rem;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.45rem) 50%, 100% 100%, 0 100%);
+  background: var(--red);
+  line-height: 1.5rem;
+}
+
+.flag[data-done="true"] {
+  background: var(--blue);
+}
+
+.flag b {
+  flex: none;
+  width: 1.875rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* It has its full width from the start, so the words don't move as it opens. */
+.goal {
+  flex: none;
+  box-sizing: border-box;
+  width: 13.125rem;
+  padding: 0.5rem 1rem 0.5rem 0.25rem;
+  line-height: 1.35;
+  opacity: 0;
+}
+
+.goal > * {
+  display: block;
+}
+
+.goal strong {
+  font-weight: 600;
+}
+
+/* 15rem is OPEN in goal-flags.tsx. */
+.pole[data-open="true"] .flag {
+  width: 15rem;
+  max-height: 10rem;
+  translate: var(--shift);
+}
+
+.pole[data-open="true"] b {
+  padding-top: 0.45rem;
+}
+
+.pole[data-open="true"] .goal {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flag {
+    transition:
+      width 220ms ease-out,
+      max-height 220ms ease-out,
+      translate 220ms ease-out;
+  }
+
+  .flag b {
+    transition: padding 220ms ease-out;
+  }
+
+  .pole[data-open="true"] .goal {
+    transition: opacity 160ms 90ms;
+  }
+}

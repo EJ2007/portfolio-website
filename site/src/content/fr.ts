@@ -379,8 +379,13 @@ export const fr: SiteContent = {
     oneDayToStart: "Départ dans 1 jour",
     daysToStart: "Départ dans {count} jours",
     progress: "Objectifs atteints : {done} sur {total}",
-    ride: "Faire un tour",
-    stopRide: "Arrêter",
+    film: {
+      watch: "Regarder un tour",
+      label: "Un tour du circuit, filmé dans le simulateur de course",
+      pause: "Pause",
+      play: "Lecture",
+      failed: "La vidéo n'a pas pu démarrer sur cet appareil. La carte et la liste fonctionnent toujours.",
+    },
     nextGoal: "Prochain objectif : {goal}",
     noMoreGoals: "En route vers l'arrivée",
     years: "Année",
@@ -388,6 +393,59 @@ export const fr: SiteContent = {
     private: "Privé, seulement sur cet ordinateur",
     examples:
       "Ce sont des exemples d'objectifs. Cette page reste hors du site en ligne jusqu'à ce qu'ils soient remplacés.",
+    race: {
+      drive: "Prendre le volant",
+      exit: "Retour à la carte",
+      loading: "Préparation de la piste : {percent} %",
+      failed:
+        "La course n'a pas pu démarrer sur cet appareil. La carte et la liste fonctionnent toujours.",
+      again: "Recommencer",
+      camera: "Caméra",
+      cameras: {
+        chase: "Derrière",
+        onboard: "Siège du pilote",
+        trackside: "Bord de piste",
+        cinema: "Télé",
+      },
+      car: "Voiture",
+      cars: { mfe: "MFE 26", f1: "Style F1" },
+      assists: {
+        on: "Aides : activées",
+        off: "Aides : désactivées",
+        about:
+          "Les aides freinent avant les virages et vous aident à diriger. Désactivez-les pour tout faire vous-même.",
+      },
+      rain: "Pluie",
+      sound: "Son",
+      full: "Plein écran",
+      keys: "Flèches ou WASD pour conduire, Espace pour freiner, C pour changer de caméra, Échap pour quitter.",
+      touch:
+        "La voiture accélère toute seule. Dirigez et freinez avec les boutons.",
+      left: "Gauche",
+      right: "Droite",
+      brake: "Frein",
+      place: "P{place} sur 6",
+      speed: "{speed} km/h",
+      go: "Partez !",
+      result: "Vous avez terminé P{place} sur 6 en {time}.",
+      credits: [
+        {
+          before: "La course : données du circuit de",
+          link: {
+            label: "TUM racetrack database",
+            href: "https://github.com/TUMFTM/racetrack-database",
+          },
+        },
+        {
+          before: "arbres créés avec",
+          link: {
+            label: "EZ-Tree",
+            href: "https://github.com/dgreenheck/ez-tree",
+          },
+        },
+      ],
+      notice: "Aucun lien avec la Formule 1.",
+    },
     mapCredit: {
       before: "Données cartographiques ©",
       link: {

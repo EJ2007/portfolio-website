@@ -1,0 +1,128 @@
+/* The picture fills the section. What doesn't fit is cut off the top, where
+   there is only sky and the far shore. */
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  /* Melts into the page above and below. */
+  mask-image: linear-gradient(
+    transparent,
+    #000 5rem,
+    #000 calc(100% - 5rem),
+    transparent
+  );
+}
+
+.picture {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: max(100cqw, 200cqh);
+  aspect-ratio: 2;
+  translate: -50%;
+}
+
+.picture > picture > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.marks[data-shape="tall"] {
+  display: none;
+}
+
+.road,
+.month,
+.car {
+  position: absolute;
+}
+
+/* The part of the year that is over. */
+.road {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.road path {
+  fill: none;
+  stroke: #ff3b30;
+  stroke-width: 4px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.month {
+  font-weight: 600;
+  line-height: 1;
+  text-shadow:
+    0 0 0.25rem var(--night),
+    0 0 0.25rem var(--night),
+    0 0 0.625rem var(--night);
+  translate: calc(-50% + var(--x) * 1.75rem) calc(-50% + var(--y) * 1.375rem);
+}
+
+/* Today. It hangs below the road on wide screens and inside the circuit on
+   phones, which is where the fewest flags and names are. */
+.car {
+  --size: 3.5rem;
+  width: var(--size);
+  translate: calc(-50% + var(--x) * (var(--size) / 2 + 0.625rem))
+    calc(-50% + var(--y) * (var(--size) / 2 + 0.625rem));
+}
+
+/* The corner that points at the road. */
+.car::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin: auto;
+  background: var(--white);
+  transform: translate(
+      calc(var(--x) * (0.125rem - var(--size) / 2)),
+      calc(var(--y) * (0.125rem - var(--size) / 2))
+    )
+    rotate(45deg);
+}
+
+.car img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--white);
+  border-radius: 50%;
+}
+
+/* Phones and tall windows. The whole picture shows, and its sides fade out
+   when the page is wider. */
+@media (max-width: 699px), (max-aspect-ratio: 1/1) {
+  .picture {
+    width: 56.25cqh;
+    aspect-ratio: 1260 / 2239;
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 12%,
+      #000 88%,
+      transparent
+    );
+  }
+
+  .car {
+    --size: 2.75rem;
+  }
+
+  .marks[data-shape="wide"] {
+    display: none;
+  }
+
+  .marks[data-shape="tall"] {
+    display: block;
+  }
+}

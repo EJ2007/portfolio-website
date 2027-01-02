@@ -22,6 +22,12 @@ export function GoalsView({ content }: { content: SiteContent }) {
         <p className={styles.credit}>
           {text.mapCredit.before}{" "}
           <a href={text.mapCredit.link.href}>{text.mapCredit.link.label}</a>
+          {text.race.credits.map(({ before, link }) => (
+            <span key={link.href}>
+              , {before} <a href={link.href}>{link.label}</a>
+            </span>
+          ))}
+          . {text.race.notice}
         </p>
       </main>
     </SiteFrame>

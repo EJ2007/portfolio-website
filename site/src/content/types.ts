@@ -159,8 +159,8 @@ export type SiteContent = {
     oneDayToStart: string;
     daysToStart: string;
     progress: string;
-    ride: string;
-    stopRide: string;
+    /** The lap filmed in the race sim. */
+    film: Record<"watch" | "label" | "pause" | "play" | "failed", string>;
     /** {goal} is filled in by the page. */
     nextGoal: string;
     noMoreGoals: string;
@@ -169,6 +169,34 @@ export type SiteContent = {
     /** These two only show on Eunjun's own computer. */
     private: string;
     examples: string;
+    /** The race that opens from the map. */
+    race: {
+      drive: string;
+      exit: string;
+      /** {percent}, {place}, {speed} and {time} are filled in by the page. */
+      loading: string;
+      failed: string;
+      again: string;
+      camera: string;
+      cameras: Record<"chase" | "onboard" | "trackside" | "cinema", string>;
+      car: string;
+      cars: Record<"mfe" | "f1", string>;
+      assists: Record<"on" | "off" | "about", string>;
+      rain: string;
+      sound: string;
+      full: string;
+      keys: string;
+      touch: string;
+      left: string;
+      right: string;
+      brake: string;
+      place: string;
+      speed: string;
+      go: string;
+      result: string;
+      credits: { before: string; link: Link }[];
+      notice: string;
+    };
     mapCredit: { before: string; link: Link };
   };
   shootout: {

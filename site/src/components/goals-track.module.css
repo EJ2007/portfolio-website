@@ -1,4 +1,4 @@
-/* A night race, from one edge of the page to the other. */
+/* The circuit, from one edge of the page to the other. */
 .circuit {
   position: relative;
   height: clamp(32rem, 82svh, 48rem);
@@ -6,41 +6,12 @@
   overflow: hidden;
 }
 
-.track {
-  position: absolute;
-  inset: 0;
-  /* Melts into the page above and below. */
-  mask-image: linear-gradient(
-    transparent,
-    #000 5rem,
-    #000 calc(100% - 5rem),
-    transparent
-  );
-  /* Room for the text and the buttons. Read by lib/track.ts. */
-  --space-above: 84px;
-  --space-above-turned: 190px;
-  --space-below: 76px;
-}
-
-.track canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  cursor: grab;
-  /* A finger can still scroll the page from here. */
-  touch-action: pan-y;
-}
-
-.track canvas:active {
-  cursor: grabbing;
-}
-
-/* The mouse can reach the circuit between the lines of text. */
 .intro {
   position: relative;
   width: fit-content;
   max-width: calc(29rem + 2 * var(--page-margin));
   padding: clamp(1.25rem, 3vw, 2.25rem) var(--page-margin) 0;
+  /* The mouse can reach the flags behind it. */
   pointer-events: none;
   isolation: isolate;
 }
@@ -58,10 +29,6 @@
   );
 }
 
-.intro[data-hidden="true"] {
-  visibility: hidden;
-}
-
 .bar {
   position: absolute;
   inset: auto var(--page-margin) 1rem;
@@ -73,18 +40,13 @@
   pointer-events: none;
 }
 
-.passing {
+.problem {
   flex: 1 1 14rem;
   max-width: 30rem;
   order: 2;
   padding: 0.75rem 1rem;
   border-radius: 1rem;
   background: rgb(7 18 48 / 0.88);
-}
-
-.passing strong {
-  display: block;
-  font: 400 1.75rem/1.2 var(--heading);
 }
 
 .buttons,
@@ -107,13 +69,13 @@
   pointer-events: auto;
 }
 
-.buttons .ride {
+.buttons .drive {
   padding: 0 1.375rem;
   background: var(--pill);
   font-weight: 600;
 }
 
-.buttons .ride:hover {
+.buttons .drive:hover {
   background: var(--pill-hover);
 }
 
@@ -200,41 +162,24 @@
   text-underline-offset: 0.25rem;
 }
 
-/* Phones and tall windows: the text is above the circuit. */
-@media (max-width: 699px), (max-aspect-ratio: 1/1) {
-  .circuit {
-    height: clamp(36rem, 88svh, 52rem);
-  }
-
-  .track {
-    --space-above: 178px;
-    --space-above-turned: 178px;
-    --space-below: 76px;
-  }
-}
-
-/* No 3D: just the text, without the empty space around it. */
-.circuit[data-plain="true"] {
-  height: auto;
-  padding-bottom: 2rem;
-}
-
-.circuit[data-plain="true"] .track {
+/* The film and the race cover the map. While the race loads, it shows through. */
+.circuit[data-show="loading"] .bar,
+.circuit:is([data-show="film"], [data-show="race"]) :is(.intro, .bar) {
   display: none;
 }
 
-.circuit[data-plain="true"] .bar {
-  position: static;
-  padding: 1.5rem var(--page-margin) 0;
+/* Phones and tall windows: the text is above the circuit. */
+@media (max-width: 699px), (max-aspect-ratio: 1/1) {
+  .circuit {
+    height: clamp(39rem, 90svh, 54rem);
+  }
+
+  .intro::before {
+    inset-block: -4rem -1rem;
+  }
 }
 
 @media (scripting: none) {
-  .circuit {
-    height: auto;
-    padding-bottom: 2rem;
-  }
-
-  .track,
   .bar,
   .status {
     display: none;

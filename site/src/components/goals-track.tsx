@@ -1,6 +1,13 @@
 "use client";
 
-import { useLayoutEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import type { Language, SiteContent } from "@/content/types";
 import { useMediaQuery, useToday } from "@/lib/browser-state";
 import type { ShownGoal } from "@/lib/goals";
@@ -13,8 +20,9 @@ import {
   placeOnLap,
   yearOf,
 } from "@/lib/lap";
-import type { Ride } from "@/lib/track";
-import { useStage } from "@/lib/use-stage";
+import { GoalsFilm } from "./goals-film";
+import { GoalsMap } from "./goals-map";
+import { GoalsRace } from "./goals-race";
 import styles from "./goals-track.module.css";
 
 type GoalsText = SiteContent["goalsPage"];
@@ -33,6 +41,9 @@ function statusOf(
     .replace("{total}", String(goals.length));
 }
 
+/** The map, or what is open over it. */
+type Show = "map" | "film" | "loading" | "race";
+
 type Props = {
   goals: ShownGoal[];
   text: GoalsText;
@@ -43,30 +54,21 @@ type Props = {
 
 /**
  * A race circuit that shows one year of goals, with the same goals as a list
- * below it. Without 3D only the text shows, and without JavaScript the list has
- * every year.
+ * below it. Visitors can watch a lap or drive one. Without JavaScript there is
+ * the map, and the list has every year.
  */
 export function GoalsTrack({ goals, text, lang, children }: Props) {
   const today = useToday();
   const calm = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [picked, setPicked] = useState<number | null>(null);
-  const [ride, setRide] = useState<Ride | null>(null);
+  const [show, setShow] = useState<Show>("map");
+  const [problem, setProblem] = useState<"film" | "race" | null>(null);
+  const circuit = useRef<HTMLElement>(null);
+  const filmButton = useRef<HTMLButtonElement>(null);
+  const driveButton = useRef<HTMLButtonElement>(null);
+  const left = useRef<"film" | "race" | null>(null);
 
   const shortMonths = useMemo(() => monthNames(lang, "short"), [lang]);
-  const longMonths = useMemo(() => monthNames(lang, "long"), [lang]);
-
-  // useStage needs one function that stays the same.
-  const [load] = useState(() => async () => {
-    const { startTrack } = await import("@/lib/track");
-    // The flags and month names are drawn with the site's own font. Its Korean
-    // letters come in pieces, so ask for the ones the months need.
-    const { fontFamily } = getComputedStyle(document.body);
-    await document.fonts.load(`600 1rem ${fontFamily}`, shortMonths.join(""));
-    await document.fonts.ready;
-    return (panel: HTMLElement, onLost: () => void) =>
-      startTrack(panel, onLost, setRide);
-  });
-  const { panel, stage: track, failed } = useStage(load);
 
   const laps = useMemo(() => {
     const years = [...new Set(goals.map((goal) => yearOf(goal.date)))];
@@ -79,50 +81,67 @@ export function GoalsTrack({ goals, text, lang, children }: Props) {
   const year = picked ?? (today ? currentLap(years, today) : years[0]);
   const current = laps.find((lap) => lap.year === year);
 
-  // Before the browser paints, so the ride button never works without a lap.
-  useLayoutEffect(() => {
-    if (!track || !today || !current) return;
-    track.show({
-      year: current.year,
-      car: carOnLap(today, current.year),
-      flags: current.goals.map(({ date, done }) => ({
-        place: placeOnLap(date),
-        done,
-      })),
-      months: shortMonths,
-    });
-  }, [track, today, current, shortMonths]);
+  function open(what: "film" | "loading") {
+    setProblem(null);
+    setShow(what);
+    circuit.current?.scrollIntoView({ block: "center" });
+  }
+  // The buttons are hidden while something is open, so focus goes back to the
+  // one that was pressed.
+  function close(what: "film" | "race", failed: boolean) {
+    left.current = what;
+    setProblem(failed ? what : null);
+    setShow("map");
+  }
+  // GoalsRace watches these two, so they have to stay the same.
+  const showRace = useCallback(() => setShow("race"), []);
+  const closeRace = useCallback((failed: boolean) => close("race", failed), []);
+  useEffect(() => {
+    if (show !== "map" || !left.current) return;
+    const button = left.current === "film" ? filmButton : driveButton;
+    left.current = null;
+    button.current?.focus({ preventScroll: true });
+  }, [show]);
 
-  const nextGoals = ride?.goals.map((i) => current?.goals[i]?.title).join(", ");
+  const flags = (current?.goals ?? []).map(({ date, done, title }) => ({
+    place: placeOnLap(date),
+    done,
+    title,
+    when: dateLabel(date, lang),
+  }));
 
   return (
     <>
-      <section className={styles.circuit} data-plain={failed}>
-        <div ref={panel} className={styles.track} />
-        <div className={styles.intro} data-hidden={ride !== null}>
-          {children}
-        </div>
+      <section ref={circuit} className={styles.circuit} data-show={show}>
+        <GoalsMap
+          flags={flags}
+          doneLabel={text.done}
+          months={shortMonths}
+          car={today && current ? carOnLap(today, current.year) : null}
+        />
+        <div className={styles.intro}>{children}</div>
         <div className={styles.bar}>
-          {/* The list below has the same facts, so this stays visual only. */}
-          {ride && (
-            <p className={styles.passing} aria-hidden="true">
-              <strong>{longMonths[ride.month]}</strong>
-              {nextGoals
-                ? text.nextGoal.replace("{goal}", nextGoals)
-                : text.noMoreGoals}
-            </p>
-          )}
           <div className={styles.buttons}>
-            {track && !calm && (
-              <button
-                type="button"
-                className={styles.ride}
-                onClick={ride ? track.leaveRide : track.startRide}
-              >
-                {ride ? text.stopRide : text.ride}
-              </button>
+            {today && !calm && current && (
+              <>
+                <button
+                  ref={driveButton}
+                  type="button"
+                  className={styles.drive}
+                  onClick={() => open("loading")}
+                >
+                  {text.race.drive}
+                </button>
+                <button
+                  ref={filmButton}
+                  type="button"
+                  onClick={() => open("film")}
+                >
+                  {text.film.watch}
+                </button>
+              </>
             )}
-            {years.length > 1 && !ride && (
+            {years.length > 1 && (
               <div
                 className={styles.years}
                 role="group"
@@ -141,7 +160,29 @@ export function GoalsTrack({ goals, text, lang, children }: Props) {
               </div>
             )}
           </div>
+          {problem && (
+            <p className={styles.problem} role="status">
+              {text[problem].failed}
+            </p>
+          )}
         </div>
+        {show === "film" && current && (
+          <GoalsFilm
+            goals={current.goals}
+            text={text}
+            lang={lang}
+            onClose={(failed) => close("film", failed)}
+          />
+        )}
+        {(show === "loading" || show === "race") && current && (
+          <GoalsRace
+            goals={current.goals}
+            text={text}
+            lang={lang}
+            onReady={showRace}
+            onClose={closeRace}
+          />
+        )}
       </section>
 
       {laps.map((lap) => (

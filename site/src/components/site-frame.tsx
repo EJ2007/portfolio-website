@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { SiteContent } from "@/content/types";
+import { ContactStrip } from "./contact-strip";
 import { LanguageLinks } from "./language-links";
 import { SiteHeader } from "./site-header";
 import styles from "./site-frame.module.css";
@@ -13,18 +14,21 @@ type Props = {
   children: ReactNode;
 };
 
-/** The header above every page. Phones get the languages at the bottom. */
+/** The header and footer around every page. Phones get the languages at the bottom. */
 export function SiteFrame({ content, path, overlay, children }: Props) {
   return (
     <>
       <SiteHeader content={content} path={path} overlay={overlay} />
       {children}
-      <footer className={styles.footer}>
-        <LanguageLinks
-          lang={content.lang}
-          path={path}
-          label={content.nav.languages}
-        />
+      <footer>
+        {!overlay && <ContactStrip content={content} />}
+        <div className={styles.languages}>
+          <LanguageLinks
+            lang={content.lang}
+            path={path}
+            label={content.nav.languages}
+          />
+        </div>
       </footer>
     </>
   );

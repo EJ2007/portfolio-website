@@ -4,6 +4,7 @@ import { AboutView } from "@/views/about";
 
 export const metadata = pageMetadata("en", "/about", {
   title: en.aboutPage.heading,
+  description: en.meta.about,
 });
 
 export default function Page() {

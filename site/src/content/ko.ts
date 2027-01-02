@@ -14,6 +14,12 @@ export const ko: SiteContent = {
     title: "Eunjun Ko",
     description:
       "맥길 대학교 소프트웨어 공학과(코업) 1학년 Eunjun Ko의 포트폴리오입니다.",
+    about:
+      "한국, 중국, 캐나다에서 자란 이야기와 경력, 학력, 축구를 소개합니다.",
+    projects:
+      "ECHØ, Internship AutoApply, Gym Tracker를 왜 만들었고 어떻게 작동하는지, 무엇이 어려웠는지 소개합니다.",
+    goals:
+      "몬트리올 질 빌뇌브 서킷 한 바퀴에 담은 올해의 목표입니다. 직접 운전해 볼 수도 있습니다.",
     shareImageAlt: "해 질 녘 산골짜기의 한옥과 Hi, I'm EJ.라는 문구",
   },
 
@@ -375,7 +381,8 @@ export const ko: SiteContent = {
       label: "레이스 시뮬레이터로 찍은 서킷 한 바퀴",
       pause: "일시정지",
       play: "재생",
-      failed: "이 기기에서는 영상을 재생할 수 없어요. 지도와 목록은 그대로 볼 수 있어요.",
+      failed:
+        "이 기기에서는 영상을 재생할 수 없어요. 지도와 목록은 그대로 볼 수 있어요.",
     },
     nextGoal: "다음 목표: {goal}",
     noMoreGoals: "이제 결승선까지",

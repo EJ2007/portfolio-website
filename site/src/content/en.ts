@@ -11,6 +11,12 @@ export const en: SiteContent = {
     title: "Eunjun Ko",
     description:
       "I'm Eunjun Ko, a first-year Software Engineering co-op student at McGill.",
+    about:
+      "Growing up in Korea, China and Canada, plus my experience, education and soccer.",
+    projects:
+      "ECHØ, Internship AutoApply and Gym Tracker: what I built, how it works and what was hard.",
+    goals:
+      "My goals for the year on a lap of Montréal's Circuit Gilles Villeneuve, which you can also drive.",
     shareImageAlt:
       "A Korean hanok in a mountain valley at dusk, with the words: Hi, I'm EJ.",
   },
@@ -459,7 +465,8 @@ export const en: SiteContent = {
       label: "One lap of the circuit, filmed in the race sim",
       pause: "Pause",
       play: "Play",
-      failed: "The video couldn't play on this device. The map and the list still work.",
+      failed:
+        "The video couldn't play on this device. The map and the list still work.",
     },
     nextGoal: "Next: {goal}",
     noMoreGoals: "On to the finish line",

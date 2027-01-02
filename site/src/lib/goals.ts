@@ -33,5 +33,6 @@ export function getGoals(lang: Language): {
 /** The menu links, without Goals while there are none to show. */
 export function getMenu({ lang, nav }: SiteContent) {
   const ready = getGoals(lang).goals.length > 0;
-  return nav.links.filter(({ href }) => ready || href !== "/goals");
+  const links = nav.links.filter(({ href }) => ready || href !== "/goals");
+  return [{ label: nav.home, href: "/" }, ...links];
 }

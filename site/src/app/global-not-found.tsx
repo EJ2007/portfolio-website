@@ -14,7 +14,8 @@ export default function NotFound() {
 
   return (
     <SiteDocument lang="en">
-      <SiteFrame content={en} path="/">
+      {/* No path, so the menu doesn't mark Home as the current page. */}
+      <SiteFrame content={en} path="">
         <main className={styles.page}>
           <h1>{heading}</h1>
           <p>{text}</p>

@@ -14,6 +14,12 @@ export const fr: SiteContent = {
     title: "Eunjun Ko",
     description:
       "Je m'appelle Eunjun Ko et je suis en première année de génie logiciel, en programme coop, à McGill.",
+    about:
+      "Mon enfance en Corée, en Chine et au Canada, mon expérience, mes études et le soccer.",
+    projects:
+      "ECHØ, Internship AutoApply et Gym Tracker : ce que j'ai créé, comment ça fonctionne et ce qui a été difficile.",
+    goals:
+      "Mes objectifs de l'année sur un tour du circuit Gilles-Villeneuve, à Montréal, que vous pouvez aussi parcourir au volant.",
     shareImageAlt:
       "Un hanok coréen dans une vallée de montagnes au crépuscule, avec les mots : Hi, I'm EJ.",
   },
@@ -384,7 +390,8 @@ export const fr: SiteContent = {
       label: "Un tour du circuit, filmé dans le simulateur de course",
       pause: "Pause",
       play: "Lecture",
-      failed: "La vidéo n'a pas pu démarrer sur cet appareil. La carte et la liste fonctionnent toujours.",
+      failed:
+        "La vidéo n'a pas pu démarrer sur cet appareil. La carte et la liste fonctionnent toujours.",
     },
     nextGoal: "Prochain objectif : {goal}",
     noMoreGoals: "En route vers l'arrivée",

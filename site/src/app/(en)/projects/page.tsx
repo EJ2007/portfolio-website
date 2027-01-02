@@ -4,6 +4,7 @@ import { ProjectsView } from "@/views/projects";
 
 export const metadata = pageMetadata("en", "/projects", {
   title: en.projectList.heading,
+  description: en.meta.projects,
 });
 
 export default function Page() {

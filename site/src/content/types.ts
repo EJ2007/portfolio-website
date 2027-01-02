@@ -80,7 +80,15 @@ export type Goal = {
 
 export type SiteContent = {
   lang: Language;
-  meta: { title: string; description: string; shareImageAlt: string };
+  meta: {
+    title: string;
+    /** For search results and shared links. Home uses this one. */
+    description: string;
+    about: string;
+    projects: string;
+    goals: string;
+    shareImageAlt: string;
+  };
   nav: {
     label: string;
     home: string;

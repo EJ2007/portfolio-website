@@ -6,8 +6,11 @@ import { ProjectsView } from "@/views/projects";
 type Props = PageProps<"/[lang]/projects">;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { lang, projectList } = await readContent(params);
-  return pageMetadata(lang, "/projects", { title: projectList.heading });
+  const { lang, meta, projectList } = await readContent(params);
+  return pageMetadata(lang, "/projects", {
+    title: projectList.heading,
+    description: meta.projects,
+  });
 }
 
 export default async function Page({ params }: Props) {

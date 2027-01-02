@@ -1,10 +1,10 @@
-.footer {
+.languages {
   padding: 0.75rem var(--page-margin);
 }
 
 /* The header has room for the languages from here up. See site-header.module.css. */
 @media (min-width: 700px) {
-  .footer {
+  .languages {
     display: none;
   }
 }
